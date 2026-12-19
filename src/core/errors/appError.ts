@@ -3,11 +3,13 @@ export type AppErrorCode =
 
 export class AppError extends Error {
   readonly code: AppErrorCode;
+  readonly retryAfterMs?: number;
 
-  constructor(code: AppErrorCode, message: string) {
+  constructor(code: AppErrorCode, message: string, retryAfterMs?: number) {
     super(message);
     this.name = 'AppError';
     this.code = code;
+    this.retryAfterMs = retryAfterMs;
   }
 }
 

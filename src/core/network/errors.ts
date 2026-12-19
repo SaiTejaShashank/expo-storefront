@@ -8,6 +8,30 @@ type ErrorEnvelope = {
   };
 };
 
+function retryAfterMs(headers: unknown): number | undefined {
+  if (typeof headers !== 'object' || headers === null) {
+    return undefined;
+  }
+
+  const value =
+    'retry-after' in headers
+      ? (headers as { 'retry-after'?: unknown })['retry-after']
+      : 'Retry-After' in headers
+        ? (headers as { 'Retry-After'?: unknown })['Retry-After']
+        : undefined;
+
+  if (typeof value !== 'string' && typeof value !== 'number') {
+    return undefined;
+  }
+
+  const seconds = Number(value);
+  if (Number.isFinite(seconds) && seconds >= 0) {
+    return seconds * 1000;
+  }
+
+  return undefined;
+}
+
 function messageFromBody(data: unknown, fallback: string): string {
   if (typeof data === 'object' && data !== null && 'error' in data) {
     const message = (data as ErrorEnvelope).error?.message;
@@ -44,7 +68,11 @@ export function mapHttpError(error: unknown): AppError {
     }
 
     if (status >= 500 || status === 429) {
-      return new AppError('server', messageFromBody(error.response.data, 'Server error'));
+      return new AppError(
+        'server',
+        messageFromBody(error.response.data, 'Server error'),
+        retryAfterMs(error.response.headers),
+      );
     }
 
     return new AppError('unknown', messageFromBody(error.response.data, 'Request failed'));

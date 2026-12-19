@@ -3,6 +3,7 @@ import { create, type AxiosInstance } from 'axios';
 import { AppError } from '@/core/errors/appError';
 
 import { mapHttpError } from './errors';
+import { withRetry } from './retry';
 
 export type ApiClientOptions = {
   baseURL: string;
@@ -50,18 +51,26 @@ export function createApiClient({
   return {
     instance,
     async get<T>(path: string, options?: ApiGetOptions): Promise<T> {
-      try {
-        const response = await instance.get<T>(path, { signal: options?.signal });
-        const data = response.data;
+      return withRetry(
+        async () => {
+          try {
+            const response = await instance.get<T>(path, { signal: options?.signal });
+            const data = response.data;
 
-        if (!isRecord(data)) {
-          throw new AppError('parse', 'Could not parse response');
-        }
+            if (!isRecord(data)) {
+              throw new AppError('parse', 'Could not parse response');
+            }
 
-        return data;
-      } catch (error) {
-        throw mapHttpError(error);
-      }
+            return data;
+          } catch (error) {
+            throw mapHttpError(error);
+          }
+        },
+        {
+          signal: options?.signal,
+          sleep: process.env.NODE_ENV === 'test' ? async () => undefined : undefined,
+        },
+      );
     },
   };
 }

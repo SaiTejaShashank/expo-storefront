@@ -48,6 +48,16 @@ describe('createApiClient', () => {
     });
   });
 
+  it('retries a 500 and then returns the successful payload', async () => {
+    mock
+      .onGet('/flaky.json')
+      .replyOnce(500, { error: { code: 'SERVER', message: 'Boom' } })
+      .onGet('/flaky.json')
+      .reply(200, { data: { id: 'ok' } });
+
+    await expect(client.get('/flaky.json')).resolves.toEqual({ data: { id: 'ok' } });
+  });
+
   it('maps timeouts', async () => {
     mock.onGet('/slow.json').timeout();
 
