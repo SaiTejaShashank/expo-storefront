@@ -42,11 +42,11 @@ describe('SearchScreen', () => {
     expect(view.getByText('Search for products by name or brand.')).toBeTruthy();
   });
 
-  it('shows category results in the product grid', async () => {
-    const view = await renderWithProviders(<SearchScreen category="men" />);
+  it('shows matching titles for a query', async () => {
+    const view = await renderWithProviders(<SearchScreen q="tiger" />);
 
     await waitFor(() => {
-      expect(view.getByText('Tiger Medium Red')).toBeTruthy();
+      expect(view.getByRole('button', { name: 'Tiger Medium Red' })).toBeTruthy();
     });
   });
 });

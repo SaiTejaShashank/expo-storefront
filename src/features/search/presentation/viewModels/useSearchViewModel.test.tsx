@@ -66,20 +66,6 @@ describe('useSearchViewModel', () => {
     expect(result.current.state.mode).toBe('suggest');
   });
 
-  it('loads category results without a query', async () => {
-    const { result } = await renderHook(() => useSearchViewModel({ category: 'men' }), {
-      wrapper: wrapperFor(),
-    });
-
-    await waitFor(() => {
-      expect(result.current.state.status).toBe('content');
-    });
-
-    expect(result.current.state.mode).toBe('results');
-    expect(result.current.state.items.every((item) => item.categoryId === 'men')).toBe(true);
-    expect(result.current.autoFocus).toBe(false);
-  });
-
   it('returns to idle when the input is cleared', async () => {
     const { result } = await renderHook(() => useSearchViewModel({ q: 'tiger' }), {
       wrapper: wrapperFor(),
@@ -97,7 +83,7 @@ describe('useSearchViewModel', () => {
     expect(result.current.state.items).toEqual([]);
   });
 
-  it('switches to the results grid on submit', async () => {
+  it('keeps title results after submit', async () => {
     const { result } = await renderHook(() => useSearchViewModel({}), {
       wrapper: wrapperFor(),
     });
@@ -129,7 +115,7 @@ describe('useSearchViewModel', () => {
       },
     );
     const container = createContainer({ searchProducts });
-    const { result } = await renderHook(() => useSearchViewModel({ category: 'ftw' }), {
+    const { result } = await renderHook(() => useSearchViewModel({ q: 'shoe' }), {
       wrapper: wrapperFor(container),
     });
 
@@ -164,7 +150,7 @@ describe('useSearchViewModel', () => {
       return { items: [shoe], nextCursor: '4', hasMore: true };
     });
     const container = createContainer({ searchProducts });
-    const { result } = await renderHook(() => useSearchViewModel({ category: 'ftw' }), {
+    const { result } = await renderHook(() => useSearchViewModel({ q: 'shoe' }), {
       wrapper: wrapperFor(container),
     });
 

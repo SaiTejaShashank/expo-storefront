@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useNavigation, useRouter } from 'expo-router';
@@ -68,7 +68,9 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
       .filter((category): category is { id: string; label: string } => Boolean(category));
   }, [config.navigation.categories.hidden, config.navigation.categories.order, state.categories]);
 
-  const selectedCategoryId = state.product?.categoryId ?? tabs[0]?.id ?? 'men';
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
+  const highlightedCategoryId =
+    selectedCategoryId ?? state.product?.categoryId ?? tabs[0]?.id ?? 'men';
 
   const onLogoPress = useCallback(() => {
     if (!productId) {
@@ -79,12 +81,9 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
     router.push('/');
   }, [productId, router]);
 
-  const onCategoryPress = useCallback(
-    (id: string) => {
-      router.push({ pathname: '/search', params: { category: id } });
-    },
-    [router],
-  );
+  const onCategoryPress = useCallback((id: string) => {
+    setSelectedCategoryId(id);
+  }, []);
 
   const onSearchPress = useCallback(() => {
     router.push('/search');
@@ -107,7 +106,10 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
           colorProductId: id,
         });
       }
-      router.replace({ pathname: '/product/[id]', params: { id } });
+      if (id === currentId) {
+        return;
+      }
+      router.push({ pathname: '/product/[id]', params: { id } });
     },
     [container.analytics, productId, router, state.product?.id],
   );
@@ -158,7 +160,7 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
     <SafeAreaView style={styles.safe} edges={['top']}>
       <PdpHeader
         categories={tabs}
-        selectedCategoryId={selectedCategoryId}
+        selectedCategoryId={highlightedCategoryId}
         onLogoPress={onLogoPress}
         onCategoryPress={onCategoryPress}
         onSearchPress={onSearchPress}

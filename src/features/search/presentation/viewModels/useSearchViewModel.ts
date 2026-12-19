@@ -3,8 +3,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { selectSearchFeatureConfig } from '@/core/remote-config/selectors';
 import { useAppDispatch, useAppSelector } from '@/core/store/hooks';
 import { debounce } from '@/core/utils/debounce';
-import { selectCategories } from '@/features/catalog/store/catalogSelectors';
-import { fetchCategories } from '@/features/catalog/store/catalogThunks';
 
 import { normalizeSearchQuery } from '../../domain/usecases';
 import { makeSelectSearchCards, makeSelectSearchQuery } from '../../store/searchSelectors';
@@ -13,40 +11,36 @@ import { createInitialSearchState, type SearchMode, type SearchState } from './s
 
 export type SearchViewModelArgs = {
   q?: string;
-  category?: string;
 };
 
 export type SearchActions = {
   setInput: (value: string) => void;
   submit: () => void;
-  selectCategory: (id: string) => void;
   retry: () => void;
   loadMore: () => void;
   retryPage: () => void;
 };
 
-function shouldSearch(query: string, category: string | null, minChars: number): boolean {
-  return Boolean(category) || normalizeSearchQuery(query).length >= minChars;
+function shouldSearch(query: string, minChars: number): boolean {
+  return normalizeSearchQuery(query).length >= minChars;
 }
 
-export function useSearchViewModel({ q, category }: SearchViewModelArgs): {
+export function useSearchViewModel({ q }: SearchViewModelArgs): {
   state: SearchState;
   actions: SearchActions;
   autoFocus: boolean;
 } {
   const dispatch = useAppDispatch();
   const searchConfig = useAppSelector(selectSearchFeatureConfig);
-  const initial = createInitialSearchState({ q, category });
+  const initial = createInitialSearchState({ q });
   const [input, setInputValue] = useState(initial.input);
   const [query, setQuery] = useState(initial.query);
-  const [selectedCategory, setSelectedCategory] = useState(initial.category);
   const [mode, setMode] = useState<SearchMode>(initial.mode);
   const [idle, setIdle] = useState(initial.status === 'idle');
-  const categories = useAppSelector(selectCategories);
   const selectSearchQuery = useMemo(() => makeSelectSearchQuery(), []);
   const selectSearchCards = useMemo(() => makeSelectSearchCards(), []);
-  const queryState = useAppSelector((state) => selectSearchQuery(state, query, selectedCategory));
-  const items = useAppSelector((state) => selectSearchCards(state, query, selectedCategory));
+  const queryState = useAppSelector((state) => selectSearchQuery(state, query, null));
+  const items = useAppSelector((state) => selectSearchCards(state, query, null));
   const requestRef = useRef<{ abort: () => void } | null>(null);
   const stateRef = useRef<SearchState>(initial);
   const debouncedCommitRef = useRef(
@@ -60,10 +54,7 @@ export function useSearchViewModel({ q, category }: SearchViewModelArgs): {
     (searchMode: 'first' | 'more') => {
       const current = stateRef.current;
 
-      if (
-        searchMode === 'first' &&
-        !shouldSearch(current.input, current.category, searchConfig.minChars)
-      ) {
+      if (searchMode === 'first' && !shouldSearch(current.input, searchConfig.minChars)) {
         requestRef.current?.abort();
         setIdle(true);
         return;
@@ -73,7 +64,7 @@ export function useSearchViewModel({ q, category }: SearchViewModelArgs): {
       requestRef.current = dispatch(
         fetchSearchResults({
           q: current.input,
-          category: current.category,
+          category: null,
           cursor: searchMode === 'more' ? current.nextCursor : null,
           limit: searchConfig.pageSize,
           mode: searchMode,
@@ -113,14 +104,12 @@ export function useSearchViewModel({ q, category }: SearchViewModelArgs): {
   const state: SearchState = {
     input,
     query,
-    category: selectedCategory,
     mode,
     status: derivedStatus,
     items: idle ? [] : items,
     nextCursor: idle ? null : queryState.nextCursor,
     hasMore: idle ? false : queryState.hasMore,
     pageStatus: idle ? 'idle' : queryState.pageStatus,
-    categories,
   };
   stateRef.current = state;
 
@@ -136,34 +125,25 @@ export function useSearchViewModel({ q, category }: SearchViewModelArgs): {
   }, [searchConfig.debounceMs]);
 
   useEffect(() => {
-    if (shouldSearch(initial.input, initial.category, searchConfig.minChars)) {
+    if (shouldSearch(initial.input, searchConfig.minChars)) {
       runSearch('first');
     }
 
     return () => {
       requestRef.current?.abort();
     };
-    // Initial browse/search only. Later queries go through debounce or submit.
+    // Initial search only. Later queries go through debounce or submit.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  useEffect(() => {
-    void dispatch(fetchCategories());
-  }, [dispatch]);
 
   const setInput = useCallback(
     (value: string) => {
       setInputValue(value);
       stateRef.current = { ...stateRef.current, input: value };
 
-      if (!shouldSearch(value, stateRef.current.category, searchConfig.minChars)) {
+      if (!shouldSearch(value, searchConfig.minChars)) {
         debouncedCommitRef.current.cancel();
         requestRef.current?.abort();
-        if (stateRef.current.category) {
-          commitQuery(value, 'results');
-          return;
-        }
-
         setIdle(true);
         setQuery('');
         setMode('suggest');
@@ -172,40 +152,20 @@ export function useSearchViewModel({ q, category }: SearchViewModelArgs): {
 
       debouncedCommitRef.current(value);
     },
-    [commitQuery, searchConfig.minChars],
+    [searchConfig.minChars],
   );
 
   const submit = useCallback(() => {
     debouncedCommitRef.current.cancel();
     const value = stateRef.current.input;
 
-    if (!shouldSearch(value, stateRef.current.category, searchConfig.minChars)) {
+    if (!shouldSearch(value, searchConfig.minChars)) {
       return;
     }
 
     setMode('results');
     commitQuery(value, 'results');
   }, [commitQuery, searchConfig.minChars]);
-
-  const selectCategory = useCallback(
-    (id: string) => {
-      debouncedCommitRef.current.cancel();
-      const next = stateRef.current.category === id ? null : id;
-      setSelectedCategory(next);
-      setMode('results');
-      stateRef.current = { ...stateRef.current, category: next, mode: 'results' };
-
-      if (!shouldSearch(stateRef.current.input, next, searchConfig.minChars)) {
-        requestRef.current?.abort();
-        setIdle(true);
-        return;
-      }
-
-      setIdle(false);
-      runSearch('first');
-    },
-    [runSearch, searchConfig.minChars],
-  );
 
   const retry = useCallback(() => {
     runSearch('first');
@@ -214,12 +174,7 @@ export function useSearchViewModel({ q, category }: SearchViewModelArgs): {
   const loadMore = useCallback(() => {
     const current = stateRef.current;
 
-    if (
-      current.mode !== 'results' ||
-      current.pageStatus === 'loadingMore' ||
-      current.status === 'loading' ||
-      !current.hasMore
-    ) {
+    if (current.pageStatus === 'loadingMore' || current.status === 'loading' || !current.hasMore) {
       return;
     }
 
@@ -233,11 +188,10 @@ export function useSearchViewModel({ q, category }: SearchViewModelArgs): {
 
   return {
     state,
-    autoFocus: !category,
+    autoFocus: true,
     actions: {
       setInput,
       submit,
-      selectCategory,
       retry,
       loadMore,
       retryPage,

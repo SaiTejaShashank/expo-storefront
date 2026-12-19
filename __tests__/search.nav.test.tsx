@@ -32,7 +32,7 @@ describe('search navigation', () => {
     });
   });
 
-  it('opens search scoped to a category tab', async () => {
+  it('keeps the current PDP when a category tab is pressed', async () => {
     const view = await renderApp('/');
     const user = userEvent.setup();
 
@@ -43,8 +43,12 @@ describe('search navigation', () => {
     await user.press(view.getByRole('tab', { name: 'WOMEN' }));
 
     await waitFor(() => {
-      expect(view.getPathname()).toBe('/search');
-      expect(view.getByText('Floral Wrap Dress')).toBeTruthy();
+      expect(view.getPathname()).toBe('/');
+      expect(view.getByText('Tiger Medium Red')).toBeTruthy();
+      expect(view.getByRole('tab', { name: 'WOMEN' })).toHaveProp('accessibilityState', {
+        selected: true,
+        disabled: false,
+      });
     });
   });
 
@@ -53,7 +57,7 @@ describe('search navigation', () => {
 
     await waitFor(() => {
       expect(view.getPathname()).toBe('/search');
-      expect(view.getByText('Tiger Medium Red')).toBeTruthy();
+      expect(view.getByRole('button', { name: 'Tiger Medium Red' })).toBeTruthy();
     });
   });
 });

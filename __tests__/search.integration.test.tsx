@@ -20,7 +20,7 @@ describe('search integration', () => {
     jest.useRealTimers();
   });
 
-  it('debounces typing, shows suggestions, then results after submit', async () => {
+  it('debounces typing, shows title rows, and keeps titles after submit', async () => {
     jest.useFakeTimers();
     const view = await renderApp('/search');
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
@@ -40,19 +40,7 @@ describe('search integration', () => {
     await user.press(view.getByRole('button', { name: 'Search' }));
 
     await waitFor(() => {
-      expect(view.getByRole('button', { name: 'Chunky Running Shoe, AED 380' })).toBeTruthy();
-    });
-  });
-
-  it('shows category results from a tab deep link', async () => {
-    const view = await renderApp('/search?category=women');
-
-    await waitFor(() => {
-      expect(view.getByRole('tab', { name: 'WOMEN' })).toHaveProp('accessibilityState', {
-        selected: true,
-        disabled: false,
-      });
-      expect(view.getByText('Floral Wrap Dress')).toBeTruthy();
+      expect(view.getByRole('button', { name: 'Chunky Running Shoe' })).toBeTruthy();
     });
   });
 
@@ -66,7 +54,7 @@ describe('search integration', () => {
 
   it('retries after a search error', async () => {
     setSearchMockKnob({ search: 'error' });
-    const view = await renderApp('/search?category=men');
+    const view = await renderApp('/search?q=tiger');
     const user = userEvent.setup();
 
     await waitFor(() => {
@@ -77,29 +65,28 @@ describe('search integration', () => {
     await user.press(view.getByRole('button', { name: 'Retry' }));
 
     await waitFor(() => {
-      expect(view.getByText('Tiger Medium Red')).toBeTruthy();
+      expect(view.getByRole('button', { name: 'Tiger Medium Red' })).toBeTruthy();
     });
   });
 
-  it('loads the next page of results', async () => {
+  it('loads the next page of title results', async () => {
     const view = await renderApp('/search?q=nova');
 
     await waitFor(() => {
-      expect(view.getByText('Tiger Medium Red')).toBeTruthy();
-      expect(view.getAllByRole('button', { name: /AED/ })).toHaveLength(30);
-      expect(view.getByText('Chain Link Bracelet')).toBeTruthy();
+      expect(view.getByRole('button', { name: 'Tiger Medium Red' })).toBeTruthy();
+      expect(view.getByRole('button', { name: 'Chain Link Bracelet' })).toBeTruthy();
     });
   });
 
-  it('opens PDP when a result is pressed', async () => {
+  it('opens PDP when a title row is pressed', async () => {
     const view = await renderApp('/search?q=tiger');
     const user = userEvent.setup();
 
     await waitFor(() => {
-      expect(view.getByRole('button', { name: 'Tiger Medium Red, AED 250' })).toBeTruthy();
+      expect(view.getByRole('button', { name: 'Tiger Medium Red' })).toBeTruthy();
     });
 
-    await user.press(view.getByRole('button', { name: 'Tiger Medium Red, AED 250' }));
+    await user.press(view.getByRole('button', { name: 'Tiger Medium Red' }));
 
     await waitFor(() => {
       expect(view.getPathname()).toBe('/product/tiger-tee-red');
