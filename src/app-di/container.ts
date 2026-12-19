@@ -1,41 +1,56 @@
 import { analytics } from '@/core/analytics/analytics';
-import { env } from '@/core/config/env';
+import { env, type Env } from '@/core/config/env';
+import { createApiClient } from '@/core/network/apiClient';
 import { LocalDefaultsProvider } from '@/core/remote-config/provider';
 import { createMockCatalogDataSource } from '@/features/catalog/data/mock/mockDataSource';
+import { createRemoteCatalogDataSource } from '@/features/catalog/data/remote/remoteDataSource';
+import type { CatalogRepository } from '@/features/catalog/domain/repository';
 import { createGetCategories } from '@/features/catalog/domain/usecases';
 import { createMockProductDataSource } from '@/features/product/data/mock/mockDataSource';
+import { createRemoteProductDataSource } from '@/features/product/data/remote/remoteDataSource';
 import { createProductRepository } from '@/features/product/data/repository';
+import type { ProductRepository } from '@/features/product/domain/repository';
 import {
   createGetFeaturedProduct,
   createGetProductDetail,
   createGetSimilarProducts,
 } from '@/features/product/domain/usecases';
 import { createMockSearchDataSource } from '@/features/search/data/mock/mockDataSource';
+import { createRemoteSearchDataSource } from '@/features/search/data/remote/remoteDataSource';
 import { createSearchRepository } from '@/features/search/data/repository';
+import type { SearchRepository } from '@/features/search/domain/repository';
 import { createSearchProducts } from '@/features/search/domain/usecases';
 
 import type { Container } from './types';
 
-function createProductSource() {
-  if (env.dataSource === 'api') {
-    throw new Error('Remote product data source is not available in this step.');
+function createSources(runtime: Env): {
+  product: ProductRepository;
+  catalog: CatalogRepository;
+  search: SearchRepository;
+} {
+  if (runtime.dataSource === 'api') {
+    const client = createApiClient({ baseURL: runtime.apiBaseUrl });
+
+    return {
+      product: createRemoteProductDataSource(client, runtime.apiBaseUrl),
+      catalog: createRemoteCatalogDataSource(client),
+      search: createRemoteSearchDataSource(client, runtime.apiBaseUrl),
+    };
   }
 
-  return createMockProductDataSource();
+  return {
+    product: createMockProductDataSource(),
+    catalog: createMockCatalogDataSource(),
+    search: createMockSearchDataSource(),
+  };
 }
 
-function createSearchSource() {
-  if (env.dataSource === 'api') {
-    throw new Error('Remote search data source is not available in this step.');
-  }
-
-  return createMockSearchDataSource();
-}
-
-export function createContainer(overrides: Partial<Container> = {}): Container {
-  const productRepository = createProductRepository(createProductSource());
-  const catalogRepository = createMockCatalogDataSource();
-  const searchRepository = createSearchRepository(createSearchSource());
+export function createContainer(overrides: Partial<Container> = {}, runtime: Env = env): Container {
+  const sources = createSources(runtime);
+  const productRepository = createProductRepository(sources.product, {
+    dataSource: runtime.dataSource,
+  });
+  const searchRepository = createSearchRepository(sources.search);
 
   return {
     getFeaturedProduct: createGetFeaturedProduct(productRepository),
@@ -43,7 +58,7 @@ export function createContainer(overrides: Partial<Container> = {}): Container {
     getSimilarProducts: createGetSimilarProducts(productRepository),
     peekProductDetail: (productId) =>
       productId ? productRepository.peekDetail(productId) : productRepository.peekFeatured(),
-    getCategories: createGetCategories(catalogRepository),
+    getCategories: createGetCategories(sources.catalog),
     searchProducts: createSearchProducts(searchRepository),
     remoteConfig: new LocalDefaultsProvider(),
     analytics,

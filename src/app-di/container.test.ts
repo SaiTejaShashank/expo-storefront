@@ -20,4 +20,19 @@ describe('createContainer', () => {
 
     await expect(container.getFeaturedProduct()).rejects.toThrow('fake');
   });
+
+  it('keeps mock sources when the data source is mock', async () => {
+    const container = createContainer(
+      {},
+      { dataSource: 'mock', apiBaseUrl: 'https://api.example.test' },
+    );
+
+    await expect(container.getFeaturedProduct()).resolves.toMatchObject({ id: 'tiger-tee-red' });
+  });
+
+  it('selects remote sources when the data source is api', () => {
+    expect(() =>
+      createContainer({}, { dataSource: 'api', apiBaseUrl: 'https://api.example.test' }),
+    ).not.toThrow();
+  });
 });
