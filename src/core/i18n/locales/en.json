@@ -26,6 +26,9 @@
     "home": "Home",
     "search": "Search products",
     "size": "Size {{size}}",
-    "sizeOutOfStock": "Size {{size}}, out of stock"
+    "sizeOutOfStock": "Size {{size}}, out of stock",
+    "colour": "Colour {{name}}",
+    "openImage": "Open image full screen",
+    "close": "Close"
   }
 }
