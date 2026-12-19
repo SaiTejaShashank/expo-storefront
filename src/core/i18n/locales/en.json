@@ -8,6 +8,8 @@
   "pdp": {
     "logo": "LOGO",
     "addToBag": "Add to bag",
+    "selectSize": "Select a size",
+    "addedToBag": "Added to bag",
     "description": "Description",
     "seeMore": "See more products",
     "availableSizes": "Available Sizes",
