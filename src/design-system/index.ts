@@ -1,5 +1,14 @@
-export { Icon, Image, Pressable, Text } from './atoms';
-export type { IconName, IconProps, IconSize, ImageProps, PressableProps, TextProps } from './atoms';
+export { Divider, Icon, Image, Pressable, Skeleton, Text } from './atoms';
+export type {
+  DividerProps,
+  IconName,
+  IconProps,
+  IconSize,
+  ImageProps,
+  PressableProps,
+  SkeletonProps,
+  TextProps,
+} from './atoms';
 export { embeddedFonts } from './fonts';
 export { defaultTheme, makeStyles, ThemeProvider, themes, useTheme } from './theme';
 export type { Theme, ThemeId } from './theme';
