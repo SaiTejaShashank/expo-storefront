@@ -15,6 +15,7 @@ import {
   makeSelectSimilarCards,
   makeSelectSimilarStatus,
 } from '../../store/productSelectors';
+import { sizeSelected } from '../../store/productSlice';
 import { fetchProductDetail, fetchSimilarProducts } from '../../store/productThunks';
 import type {
   DetailStatus,
@@ -155,9 +156,16 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
     loadDetail();
   }, [loadDetail]);
 
-  const selectSize = useCallback((code: string) => {
-    setSelectedSize(code);
-  }, []);
+  const selectSize = useCallback(
+    (code: string) => {
+      setSelectedSize(code);
+
+      if (product) {
+        dispatch(sizeSelected({ productId: product.id, size: code }));
+      }
+    },
+    [dispatch, product],
+  );
 
   const addToBag = useCallback(() => {
     if (product && selectedSize) {

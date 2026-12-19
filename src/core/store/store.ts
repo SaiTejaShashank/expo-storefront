@@ -4,12 +4,14 @@ import { container } from '@/app-di/container';
 import type { Container } from '@/app-di/types';
 import { readPersistedBag, startBagPersistence } from '@/features/bag/store/bagPersistence';
 
+import { startProductAnalytics } from './analyticsListener';
 import { rootReducer } from './rootReducer';
 import type { RootState } from './rootReducer';
 
 export function createAppStore(extra: Container = container) {
   const listener = createListenerMiddleware<RootState>();
   startBagPersistence(listener);
+  startProductAnalytics(listener, extra.analytics);
 
   return configureStore({
     reducer: rootReducer,

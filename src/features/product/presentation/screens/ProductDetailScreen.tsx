@@ -114,26 +114,14 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
 
   const onSelectSize = useCallback(
     (code: string) => {
-      const currentId = state.product?.id ?? productId;
-      if (currentId) {
-        container.analytics.track({ name: 'size_select', productId: currentId, size: code });
-      }
       actions.selectSize(code);
     },
-    [actions, container.analytics, productId, state.product?.id],
+    [actions],
   );
 
   const onAddToBag = useCallback(() => {
-    const currentId = state.product?.id ?? productId;
-    if (currentId && state.selectedSize) {
-      container.analytics.track({
-        name: 'add_to_bag',
-        productId: currentId,
-        size: state.selectedSize,
-      });
-    }
     actions.addToBag();
-  }, [actions, container.analytics, productId, state.product?.id, state.selectedSize]);
+  }, [actions]);
 
   const sectionActions = useMemo(
     () => ({ ...actions, selectSize: onSelectSize, addToBag: onAddToBag }),

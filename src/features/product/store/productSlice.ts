@@ -108,6 +108,9 @@ const productSlice = createSlice({
     upsertProducts(state, action: PayloadAction<ProductEntity[]>) {
       upsertProductEntities(state, action.payload);
     },
+    sizeSelected(_state, _action: PayloadAction<{ productId: string; size: string }>) {
+      return;
+    },
     detailPending(
       state,
       action: PayloadAction<{ key: string; requestId: string; productId: string | null }>,
@@ -344,6 +347,7 @@ const productSlice = createSlice({
 
 export const {
   upsertProducts,
+  sizeSelected,
   detailPending,
   detailFulfilled,
   detailRejected,
