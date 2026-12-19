@@ -1,3 +1,4 @@
+import type { RemoteConfigProvider } from '@/core/remote-config/provider';
 import type { GetCategories } from '@/features/catalog/domain/usecases';
 import type {
   GetFeaturedProduct,
@@ -10,4 +11,5 @@ export type Container = {
   getProductDetail: GetProductDetail;
   getSimilarProducts: GetSimilarProducts;
   getCategories: GetCategories;
+  remoteConfig: RemoteConfigProvider;
 };

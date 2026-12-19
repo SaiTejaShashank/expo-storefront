@@ -1,4 +1,5 @@
 import { env } from '@/core/config/env';
+import { LocalDefaultsProvider } from '@/core/remote-config/provider';
 import { createMockCatalogDataSource } from '@/features/catalog/data/mock/mockDataSource';
 import { createGetCategories } from '@/features/catalog/domain/usecases';
 import { createMockProductDataSource } from '@/features/product/data/mock/mockDataSource';
@@ -28,6 +29,7 @@ export function createContainer(overrides: Partial<Container> = {}): Container {
     getProductDetail: createGetProductDetail(productRepository),
     getSimilarProducts: createGetSimilarProducts(productRepository),
     getCategories: createGetCategories(catalogRepository),
+    remoteConfig: new LocalDefaultsProvider(),
     ...overrides,
   };
 }
