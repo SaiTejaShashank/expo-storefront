@@ -12,7 +12,7 @@ export async function renderWithProviders(
   ui: ReactElement,
   options?: RenderOptions & { container?: Container },
 ) {
-  const container = options?.container ?? createContainer();
+  const { container = createContainer(), ...renderOptions } = options ?? {};
 
   function Wrapper({ children }: { children: ReactNode }) {
     return (
@@ -24,5 +24,5 @@ export async function renderWithProviders(
     );
   }
 
-  return render(ui, { ...options, wrapper: Wrapper });
+  return render(ui, { ...renderOptions, wrapper: Wrapper });
 }

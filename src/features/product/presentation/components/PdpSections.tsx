@@ -1,0 +1,116 @@
+import { memo } from 'react';
+
+import type { SectionConfig } from '@/core/remote-config/schema';
+import { isPdpSectionType, type PdpSectionType } from '@/core/remote-config/sectionRegistry';
+
+import type { Product } from '../../domain/models';
+import type { ProductDetailActions } from '../viewModels/useProductDetailViewModel';
+import type { ProductDetailState } from '../viewModels/productDetailReducer';
+import { AddToBagSection } from './AddToBagSection';
+import { ColorsSection } from './ColorsSection';
+import { DescriptionSection } from './DescriptionSection';
+import { GallerySection } from './GallerySection';
+import { SimilarSection } from './SimilarSection';
+import { SizesSection } from './SizesSection';
+import { SummarySection } from './SummarySection';
+
+export type PdpSectionsProps = {
+  product: Product;
+  state: ProductDetailState;
+  actions: ProductDetailActions;
+  addedToBagLabel: string;
+  selectSizeHint: string;
+  onZoomPress: () => void;
+  onColorPress: (productId: string) => void;
+  onSimilarPress: (productId: string) => void;
+};
+
+function collapsedLines(section: SectionConfig): number {
+  const value = section.props?.collapsedLines;
+  return typeof value === 'number' ? value : 6;
+}
+
+function PdpSectionsComponent({
+  product,
+  state,
+  actions,
+  addedToBagLabel,
+  selectSizeHint,
+  onZoomPress,
+  onColorPress,
+  onSimilarPress,
+}: PdpSectionsProps) {
+  const needsSize = product.sizes.length > 0;
+  const addDisabled = needsSize && !state.selectedSize;
+
+  return (
+    <>
+      {state.sections.map((section) => {
+        if (!isPdpSectionType(section.type)) {
+          return null;
+        }
+
+        const type: PdpSectionType = section.type;
+
+        switch (type) {
+          case 'pdp.gallery':
+            return (
+              <GallerySection key={section.id} image={product.image} onZoomPress={onZoomPress} />
+            );
+          case 'pdp.summary':
+            return <SummarySection key={section.id} title={product.title} price={product.price} />;
+          case 'pdp.sizes':
+            return (
+              <SizesSection
+                key={section.id}
+                sizes={product.sizes}
+                selectedSize={state.selectedSize}
+                onSelect={actions.selectSize}
+              />
+            );
+          case 'pdp.colors':
+            return (
+              <ColorsSection
+                key={section.id}
+                colors={product.colors}
+                selectedProductId={product.id}
+                onSelect={onColorPress}
+              />
+            );
+          case 'pdp.addToBag':
+            return (
+              <AddToBagSection
+                key={section.id}
+                disabled={addDisabled}
+                hint={addDisabled ? selectSizeHint : undefined}
+                toast={state.toast ? addedToBagLabel : null}
+                onPress={actions.addToBag}
+              />
+            );
+          case 'pdp.description':
+            return (
+              <DescriptionSection
+                key={section.id}
+                description={product.description}
+                collapsedLines={collapsedLines(section)}
+              />
+            );
+          case 'pdp.similar':
+            return (
+              <SimilarSection
+                key={section.id}
+                similar={state.similar}
+                onPress={(item) => onSimilarPress(item.id)}
+                onEndReached={actions.loadMoreSimilar}
+                onRetryPage={actions.retrySimilarPage}
+              />
+            );
+          default:
+            return null;
+        }
+      })}
+    </>
+  );
+}
+
+export const PdpSections = memo(PdpSectionsComponent);
