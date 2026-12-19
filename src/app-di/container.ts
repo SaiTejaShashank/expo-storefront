@@ -10,6 +10,9 @@ import {
   createGetProductDetail,
   createGetSimilarProducts,
 } from '@/features/product/domain/usecases';
+import { createMockSearchDataSource } from '@/features/search/data/mock/mockDataSource';
+import { createSearchRepository } from '@/features/search/data/repository';
+import { createSearchProducts } from '@/features/search/domain/usecases';
 
 import type { Container } from './types';
 
@@ -21,15 +24,25 @@ function createProductSource() {
   return createMockProductDataSource();
 }
 
+function createSearchSource() {
+  if (env.dataSource === 'api') {
+    throw new Error('Remote search data source is not available in this step.');
+  }
+
+  return createMockSearchDataSource();
+}
+
 export function createContainer(overrides: Partial<Container> = {}): Container {
   const productRepository = createProductRepository(createProductSource());
   const catalogRepository = createMockCatalogDataSource();
+  const searchRepository = createSearchRepository(createSearchSource());
 
   return {
     getFeaturedProduct: createGetFeaturedProduct(productRepository),
     getProductDetail: createGetProductDetail(productRepository),
     getSimilarProducts: createGetSimilarProducts(productRepository),
     getCategories: createGetCategories(catalogRepository),
+    searchProducts: createSearchProducts(searchRepository),
     remoteConfig: new LocalDefaultsProvider(),
     analytics,
     ...overrides,

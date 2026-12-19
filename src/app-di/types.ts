@@ -6,12 +6,14 @@ import type {
   GetProductDetail,
   GetSimilarProducts,
 } from '@/features/product/domain/usecases';
+import type { SearchProducts } from '@/features/search/domain/usecases';
 
 export type Container = {
   getFeaturedProduct: GetFeaturedProduct;
   getProductDetail: GetProductDetail;
   getSimilarProducts: GetSimilarProducts;
   getCategories: GetCategories;
+  searchProducts: SearchProducts;
   remoteConfig: RemoteConfigProvider;
   analytics: Analytics;
 };
