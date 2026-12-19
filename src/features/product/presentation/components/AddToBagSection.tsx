@@ -9,6 +9,8 @@ export type AddToBagSectionProps = {
   hint?: string;
   toast: string | null;
   onPress: () => void;
+  variant?: 'inline' | 'sticky';
+  bottomInset?: number;
 };
 
 const useStyles = makeStyles((theme) => ({
@@ -30,9 +32,26 @@ const useStyles = makeStyles((theme) => ({
   toast: {
     paddingVertical: theme.spacing.xs,
   },
+  sticky: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: theme.colors.background,
+    borderTopWidth: theme.sizes.hairline,
+    borderTopColor: theme.colors.border,
+    paddingBottom: theme.spacing.md,
+  },
 }));
 
-function AddToBagSectionComponent({ disabled, hint, toast, onPress }: AddToBagSectionProps) {
+function AddToBagSectionComponent({
+  disabled,
+  hint,
+  toast,
+  onPress,
+  variant = 'inline',
+  bottomInset = 0,
+}: AddToBagSectionProps) {
   const { t } = useTranslation();
   const styles = useStyles();
 
@@ -43,7 +62,20 @@ function AddToBagSectionComponent({ disabled, hint, toast, onPress }: AddToBagSe
   }, [toast]);
 
   return (
-    <View style={styles.wrap}>
+    <View
+      testID={variant === 'sticky' ? 'add-to-bag-sticky' : 'add-to-bag-inline'}
+      style={[
+        styles.wrap,
+        variant === 'sticky' ? styles.sticky : null,
+        variant === 'sticky'
+          ? {
+              paddingBottom:
+                bottomInset +
+                (typeof styles.sticky.paddingBottom === 'number' ? styles.sticky.paddingBottom : 0),
+            }
+          : null,
+      ]}
+    >
       {hint ? (
         <Text variant="caption" color="textSecondary">
           {hint}

@@ -91,6 +91,35 @@ describe('ProductDetailScreen', () => {
     expect(tabs[1]).toBe('MEN');
   });
 
+  it('renders the sticky add-to-bag variant from a swapped config provider', async () => {
+    const view = await renderWithProviders(<ProductDetailScreen />, {
+      container: createContainer({
+        remoteConfig: {
+          getConfig: () => ({
+            ...remoteConfigDefaults,
+            experiments: {
+              pdp_add_to_bag_cta: {
+                enabled: true,
+                salt: 'v1',
+                variants: [
+                  { id: 'inline', weight: 0 },
+                  { id: 'sticky', weight: 100 },
+                ],
+                fallbackVariant: 'inline',
+              },
+            },
+          }),
+        },
+      }),
+    });
+
+    await waitFor(() => {
+      expect(view.getByTestId('add-to-bag-sticky')).toBeTruthy();
+    });
+
+    expect(view.queryByTestId('add-to-bag-inline')).toBeNull();
+  });
+
   it('shows not-found copy for a missing product', async () => {
     const view = await renderWithProviders(<ProductDetailScreen productId="missing" />, {
       container: createContainer({

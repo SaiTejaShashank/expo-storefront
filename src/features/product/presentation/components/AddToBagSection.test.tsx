@@ -21,6 +21,14 @@ describe('AddToBagSection', () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
+  it('renders the sticky variant', async () => {
+    const view = await renderWithProviders(
+      <AddToBagSection disabled={false} toast={null} onPress={jest.fn()} variant="sticky" />,
+    );
+
+    expect(view.getByTestId('add-to-bag-sticky')).toBeTruthy();
+  });
+
   it('adds to the local bag and shows the toast', async () => {
     const onPress = jest.fn();
     const view = await renderWithProviders(

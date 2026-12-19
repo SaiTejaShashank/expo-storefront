@@ -85,6 +85,10 @@ function PdpSectionsComponent({
               />
             );
           case 'pdp.addToBag':
+            if (state.addToBagVariant === 'sticky') {
+              return null;
+            }
+
             return (
               <AddToBagSection
                 key={section.id}

@@ -26,6 +26,7 @@ export type ProductDetailState = {
   sections: SectionConfig[];
   bagCount: number;
   toast: string | null;
+  addToBagVariant: string;
 };
 
 export type ProductDetailAction =
@@ -64,6 +65,7 @@ export function createInitialState(
     sections,
     bagCount: 0,
     toast: null,
+    addToBagVariant: 'inline',
   };
 }
 

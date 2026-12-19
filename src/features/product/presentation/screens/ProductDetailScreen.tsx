@@ -8,6 +8,7 @@ import { useContainer } from '@/app-di/ContainerProvider';
 import { EmptyState, ErrorState, makeStyles } from '@ds';
 
 import type { ProductPreview } from '../../domain/models';
+import { AddToBagSection } from '../components/AddToBagSection';
 import { PdpHeader } from '../components/PdpHeader';
 import { PdpSections } from '../components/PdpSections';
 import { PdpSkeleton } from '../components/PdpSkeleton';
@@ -38,6 +39,9 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
   const container = useContainer();
   const scrollRef = useRef<ScrollView>(null);
   const { state, actions } = useProductDetailViewModel({ productId, preview });
+  const stickyCta = state.status === 'content' && state.addToBagVariant === 'sticky';
+  const needsSize = Boolean(state.product && state.product.sizes.length > 0);
+  const addDisabled = needsSize && !state.selectedSize;
 
   useEffect(() => {
     if (state.status === 'content' && state.product) {
@@ -176,18 +180,34 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
           <EmptyState title={t('pdp.notFoundTitle')} message={t('pdp.notFoundMessage')} />
         ) : null}
         {state.status === 'content' && state.product ? (
-          <ScrollView ref={scrollRef}>
-            <PdpSections
-              product={state.product}
-              state={state}
-              actions={sectionActions}
-              addedToBagLabel={t('pdp.addedToBag')}
-              selectSizeHint={t('pdp.selectSize')}
-              onZoomPress={onZoomPress}
-              onColorPress={onColorPress}
-              onSimilarPress={onSimilarPress}
-            />
-          </ScrollView>
+          <>
+            <ScrollView
+              ref={scrollRef}
+              contentContainerStyle={stickyCta ? { paddingBottom: 96 } : undefined}
+            >
+              <PdpSections
+                product={state.product}
+                state={state}
+                actions={sectionActions}
+                addedToBagLabel={t('pdp.addedToBag')}
+                selectSizeHint={t('pdp.selectSize')}
+                onZoomPress={onZoomPress}
+                onColorPress={onColorPress}
+                onSimilarPress={onSimilarPress}
+              />
+            </ScrollView>
+            {stickyCta ? (
+              <SafeAreaView edges={['bottom']}>
+                <AddToBagSection
+                  variant="sticky"
+                  disabled={addDisabled}
+                  hint={addDisabled ? t('pdp.selectSize') : undefined}
+                  toast={state.toast ? t('pdp.addedToBag') : null}
+                  onPress={onAddToBag}
+                />
+              </SafeAreaView>
+            ) : null}
+          </>
         ) : null}
       </View>
     </SafeAreaView>

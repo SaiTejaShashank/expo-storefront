@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { useExperiment } from '@/core/experiments/useExperiment';
 import { selectCategoryNavigation, selectPdpSections } from '@/core/remote-config/selectors';
 import { resolvePdpSections } from '@/core/remote-config/sectionRegistry';
 import { useAppDispatch, useAppSelector } from '@/core/store/hooks';
@@ -92,6 +93,7 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
   const dispatch = useAppDispatch();
   const sections = resolvePdpSections(useAppSelector(selectPdpSections));
   const categoryNavigation = useAppSelector(selectCategoryNavigation);
+  const { variant: addToBagVariant } = useExperiment('pdp_add_to_bag_cta');
   const selectDetailStatus = useMemo(() => makeSelectDetailStatus(), []);
   const selectProductDetail = useMemo(() => makeSelectProductDetail(), []);
   const selectSimilarStatus = useMemo(() => makeSelectSimilarStatus(), []);
@@ -215,6 +217,7 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
       sections,
       bagCount,
       toast,
+      addToBagVariant,
     },
     actions: {
       retry,
