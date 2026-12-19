@@ -24,7 +24,8 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.storefront.app.dev"
+      "package": "com.storefront.app.dev",
+      "allowBackup": false
     },
     "web": {
       "output": "static",
@@ -49,6 +50,16 @@
         }
       ],
       "expo-router",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "usesCleartextTraffic": false
+          }
+        }
+      ],
       [
         "expo-splash-screen",
         {
