@@ -1,4 +1,5 @@
 import {
+  aspectRatios,
   colors,
   elevation,
   motion,
@@ -21,6 +22,7 @@ export const defaultTheme = {
   typography,
   zIndex,
   sizes,
+  aspectRatios,
 } as const;
 
 export const themes = {

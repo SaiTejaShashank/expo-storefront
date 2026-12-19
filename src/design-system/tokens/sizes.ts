@@ -1,3 +1,7 @@
+export const aspectRatios = {
+  product: 4 / 5,
+} as const;
+
 export const sizes = {
   hitTarget: 44,
   iconSm: 16,

@@ -1,4 +1,6 @@
 export { Divider, Icon, Image, Pressable, Skeleton, Text } from './atoms';
+export { ProductCard } from './organisms';
+export type { ProductCardModel, ProductCardProps } from './organisms';
 export {
   Button,
   CategoryTabs,
@@ -43,6 +45,7 @@ export {
   contrastRatio,
   elevation,
   fontFamilies,
+  aspectRatios,
   maxFontSizeMultiplier,
   motion,
   opacity,
