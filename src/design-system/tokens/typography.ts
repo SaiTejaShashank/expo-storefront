@@ -1,3 +1,5 @@
+export const maxFontSizeMultiplier = 1.5;
+
 export const fontFamilies = {
   light: 'Roboto-Light',
   regular: 'Roboto-Regular',
