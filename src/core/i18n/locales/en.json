@@ -6,6 +6,7 @@
     "search": "Search"
   },
   "pdp": {
+    "logo": "LOGO",
     "addToBag": "Add to bag",
     "description": "Description",
     "seeMore": "See more products",
@@ -22,6 +23,7 @@
   },
   "a11y": {
     "logo": "Store logo",
+    "home": "Home",
     "search": "Search products",
     "size": "Size {{size}}",
     "sizeOutOfStock": "Size {{size}}, out of stock"

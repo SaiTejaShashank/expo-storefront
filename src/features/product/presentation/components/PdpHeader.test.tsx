@@ -1,0 +1,35 @@
+import { userEvent } from '@testing-library/react-native';
+
+import { renderWithProviders } from '../test/renderWithProviders';
+import { PdpHeader } from './PdpHeader';
+
+const categories = [
+  { id: 'men', label: 'MEN' },
+  { id: 'women', label: 'WOMEN' },
+];
+
+describe('PdpHeader', () => {
+  it('exposes logo, tabs and search with the planned actions', async () => {
+    const onLogoPress = jest.fn();
+    const onCategoryPress = jest.fn();
+    const onSearchPress = jest.fn();
+    const view = await renderWithProviders(
+      <PdpHeader
+        categories={categories}
+        selectedCategoryId="men"
+        onLogoPress={onLogoPress}
+        onCategoryPress={onCategoryPress}
+        onSearchPress={onSearchPress}
+      />,
+    );
+
+    const user = userEvent.setup();
+    await user.press(view.getByRole('link', { name: 'Home' }));
+    await user.press(view.getByRole('tab', { name: 'WOMEN' }));
+    await user.press(view.getByRole('search', { name: 'Search products' }));
+
+    expect(onLogoPress).toHaveBeenCalledTimes(1);
+    expect(onCategoryPress).toHaveBeenCalledWith('women');
+    expect(onSearchPress).toHaveBeenCalledTimes(1);
+  });
+});
