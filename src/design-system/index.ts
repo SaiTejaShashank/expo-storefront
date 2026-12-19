@@ -1,6 +1,6 @@
 export { Divider, Icon, Image, Pressable, Skeleton, Text } from './atoms';
-export { ProductCard } from './organisms';
-export type { ProductCardModel, ProductCardProps } from './organisms';
+export { HorizontalProductList, ProductCard } from './organisms';
+export type { HorizontalProductListProps, ProductCardModel, ProductCardProps } from './organisms';
 export {
   Button,
   CategoryTabs,

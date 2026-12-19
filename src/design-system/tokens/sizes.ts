@@ -4,6 +4,10 @@ export const aspectRatios = {
 
 export const sizes = {
   hitTarget: 44,
+  railItem: 120,
+  listDrawDistance: 250,
+  gridColumns: 2,
+  endReachedThreshold: 0.5,
   iconSm: 16,
   iconMd: 20,
   iconLg: 24,
