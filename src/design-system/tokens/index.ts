@@ -5,5 +5,6 @@ export { opacity, type OpacityToken } from './opacity';
 export { radii, type RadiiToken } from './radii';
 export { sizes, type SizeToken } from './sizes';
 export { spacing, type SpacingToken } from './spacing';
+export { motion } from './motion';
 export { fontFamilies, maxFontSizeMultiplier, typography, type TypographyRole } from './typography';
 export { zIndex, type ZIndexToken } from './zIndex';
