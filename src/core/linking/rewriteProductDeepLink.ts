@@ -1,5 +1,6 @@
 const PRODUCT_HOST = 'product';
 const SEARCH_HOST = 'search';
+const ACCOUNT_HOST = 'account';
 
 export function rewriteProductDeepLink(path: string): string {
   if (!path) {
@@ -18,6 +19,10 @@ export function rewriteProductDeepLink(path: string): string {
     return `/${path}`;
   }
 
+  if (path === ACCOUNT_HOST || path.startsWith(`${ACCOUNT_HOST}?`)) {
+    return `/${path}`;
+  }
+
   try {
     const url = new URL(path);
 
@@ -27,6 +32,10 @@ export function rewriteProductDeepLink(path: string): string {
 
     if (url.hostname === SEARCH_HOST) {
       return `/${SEARCH_HOST}${url.search}`;
+    }
+
+    if (url.hostname === ACCOUNT_HOST) {
+      return `/${ACCOUNT_HOST}${url.search}`;
     }
 
     if (url.pathname && url.pathname !== '/') {

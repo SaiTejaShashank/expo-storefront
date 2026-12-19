@@ -52,6 +52,14 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the ADRs in [docs/adr](docs
 
 The API contract is in [docs/API_CONTRACT.md](docs/API_CONTRACT.md). Step 0 ships DTO types and fixtures copied from the deployed backend so later screens can run without the network.
 
+## Navigation
+
+The app uses a Shop | Account tab bar. Shop is the featured product screen. Account is the logged-in profile. Search and product routes stay on the root stack so they can open above the tabs.
+
+The Account route is lazy: `React.lazy` + `Suspense` shows the account skeleton first, and Metro loads that screen's bundle when the Account tab is opened.
+
+Deep link: `storefront://account` (development builds use the variant scheme, for example `storefront-dev://account`).
+
 ## Current status
 
 Step 0 (`step-0/foundation`) is the project skeleton: strict TypeScript, lint, tests, env, MMKV, i18n, image URL helper, and the API contract.

@@ -23,4 +23,10 @@ describe('rewriteProductDeepLink', () => {
     expect(rewriteProductDeepLink('storefront://search?category=men')).toBe('/search?category=men');
     expect(rewriteProductDeepLink('search?q=tiger')).toBe('/search?q=tiger');
   });
+
+  it('maps storefront://account onto the account route', () => {
+    expect(rewriteProductDeepLink('storefront://account')).toBe('/account');
+    expect(rewriteProductDeepLink('account')).toBe('/account');
+    expect(rewriteProductDeepLink('/account')).toBe('/account');
+  });
 });

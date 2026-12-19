@@ -1,6 +1,6 @@
 import { waitFor } from '@testing-library/react-native';
 
-import Index from '../app/index';
+import Index from '../app/(tabs)/index';
 import { renderWithProviders } from '../src/features/product/presentation/test/renderWithProviders';
 
 jest.mock('expo-image', () => {
