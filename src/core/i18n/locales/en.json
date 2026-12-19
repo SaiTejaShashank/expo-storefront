@@ -24,8 +24,15 @@
   },
   "search": {
     "placeholder": "Search",
+    "idleHint": "Search for products by name or brand.",
     "empty": "No products found",
-    "results": "{{count}} results"
+    "emptyQuery": "No results for “{{q}}”",
+    "emptyMessage": "Try another search.",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "errorTitle": "Could not load search results",
+    "errorMessage": "Check your connection and try again.",
+    "pageError": "Could not load more products"
   },
   "account": {
     "title": "My account"
@@ -38,6 +45,7 @@
     "logo": "Store logo",
     "home": "Home",
     "search": "Search products",
+    "back": "Back",
     "size": "Size {{size}}",
     "sizeOutOfStock": "Size {{size}}, out of stock",
     "colour": "Colour {{name}}",

@@ -1,28 +1,13 @@
-import { View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 
-import { Text, makeStyles } from '@ds';
+import { SearchScreen } from '@/features/search/presentation/screens/SearchScreen';
 
-const useStyles = makeStyles((theme) => ({
-  screen: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: theme.colors.background,
-    padding: theme.spacing.lg,
-  },
-}));
+function first(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
 
 export default function SearchRoute() {
-  const { t } = useTranslation();
-  const styles = useStyles();
-  const { category } = useLocalSearchParams<{ category?: string }>();
+  const params = useLocalSearchParams<{ q?: string; category?: string }>();
 
-  return (
-    <View style={styles.screen}>
-      <Text variant="title">{t('search.placeholder')}</Text>
-      {category ? <Text variant="caption">{category}</Text> : null}
-    </View>
-  );
+  return <SearchScreen q={first(params.q)} category={first(params.category)} />;
 }
