@@ -4,6 +4,8 @@ import { useContainer } from '@/app-di/ContainerProvider';
 import { resolvePdpSections } from '@/core/remote-config/sectionRegistry';
 import { useAppDispatch, useAppSelector } from '@/core/store/hooks';
 
+import { selectBagCount } from '@/features/bag/store/bagSelectors';
+import { addBagLine } from '@/features/bag/store/bagSlice';
 import { selectCategories } from '@/features/catalog/store/catalogSelectors';
 import { fetchCategories } from '@/features/catalog/store/catalogThunks';
 import type { ProductPreview } from '../../domain/models';
@@ -100,7 +102,7 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
   const similarItems = useAppSelector((state) => selectSimilarCards(state, similarProductId));
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const categories = useAppSelector(selectCategories);
-  const [bagCount, setBagCount] = useState(0);
+  const bagCount = useAppSelector(selectBagCount);
   const [toast, setToast] = useState<string | null>(null);
   const [transitionEnded, setTransitionEnded] = useState(false);
   const detailRequestRef = useRef<{ abort: () => void } | null>(null);
@@ -158,9 +160,12 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
   }, []);
 
   const addToBag = useCallback(() => {
-    setBagCount((count) => count + 1);
+    if (product && selectedSize) {
+      dispatch(addBagLine({ productId: product.id, size: selectedSize }));
+    }
+
     setToast('added');
-  }, []);
+  }, [dispatch, product, selectedSize]);
 
   const clearToast = useCallback(() => {
     setToast(null);
