@@ -33,3 +33,7 @@ export function remove(key: string): void {
 export function clearAll(): void {
   storage.clearAll();
 }
+
+export function ensureStorageReady(): void {
+  storage.getString(namespacedKey('boot'));
+}

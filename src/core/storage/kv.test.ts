@@ -1,4 +1,4 @@
-import { clearAll, getJSON, remove, setJSON } from './kv';
+import { clearAll, ensureStorageReady, getJSON, remove, setJSON } from './kv';
 
 jest.mock('react-native-mmkv');
 
@@ -35,5 +35,9 @@ describe('kv storage', () => {
     remove('theme');
 
     expect(getJSON('theme')).toBeUndefined();
+  });
+
+  it('touches storage during boot without throwing', () => {
+    expect(() => ensureStorageReady()).not.toThrow();
   });
 });

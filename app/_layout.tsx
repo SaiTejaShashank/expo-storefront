@@ -1,11 +1,17 @@
+import { useEffect, useState } from 'react';
 import { Stack } from 'expo-router';
+import { useFonts } from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { I18nextProvider } from 'react-i18next';
 
 import { ContainerProvider } from '@/app-di/ContainerProvider';
 import { container } from '@/app-di/container';
 import i18n from '@/core/i18n';
-import { ThemeProvider, makeStyles } from '@ds';
+import { ensureStorageReady } from '@/core/storage/kv';
+import { ThemeProvider, fontFamilies, makeStyles } from '@ds';
+
+void SplashScreen.preventAutoHideAsync();
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -31,6 +37,29 @@ function RootStack() {
 }
 
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    [fontFamilies.light]: require('../assets/fonts/Roboto-Light.ttf'),
+    [fontFamilies.regular]: require('../assets/fonts/Roboto-Regular.ttf'),
+    [fontFamilies.medium]: require('../assets/fonts/Roboto-Medium.ttf'),
+  });
+  const [storageReady, setStorageReady] = useState(false);
+  const ready = (fontsLoaded || Boolean(fontError)) && storageReady;
+
+  useEffect(() => {
+    ensureStorageReady();
+    setStorageReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (ready) {
+      void SplashScreen.hideAsync();
+    }
+  }, [ready]);
+
+  if (!ready) {
+    return null;
+  }
+
   return (
     <I18nextProvider i18n={i18n}>
       <ThemeProvider>
