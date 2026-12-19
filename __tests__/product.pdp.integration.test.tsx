@@ -1,4 +1,5 @@
 import { act, userEvent, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
 
 import { resetMockKnob, setMockKnob } from '../src/features/product/data/mock/mockDataSource';
 import { renderApp } from '../src/features/product/presentation/test/renderApp';
@@ -116,6 +117,31 @@ describe('PDP integration', () => {
     await waitFor(() => {
       expect(view.getPathname()).toBe('/product/tiger-tee-black');
       expect(view.getByText('Tiger Medium Black')).toBeTruthy();
+    });
+  });
+
+  it('pushes a colour sibling so back returns to the previous PDP', async () => {
+    const view = await renderApp('/');
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+
+    await waitFor(() => {
+      expect(view.getByRole('button', { name: 'Colour Black' })).toBeTruthy();
+    });
+
+    await user.press(view.getByRole('button', { name: 'Colour Black' }));
+
+    await waitFor(() => {
+      expect(view.getPathname()).toBe('/product/tiger-tee-black');
+      expect(view.getByText('Tiger Medium Black')).toBeTruthy();
+    });
+
+    await act(async () => {
+      router.back();
+    });
+
+    await waitFor(() => {
+      expect(view.getPathname()).toBe('/');
+      expect(view.getByText('Tiger Medium Red')).toBeTruthy();
     });
   });
 });

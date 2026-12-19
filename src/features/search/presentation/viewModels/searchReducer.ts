@@ -1,4 +1,3 @@
-import type { Category } from '@/features/catalog/domain/models';
 import type { ProductCard } from '@/features/product/domain/models';
 
 export type SearchStatus = 'idle' | 'loading' | 'content' | 'empty' | 'error';
@@ -8,21 +7,18 @@ export type SearchMode = 'suggest' | 'results';
 export type SearchState = {
   input: string;
   query: string;
-  category: string | null;
   mode: SearchMode;
   status: SearchStatus;
   items: ProductCard[];
   nextCursor: string | null;
   hasMore: boolean;
   pageStatus: SearchPageStatus;
-  categories: Category[];
 };
 
 export type SearchAction =
   | { type: 'inputChanged'; input: string }
   | { type: 'queryCommitted'; query: string; mode: SearchMode }
   | { type: 'submitted' }
-  | { type: 'categorySelected'; category: string | null }
   | { type: 'loadStart' }
   | {
       type: 'loadSuccess';
@@ -40,26 +36,22 @@ export type SearchAction =
       hasMore: boolean;
     }
   | { type: 'loadMoreError' }
-  | { type: 'idle' }
-  | { type: 'categoriesLoaded'; categories: Category[] };
+  | { type: 'idle' };
 
-export function createInitialSearchState(args: { q?: string; category?: string }): SearchState {
+export function createInitialSearchState(args: { q?: string }): SearchState {
   const input = args.q ?? '';
-  const category = args.category?.trim() || null;
   const query = input;
-  const hasBrowse = Boolean(category) || query.trim().length > 0;
+  const hasQuery = query.trim().length > 0;
 
   return {
     input,
     query,
-    category,
-    mode: hasBrowse ? 'results' : 'suggest',
-    status: hasBrowse ? 'loading' : 'idle',
+    mode: hasQuery ? 'results' : 'suggest',
+    status: hasQuery ? 'loading' : 'idle',
     items: [],
     nextCursor: null,
     hasMore: false,
     pageStatus: 'idle',
-    categories: [],
   };
 }
 
@@ -77,14 +69,6 @@ export function searchReducer(state: SearchState, action: SearchAction): SearchS
       };
     case 'submitted':
       return { ...state, mode: 'results' };
-    case 'categorySelected':
-      return {
-        ...state,
-        category: action.category,
-        mode: 'results',
-        status: 'loading',
-        pageStatus: 'idle',
-      };
     case 'loadStart':
       return { ...state, status: 'loading', pageStatus: 'idle' };
     case 'loadSuccess':
@@ -137,8 +121,6 @@ export function searchReducer(state: SearchState, action: SearchAction): SearchS
         hasMore: false,
         pageStatus: 'idle',
       };
-    case 'categoriesLoaded':
-      return { ...state, categories: action.categories };
     default:
       return state;
   }

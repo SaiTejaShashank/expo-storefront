@@ -7,7 +7,7 @@ function first(value: string | string[] | undefined): string | undefined {
 }
 
 export default function SearchRoute() {
-  const params = useLocalSearchParams<{ q?: string; category?: string }>();
+  const params = useLocalSearchParams<{ q?: string }>();
 
-  return <SearchScreen q={first(params.q)} category={first(params.category)} />;
+  return <SearchScreen q={first(params.q)} />;
 }

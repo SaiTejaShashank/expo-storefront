@@ -1,22 +1,17 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect } from 'react';
 import { AccessibilityInfo, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { formatPrice } from '@/core/utils/formatPrice';
-import { EmptyState, ErrorState, ProductGrid, Text, makeStyles, type ProductCardModel } from '@ds';
+import { EmptyState, ErrorState, Text, makeStyles } from '@ds';
 
-import type { ProductCard } from '@/features/product/domain/models';
-import { CategoryChips } from '../components/CategoryChips';
-import { SearchGridSkeleton } from '../components/SearchGridSkeleton';
 import { SearchInput } from '../components/SearchInput';
 import { SuggestionList } from '../components/SuggestionList';
 import { useSearchViewModel } from '../viewModels/useSearchViewModel';
 
 export type SearchScreenProps = {
   q?: string;
-  category?: string;
 };
 
 const useStyles = makeStyles((theme) => ({
@@ -33,29 +28,17 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-function toCardModel(product: ProductCard): ProductCardModel {
-  return {
-    id: product.id,
-    title: product.title,
-    price: formatPrice(product.price.amount, product.price.currency),
-    image: product.image,
-    alt: product.image.alt,
-  };
-}
-
-export function SearchScreen({ q, category }: SearchScreenProps) {
+export function SearchScreen({ q }: SearchScreenProps) {
   const { t } = useTranslation();
   const styles = useStyles();
   const router = useRouter();
-  const { state, actions, autoFocus } = useSearchViewModel({ q, category });
-  const cards = useMemo(() => state.items.map(toCardModel), [state.items]);
+  const { state, actions, autoFocus } = useSearchViewModel({ q });
 
   useEffect(() => {
     router.setParams({
       q: state.input || undefined,
-      category: state.category || undefined,
     });
-  }, [router, state.category, state.input]);
+  }, [router, state.input]);
 
   useEffect(() => {
     if (state.status === 'content') {
@@ -112,11 +95,6 @@ export function SearchScreen({ q, category }: SearchScreenProps) {
         onSubmit={actions.submit}
         onBack={onBack}
       />
-      <CategoryChips
-        categories={state.categories}
-        selectedId={state.category}
-        onSelect={actions.selectCategory}
-      />
       <View style={styles.body}>
         {state.status === 'idle' ? (
           <View style={styles.hint}>
@@ -125,7 +103,13 @@ export function SearchScreen({ q, category }: SearchScreenProps) {
             </Text>
           </View>
         ) : null}
-        {state.status === 'loading' && state.mode === 'results' ? <SearchGridSkeleton /> : null}
+        {state.status === 'loading' ? (
+          <View style={styles.hint}>
+            <Text variant="body" color="textSecondary" accessibilityLabel={t('common.loading')}>
+              {t('common.loading')}
+            </Text>
+          </View>
+        ) : null}
         {state.status === 'error' ? (
           <ErrorState
             title={t('search.errorTitle')}
@@ -140,12 +124,9 @@ export function SearchScreen({ q, category }: SearchScreenProps) {
             message={t('search.emptyMessage')}
           />
         ) : null}
-        {state.status === 'content' && state.mode === 'suggest' ? (
-          <SuggestionList products={state.items} onPress={onProductPress} />
-        ) : null}
-        {state.status === 'content' && state.mode === 'results' ? (
-          <ProductGrid
-            products={cards}
+        {state.status === 'content' ? (
+          <SuggestionList
+            products={state.items}
             onPress={onProductPress}
             onEndReached={actions.loadMore}
             loadingMore={state.pageStatus === 'loadingMore'}
