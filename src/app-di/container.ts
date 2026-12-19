@@ -1,3 +1,4 @@
+import { analytics } from '@/core/analytics/analytics';
 import { env } from '@/core/config/env';
 import { LocalDefaultsProvider } from '@/core/remote-config/provider';
 import { createMockCatalogDataSource } from '@/features/catalog/data/mock/mockDataSource';
@@ -30,6 +31,7 @@ export function createContainer(overrides: Partial<Container> = {}): Container {
     getSimilarProducts: createGetSimilarProducts(productRepository),
     getCategories: createGetCategories(catalogRepository),
     remoteConfig: new LocalDefaultsProvider(),
+    analytics,
     ...overrides,
   };
 }

@@ -1,3 +1,4 @@
+import type { Analytics } from '@/core/analytics/analytics';
 import type { RemoteConfigProvider } from '@/core/remote-config/provider';
 import type { GetCategories } from '@/features/catalog/domain/usecases';
 import type {
@@ -12,4 +13,5 @@ export type Container = {
   getSimilarProducts: GetSimilarProducts;
   getCategories: GetCategories;
   remoteConfig: RemoteConfigProvider;
+  analytics: Analytics;
 };

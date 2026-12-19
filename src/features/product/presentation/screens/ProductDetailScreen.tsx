@@ -41,6 +41,12 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
   const config = container.remoteConfig.getConfig();
 
   useEffect(() => {
+    if (state.status === 'content' && state.product) {
+      container.analytics.track({ name: 'pdp_view', productId: state.product.id });
+    }
+  }, [container.analytics, state.product, state.status]);
+
+  useEffect(() => {
     const unsubscribe = navigation.addListener('transitionEnd' as never, () => {
       actions.onTransitionEnd();
     });
@@ -93,13 +99,57 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
 
   const onColorPress = useCallback(
     (id: string) => {
+      const currentId = state.product?.id ?? productId;
+      if (currentId) {
+        container.analytics.track({
+          name: 'color_select',
+          productId: currentId,
+          colorProductId: id,
+        });
+      }
       router.replace({ pathname: '/product/[id]', params: { id } });
     },
-    [router],
+    [container.analytics, productId, router, state.product?.id],
+  );
+
+  const onSelectSize = useCallback(
+    (code: string) => {
+      const currentId = state.product?.id ?? productId;
+      if (currentId) {
+        container.analytics.track({ name: 'size_select', productId: currentId, size: code });
+      }
+      actions.selectSize(code);
+    },
+    [actions, container.analytics, productId, state.product?.id],
+  );
+
+  const onAddToBag = useCallback(() => {
+    const currentId = state.product?.id ?? productId;
+    if (currentId && state.selectedSize) {
+      container.analytics.track({
+        name: 'add_to_bag',
+        productId: currentId,
+        size: state.selectedSize,
+      });
+    }
+    actions.addToBag();
+  }, [actions, container.analytics, productId, state.product?.id, state.selectedSize]);
+
+  const sectionActions = useMemo(
+    () => ({ ...actions, selectSize: onSelectSize, addToBag: onAddToBag }),
+    [actions, onAddToBag, onSelectSize],
   );
 
   const onSimilarPress = useCallback(
     (id: string) => {
+      const currentId = state.product?.id ?? productId;
+      if (currentId) {
+        container.analytics.track({
+          name: 'similar_click',
+          productId: currentId,
+          similarProductId: id,
+        });
+      }
       const item = state.similar.items.find((product) => product.id === id);
       router.push({
         pathname: '/product/[id]',
@@ -113,7 +163,7 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
         },
       });
     },
-    [router, state.similar.items],
+    [container.analytics, productId, router, state.product?.id, state.similar.items],
   );
 
   return (
@@ -149,7 +199,7 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
             <PdpSections
               product={state.product}
               state={state}
-              actions={actions}
+              actions={sectionActions}
               addedToBagLabel={t('pdp.addedToBag')}
               selectSizeHint={t('pdp.selectSize')}
               onZoomPress={onZoomPress}
