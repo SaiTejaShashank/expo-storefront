@@ -4,7 +4,7 @@ import { AppError } from '@/core/errors/appError';
 import type { Product, ProductCard, ProductImage } from '../../domain/models';
 import type { PageEnvelopeDto, ProductCardDto, ProductDetailDto } from '../dto';
 import { mapPage, mapProduct, mapSimilarProducts } from '../mappers';
-import type { ProductDataSource, ProductQuery } from '../repository';
+import type { ProductQuery, ProductRepository } from '../../domain/repository';
 import featuredFixture from './fixtures/featured.json';
 import notFoundFixture from './fixtures/not-found.json';
 import similarNextFixture from './fixtures/similar-next.json';
@@ -208,7 +208,7 @@ async function guardDetail(query?: ProductQuery): Promise<void> {
   }
 }
 
-export function createMockProductDataSource(): ProductDataSource {
+export function createMockProductDataSource(): ProductRepository {
   return {
     async getFeatured(query) {
       await guardDetail(query);

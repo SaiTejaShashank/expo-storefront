@@ -1,18 +1,8 @@
-import type { Page, Product, ProductCard } from '../domain/models';
+import type { ProductRepository } from '../domain/repository';
 
-export type ProductQuery = {
-  signal?: AbortSignal;
-};
+export type { ProductQuery, ProductRepository } from '../domain/repository';
 
-export type ProductDataSource = {
-  getFeatured(query?: ProductQuery): Promise<Product>;
-  getProduct(id: string, query?: ProductQuery): Promise<Product>;
-  getSimilar(id: string, cursor: string | null, query?: ProductQuery): Promise<Page<ProductCard>>;
-};
-
-export type ProductRepository = ProductDataSource;
-
-export function createProductRepository(source: ProductDataSource): ProductRepository {
+export function createProductRepository(source: ProductRepository): ProductRepository {
   return {
     getFeatured(query) {
       return source.getFeatured(query);
