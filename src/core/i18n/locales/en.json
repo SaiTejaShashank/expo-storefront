@@ -1,0 +1,29 @@
+{
+  "common": {
+    "appName": "Storefront",
+    "retry": "Retry",
+    "loading": "Loading",
+    "search": "Search"
+  },
+  "pdp": {
+    "addToBag": "Add to bag",
+    "description": "Description",
+    "seeMore": "See more products",
+    "availableSizes": "Available Sizes",
+    "colors": "Colors"
+  },
+  "search": {
+    "placeholder": "Search",
+    "empty": "No products found",
+    "results": "{{count}} results"
+  },
+  "account": {
+    "title": "My account"
+  },
+  "a11y": {
+    "logo": "Store logo",
+    "search": "Search products",
+    "size": "Size {{size}}",
+    "sizeOutOfStock": "Size {{size}}, out of stock"
+  }
+}

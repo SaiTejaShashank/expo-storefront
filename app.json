@@ -27,6 +27,12 @@
     },
     "plugins": [
       "expo-dev-client",
+      [
+        "expo-localization",
+        {
+          "supportedLocales": ["en"]
+        }
+      ],
       "expo-router",
       [
         "expo-splash-screen",
