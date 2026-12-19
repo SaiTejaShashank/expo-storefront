@@ -2,9 +2,10 @@ import { lazy, Suspense } from 'react';
 import { View } from 'react-native';
 
 import { AccountSkeleton } from '@/features/account/presentation/components/AccountSkeleton';
+import { loadAccountScreen } from '@/features/account/presentation/loadAccountScreen';
 import { makeStyles } from '@ds';
 
-const AccountScreen = lazy(() => import('@/features/account/presentation/screens/AccountScreen'));
+const AccountScreen = lazy(() => loadAccountScreen());
 
 const useStyles = makeStyles((theme) => ({
   fallback: {
