@@ -55,6 +55,28 @@ describe('PDP integration', () => {
     });
   });
 
+  it('ignores an out-of-stock size and keeps add to bag disabled', async () => {
+    const view = await renderApp('/');
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+
+    await waitFor(() => {
+      expect(view.getByRole('button', { name: 'Size XL, out of stock' })).toBeTruthy();
+    });
+
+    await user.press(view.getByRole('button', { name: 'Size XL, out of stock' }));
+
+    expect(view.getByRole('button', { name: 'Add to bag' })).toHaveProp('accessibilityState', {
+      disabled: true,
+    });
+    expect(view.getByRole('button', { name: 'Size XL, out of stock' })).toHaveProp(
+      'accessibilityState',
+      {
+        selected: false,
+        disabled: true,
+      },
+    );
+  });
+
   it('adds to the local bag after a size is selected', async () => {
     const view = await renderApp('/');
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });

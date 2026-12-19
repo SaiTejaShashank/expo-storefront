@@ -4,6 +4,7 @@ import { createContainer } from '@/app-di/container';
 import { AppError } from '@/core/errors/appError';
 import { createStoreWrapper } from '@/core/store/testUtils';
 
+import { resetMockKnob, setMockKnob } from '../../data/mock/mockDataSource';
 import type { Product } from '../../domain/models';
 import { useProductDetailViewModel } from './useProductDetailViewModel';
 
@@ -12,6 +13,10 @@ function wrapperFor(container = createContainer()) {
 }
 
 describe('useProductDetailViewModel', () => {
+  afterEach(() => {
+    resetMockKnob();
+  });
+
   it('loads featured detail then similar after the transition', async () => {
     const { result } = await renderHook(() => useProductDetailViewModel({}), {
       wrapper: wrapperFor(),
@@ -140,6 +145,70 @@ describe('useProductDetailViewModel', () => {
       expect(result.current.state.similar.status).toBe('hidden');
     });
 
+    expect(result.current.state.status).toBe('content');
+  });
+
+  it('appends the next similar page', async () => {
+    const { result } = await renderHook(() => useProductDetailViewModel({}), {
+      wrapper: wrapperFor(),
+    });
+
+    await waitFor(() => {
+      expect(result.current.state.status).toBe('content');
+    });
+
+    await act(async () => {
+      result.current.actions.onTransitionEnd();
+    });
+
+    await waitFor(() => {
+      expect(result.current.state.similar.status).toBe('content');
+    });
+
+    expect(result.current.state.similar.items).toHaveLength(4);
+    expect(result.current.state.similar.hasMore).toBe(true);
+
+    await act(async () => {
+      result.current.actions.loadMoreSimilar();
+    });
+
+    await waitFor(() => {
+      expect(result.current.state.similar.items.length).toBeGreaterThan(4);
+    });
+
+    expect(result.current.state.similar.items.map((item) => item.id)).toContain('tiger-tee-mint');
+  });
+
+  it('keeps similar items and marks a page error when a later page fails', async () => {
+    setMockKnob({ similar: 'pageError' });
+
+    const { result } = await renderHook(() => useProductDetailViewModel({}), {
+      wrapper: wrapperFor(),
+    });
+
+    await waitFor(() => {
+      expect(result.current.state.status).toBe('content');
+    });
+
+    await act(async () => {
+      result.current.actions.onTransitionEnd();
+    });
+
+    await waitFor(() => {
+      expect(result.current.state.similar.status).toBe('content');
+    });
+
+    const firstPageIds = result.current.state.similar.items.map((item) => item.id);
+
+    await act(async () => {
+      result.current.actions.loadMoreSimilar();
+    });
+
+    await waitFor(() => {
+      expect(result.current.state.similar.status).toBe('pageError');
+    });
+
+    expect(result.current.state.similar.items.map((item) => item.id)).toEqual(firstPageIds);
     expect(result.current.state.status).toBe('content');
   });
 });
