@@ -1,0 +1,238 @@
+import { createEntityAdapter, createSlice, type PayloadAction } from '@reduxjs/toolkit';
+
+import type { Product, ProductCard } from '../domain/models';
+
+export type ProductEntity = ProductCard & {
+  sizes?: Product['sizes'];
+  colors?: Product['colors'];
+  description?: Product['description'];
+  updatedAt?: string;
+};
+
+export type DetailRequestStatus = 'idle' | 'loading' | 'content' | 'error' | 'notFound';
+
+export type DetailStatus = {
+  status: DetailRequestStatus;
+  error: string | null;
+  requestId: string | null;
+  productId: string | null;
+};
+
+export type SimilarRequestStatus = 'idle' | 'loading' | 'content' | 'hidden';
+export type SimilarPageStatus = 'idle' | 'loadingMore' | 'pageError';
+
+export type SimilarStatus = {
+  ids: string[];
+  nextCursor: string | null;
+  hasMore: boolean;
+  status: SimilarRequestStatus;
+  pageStatus: SimilarPageStatus;
+  requestId: string | null;
+};
+
+export const FEATURED_DETAIL_KEY = 'featured';
+
+export const productsAdapter = createEntityAdapter<ProductEntity>();
+
+const emptyDetailStatus = (): DetailStatus => ({
+  status: 'idle',
+  error: null,
+  requestId: null,
+  productId: null,
+});
+
+const emptySimilarStatus = (): SimilarStatus => ({
+  ids: [],
+  nextCursor: null,
+  hasMore: false,
+  status: 'idle',
+  pageStatus: 'idle',
+  requestId: null,
+});
+
+function isFullProduct(entity: ProductEntity): entity is Product {
+  return Array.isArray(entity.sizes) && typeof entity.updatedAt === 'string';
+}
+
+function shouldReplaceEntity(
+  existing: ProductEntity | undefined,
+  incoming: ProductEntity,
+): boolean {
+  if (!existing) {
+    return true;
+  }
+
+  if (incoming.updatedAt) {
+    return existing.updatedAt !== incoming.updatedAt;
+  }
+
+  return !isFullProduct(existing);
+}
+
+export function upsertProductEntities(
+  state: ReturnType<typeof productsAdapter.getInitialState>,
+  entities: ProductEntity[],
+): void {
+  const next = entities.filter((entity) => shouldReplaceEntity(state.entities[entity.id], entity));
+
+  if (next.length > 0) {
+    productsAdapter.upsertMany(state, next);
+  }
+}
+
+const initialState = productsAdapter.getInitialState({
+  detailStatus: {} as Record<string, DetailStatus>,
+  similar: {} as Record<string, SimilarStatus>,
+});
+
+export type ProductState = typeof initialState;
+
+export function detailKeyFor(productId?: string): string {
+  return productId ?? FEATURED_DETAIL_KEY;
+}
+
+export function selectDetailStatus(state: ProductState, key: string): DetailStatus {
+  return state.detailStatus[key] ?? emptyDetailStatus();
+}
+
+export function selectSimilarStatus(state: ProductState, productId: string): SimilarStatus {
+  return state.similar[productId] ?? emptySimilarStatus();
+}
+
+const productSlice = createSlice({
+  name: 'product',
+  initialState,
+  reducers: {
+    upsertProducts(state, action: PayloadAction<ProductEntity[]>) {
+      upsertProductEntities(state, action.payload);
+    },
+    detailPending(
+      state,
+      action: PayloadAction<{ key: string; requestId: string; productId: string | null }>,
+    ) {
+      const { key, requestId, productId } = action.payload;
+      state.detailStatus[key] = {
+        status: 'loading',
+        error: null,
+        requestId,
+        productId,
+      };
+    },
+    detailFulfilled(
+      state,
+      action: PayloadAction<{ key: string; requestId: string; product: Product }>,
+    ) {
+      const current = state.detailStatus[action.payload.key];
+
+      if (!current || current.requestId !== action.payload.requestId) {
+        return;
+      }
+
+      upsertProductEntities(state, [action.payload.product]);
+      state.detailStatus[action.payload.key] = {
+        status: 'content',
+        error: null,
+        requestId: action.payload.requestId,
+        productId: action.payload.product.id,
+      };
+    },
+    detailRejected(
+      state,
+      action: PayloadAction<{
+        key: string;
+        requestId: string;
+        status: 'error' | 'notFound';
+        error: string;
+      }>,
+    ) {
+      const current = state.detailStatus[action.payload.key];
+
+      if (!current || current.requestId !== action.payload.requestId) {
+        return;
+      }
+
+      state.detailStatus[action.payload.key] = {
+        ...current,
+        status: action.payload.status,
+        error: action.payload.error,
+        productId: null,
+      };
+    },
+    similarPending(
+      state,
+      action: PayloadAction<{ productId: string; requestId: string; mode: 'first' | 'more' }>,
+    ) {
+      const current = selectSimilarStatus(state, action.payload.productId);
+      state.similar[action.payload.productId] = {
+        ...current,
+        status: action.payload.mode === 'first' ? 'loading' : current.status,
+        pageStatus: action.payload.mode === 'more' ? 'loadingMore' : 'idle',
+        requestId: action.payload.requestId,
+      };
+    },
+    similarFulfilled(
+      state,
+      action: PayloadAction<{
+        productId: string;
+        requestId: string;
+        mode: 'first' | 'more';
+        items: ProductCard[];
+        nextCursor: string | null;
+        hasMore: boolean;
+      }>,
+    ) {
+      const current = state.similar[action.payload.productId];
+
+      if (!current || current.requestId !== action.payload.requestId) {
+        return;
+      }
+
+      upsertProductEntities(state, action.payload.items);
+      const incomingIds = action.payload.items.map((item) => item.id);
+      state.similar[action.payload.productId] = {
+        ids: action.payload.mode === 'more' ? [...current.ids, ...incomingIds] : incomingIds,
+        nextCursor: action.payload.nextCursor,
+        hasMore: action.payload.hasMore,
+        status: 'content',
+        pageStatus: 'idle',
+        requestId: action.payload.requestId,
+      };
+    },
+    similarRejected(
+      state,
+      action: PayloadAction<{ productId: string; requestId: string; mode: 'first' | 'more' }>,
+    ) {
+      const current = state.similar[action.payload.productId];
+
+      if (!current || current.requestId !== action.payload.requestId) {
+        return;
+      }
+
+      if (action.payload.mode === 'first') {
+        state.similar[action.payload.productId] = {
+          ...emptySimilarStatus(),
+          status: 'hidden',
+          requestId: action.payload.requestId,
+        };
+        return;
+      }
+
+      state.similar[action.payload.productId] = {
+        ...current,
+        pageStatus: 'pageError',
+      };
+    },
+  },
+});
+
+export const {
+  upsertProducts,
+  detailPending,
+  detailFulfilled,
+  detailRejected,
+  similarPending,
+  similarFulfilled,
+  similarRejected,
+} = productSlice.actions;
+
+export const productReducer = productSlice.reducer;

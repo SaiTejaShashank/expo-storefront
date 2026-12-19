@@ -1,9 +1,9 @@
 import { combineReducers } from '@reduxjs/toolkit';
 
-const appReducer = (state = { ready: true }) => state;
+import { productReducer } from '@/features/product/store/productSlice';
 
 export const rootReducer = combineReducers({
-  app: appReducer,
+  product: productReducer,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;
