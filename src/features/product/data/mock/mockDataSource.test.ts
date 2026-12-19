@@ -5,7 +5,11 @@ import { createMockProductDataSource, resetMockKnob, setMockKnob } from './mockD
 
 describe('mock product data source', () => {
   const source = createMockProductDataSource();
-  const repository = createProductRepository(source);
+  let repository = createProductRepository(source);
+
+  beforeEach(() => {
+    repository = createProductRepository(source);
+  });
 
   afterEach(() => {
     resetMockKnob();

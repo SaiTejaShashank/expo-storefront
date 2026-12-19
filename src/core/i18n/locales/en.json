@@ -20,7 +20,8 @@
     "showLess": "Show less",
     "similarPageError": "Could not load more products",
     "availableSizes": "Available Sizes",
-    "colors": "Colors"
+    "colors": "Colors",
+    "priceRefreshing": "Updating price"
   },
   "search": {
     "placeholder": "Search",

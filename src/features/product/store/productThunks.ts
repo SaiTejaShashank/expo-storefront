@@ -5,6 +5,8 @@ import { isAppError, type AppErrorCode } from '@/core/errors/appError';
 import type { RootState } from '@/core/store/rootReducer';
 
 import type { Page, Product, ProductCard } from '../domain/models';
+import { detailKeyFor } from './productKeys';
+import { detailFromCache } from './productSlice';
 
 export type ProductThunkConfig = {
   extra: Container;
@@ -34,17 +36,32 @@ export const fetchProductDetail = createAsyncThunk<
   Product,
   FetchProductDetailArg,
   ProductThunkConfig
->('product/fetchDetail', async ({ productId }, { extra, signal, rejectWithValue }) => {
-  try {
-    if (productId) {
-      return await extra.getProductDetail(productId, { signal });
+>(
+  'product/fetchDetail',
+  async ({ productId }, { extra, signal, rejectWithValue, dispatch, requestId }) => {
+    const cached = extra.peekProductDetail(productId);
+
+    if (cached) {
+      dispatch(
+        detailFromCache({
+          key: detailKeyFor(productId),
+          requestId,
+          product: cached,
+        }),
+      );
     }
 
-    return await extra.getFeaturedProduct({ signal });
-  } catch (error) {
-    return rejectWithValue(toRejectValue(error));
-  }
-});
+    try {
+      if (productId) {
+        return await extra.getProductDetail(productId, { signal });
+      }
+
+      return await extra.getFeaturedProduct({ signal });
+    } catch (error) {
+      return rejectWithValue(toRejectValue(error));
+    }
+  },
+);
 
 export const fetchSimilarProducts = createAsyncThunk<
   Page<ProductCard>,

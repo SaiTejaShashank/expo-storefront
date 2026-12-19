@@ -41,6 +41,34 @@ describe('product thunks', () => {
     expect(store.getState().product.entities['tiger-tee-black']?.id).toBe('tiger-tee-black');
   });
 
+  it('paints cached detail immediately and flags the price as refreshing', async () => {
+    const real = createContainer();
+    const featured = await real.getFeaturedProduct();
+    let resolveRefresh: ((product: Product) => void) | undefined;
+
+    const store = createAppStore(
+      createContainer({
+        peekProductDetail: () => featured,
+        getFeaturedProduct: () =>
+          new Promise<Product>((resolve) => {
+            resolveRefresh = resolve;
+          }),
+      }),
+    );
+
+    const request = store.dispatch(fetchProductDetail({}));
+
+    expect(store.getState().product.detailStatus.featured?.status).toBe('content');
+    expect(store.getState().product.detailStatus.featured?.priceRefreshing).toBe(true);
+    expect(store.getState().product.entities[featured.id]?.id).toBe(featured.id);
+
+    resolveRefresh?.({ ...featured, price: { ...featured.price, amount: 199 } });
+    await request;
+
+    expect(store.getState().product.detailStatus.featured?.priceRefreshing).toBe(false);
+    expect(store.getState().product.entities[featured.id]?.price.amount).toBe(199);
+  });
+
   it('does not set a detail error when the request is aborted', async () => {
     const store = createAppStore(
       createContainer({

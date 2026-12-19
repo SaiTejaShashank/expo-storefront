@@ -199,6 +199,7 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
       status,
       preview: preview ?? null,
       product,
+      priceRefreshing: detail.priceRefreshing,
       selectedSize,
       categories,
       similar,

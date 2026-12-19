@@ -58,7 +58,14 @@ function PdpSectionsComponent({
               <GallerySection key={section.id} image={product.image} onZoomPress={onZoomPress} />
             );
           case 'pdp.summary':
-            return <SummarySection key={section.id} title={product.title} price={product.price} />;
+            return (
+              <SummarySection
+                key={section.id}
+                title={product.title}
+                price={product.price}
+                priceRefreshing={state.priceRefreshing}
+              />
+            );
           case 'pdp.sizes':
             return (
               <SizesSection

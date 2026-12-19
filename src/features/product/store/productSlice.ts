@@ -20,6 +20,7 @@ export type DetailStatus = {
   error: string | null;
   requestId: string | null;
   productId: string | null;
+  priceRefreshing: boolean;
 };
 
 export type SimilarRequestStatus = 'idle' | 'loading' | 'content' | 'hidden';
@@ -41,6 +42,7 @@ const EMPTY_DETAIL_STATUS: DetailStatus = {
   error: null,
   requestId: null,
   productId: null,
+  priceRefreshing: false,
 };
 
 const EMPTY_SIMILAR_STATUS: SimilarStatus = {
@@ -69,7 +71,16 @@ function shouldReplaceEntity(
   }
 
   if (incoming.updatedAt) {
-    return existing.updatedAt !== incoming.updatedAt;
+    if (existing.updatedAt !== incoming.updatedAt) {
+      return true;
+    }
+
+    return (
+      isFullProduct(incoming) &&
+      (existing.price.amount !== incoming.price.amount ||
+        existing.price.currency !== incoming.price.currency ||
+        existing.price.compareAt !== incoming.price.compareAt)
+    );
   }
 
   return !isFullProduct(existing);
@@ -121,6 +132,26 @@ const productSlice = createSlice({
         error: null,
         requestId,
         productId,
+        priceRefreshing: false,
+      };
+    },
+    detailFromCache(
+      state,
+      action: PayloadAction<{ key: string; requestId: string; product: Product }>,
+    ) {
+      const current = state.detailStatus[action.payload.key];
+
+      if (!current || current.requestId !== action.payload.requestId) {
+        return;
+      }
+
+      upsertProductEntities(state, [action.payload.product]);
+      state.detailStatus[action.payload.key] = {
+        status: 'content',
+        error: null,
+        requestId: action.payload.requestId,
+        productId: action.payload.product.id,
+        priceRefreshing: true,
       };
     },
     detailFulfilled(
@@ -139,6 +170,7 @@ const productSlice = createSlice({
         error: null,
         requestId: action.payload.requestId,
         productId: action.payload.product.id,
+        priceRefreshing: false,
       };
     },
     detailRejected(
@@ -237,6 +269,7 @@ const productSlice = createSlice({
           error: null,
           requestId: action.meta.requestId,
           productId: action.meta.arg.productId ?? null,
+          priceRefreshing: false,
         };
       })
       .addCase(fetchProductDetail.fulfilled, (state, action) => {
@@ -253,6 +286,7 @@ const productSlice = createSlice({
           error: null,
           requestId: action.meta.requestId,
           productId: action.payload.id,
+          priceRefreshing: false,
         };
       })
       .addCase(fetchProductDetail.rejected, (state, action) => {
@@ -269,8 +303,23 @@ const productSlice = createSlice({
               ...current,
               status: 'idle',
               error: null,
+              priceRefreshing: false,
+            };
+          } else if (current.priceRefreshing) {
+            state.detailStatus[key] = {
+              ...current,
+              priceRefreshing: false,
             };
           }
+          return;
+        }
+
+        if (current.status === 'content' && current.productId) {
+          state.detailStatus[key] = {
+            ...current,
+            priceRefreshing: false,
+            error: action.payload?.message ?? action.error.message ?? null,
+          };
           return;
         }
 
@@ -280,6 +329,7 @@ const productSlice = createSlice({
           status: notFound ? 'notFound' : 'error',
           error: action.payload?.message ?? action.error.message ?? 'Could not load this product',
           productId: null,
+          priceRefreshing: false,
         };
       })
       .addCase(fetchSimilarProducts.pending, (state, action) => {
@@ -349,6 +399,7 @@ export const {
   upsertProducts,
   sizeSelected,
   detailPending,
+  detailFromCache,
   detailFulfilled,
   detailRejected,
   similarPending,

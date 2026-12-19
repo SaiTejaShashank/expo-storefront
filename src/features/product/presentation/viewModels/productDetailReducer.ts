@@ -18,6 +18,7 @@ export type ProductDetailState = {
   status: DetailStatus;
   preview: ProductPreview | null;
   product: Product | null;
+  priceRefreshing: boolean;
   selectedSize: string | null;
   categories: Category[];
   similar: SimilarState;
@@ -49,6 +50,7 @@ export function createInitialState(
     status: preview ? 'preview' : 'skeleton',
     preview,
     product: null,
+    priceRefreshing: false,
     selectedSize: null,
     categories: [],
     similar: {

@@ -1,6 +1,7 @@
 import type { Analytics } from '@/core/analytics/analytics';
 import type { RemoteConfigProvider } from '@/core/remote-config/provider';
 import type { GetCategories } from '@/features/catalog/domain/usecases';
+import type { Product } from '@/features/product/domain/models';
 import type {
   GetFeaturedProduct,
   GetProductDetail,
@@ -12,6 +13,7 @@ export type Container = {
   getFeaturedProduct: GetFeaturedProduct;
   getProductDetail: GetProductDetail;
   getSimilarProducts: GetSimilarProducts;
+  peekProductDetail: (productId?: string) => Product | undefined;
   getCategories: GetCategories;
   searchProducts: SearchProducts;
   remoteConfig: RemoteConfigProvider;

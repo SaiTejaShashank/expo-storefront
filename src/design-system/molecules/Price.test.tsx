@@ -9,6 +9,14 @@ describe('Price', () => {
     expect(view.getByText('AED 250')).toBeOnTheScreen();
   });
 
+  it('dims the price while it is refreshing', async () => {
+    const view = await renderWithTheme(
+      <Price value="AED 250" accessibilityLabel="AED 250. Updating price" refreshing />,
+    );
+
+    expect(view.getByLabelText('AED 250. Updating price')).toHaveStyle({ opacity: 0.6 });
+  });
+
   it('shows a struck compare-at price', async () => {
     const view = await renderWithTheme(
       <Price value="AED 210" compareAt="AED 260" accessibilityLabel="AED 210, was AED 260" />,

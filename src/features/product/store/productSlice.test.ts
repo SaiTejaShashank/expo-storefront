@@ -60,6 +60,15 @@ describe('productSlice', () => {
     expect(store.getState().product.entities[product.id]).toBe(first);
   });
 
+  it('replaces a full product when the price changes', () => {
+    const store = createStore();
+
+    store.dispatch(upsertProducts([product]));
+    store.dispatch(upsertProducts([{ ...product, price: { ...product.price, amount: 199 } }]));
+
+    expect(store.getState().product.entities[product.id]?.price.amount).toBe(199);
+  });
+
   it('does not replace a full product with a later card payload', () => {
     const store = createStore();
 

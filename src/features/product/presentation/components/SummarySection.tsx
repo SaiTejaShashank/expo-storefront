@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { formatPrice } from '@/core/utils/formatPrice';
 import { Price, Text, makeStyles } from '@ds';
@@ -9,6 +10,7 @@ import type { Money } from '../../domain/models';
 export type SummarySectionProps = {
   title: string;
   price: Money;
+  priceRefreshing?: boolean;
 };
 
 const useStyles = makeStyles((theme) => ({
@@ -19,16 +21,23 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-function SummarySectionComponent({ title, price }: SummarySectionProps) {
+function SummarySectionComponent({ title, price, priceRefreshing = false }: SummarySectionProps) {
   const styles = useStyles();
+  const { t } = useTranslation();
   const value = formatPrice(price.amount, price.currency);
   const compareAt =
     price.compareAt === null ? undefined : formatPrice(price.compareAt, price.currency);
+  const accessibilityLabel = priceRefreshing ? `${value}. ${t('pdp.priceRefreshing')}` : value;
 
   return (
     <View style={styles.wrap}>
       <Text variant="title">{title}</Text>
-      <Price value={value} compareAt={compareAt} accessibilityLabel={value} />
+      <Price
+        value={value}
+        compareAt={compareAt}
+        accessibilityLabel={accessibilityLabel}
+        refreshing={priceRefreshing}
+      />
     </View>
   );
 }

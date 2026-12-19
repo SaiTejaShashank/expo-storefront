@@ -39,6 +39,18 @@ describe('PDP gallery, summary, sizes and colors', () => {
     expect(view.getByLabelText('AED 250')).toBeTruthy();
   });
 
+  it('announces that the price is updating', async () => {
+    const view = await renderWithProviders(
+      <SummarySection
+        title="Tiger Medium Red"
+        price={{ amount: 250, currency: 'AED', compareAt: null }}
+        priceRefreshing
+      />,
+    );
+
+    expect(view.getByLabelText('AED 250. Updating price')).toBeTruthy();
+  });
+
   it('selects an in-stock size and disables out of stock', async () => {
     const onSelect = jest.fn();
     const view = await renderWithProviders(

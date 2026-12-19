@@ -41,6 +41,8 @@ export function createContainer(overrides: Partial<Container> = {}): Container {
     getFeaturedProduct: createGetFeaturedProduct(productRepository),
     getProductDetail: createGetProductDetail(productRepository),
     getSimilarProducts: createGetSimilarProducts(productRepository),
+    peekProductDetail: (productId) =>
+      productId ? productRepository.peekDetail(productId) : productRepository.peekFeatured(),
     getCategories: createGetCategories(catalogRepository),
     searchProducts: createSearchProducts(searchRepository),
     remoteConfig: new LocalDefaultsProvider(),
