@@ -17,4 +17,10 @@ describe('rewriteProductDeepLink', () => {
   it('prefixes a host-stripped native path', () => {
     expect(rewriteProductDeepLink('product/tiger-tee-red')).toBe('/product/tiger-tee-red');
   });
+
+  it('maps storefront://search onto the search route and keeps query params', () => {
+    expect(rewriteProductDeepLink('storefront://search?q=tiger')).toBe('/search?q=tiger');
+    expect(rewriteProductDeepLink('storefront://search?category=men')).toBe('/search?category=men');
+    expect(rewriteProductDeepLink('search?q=tiger')).toBe('/search?q=tiger');
+  });
 });
