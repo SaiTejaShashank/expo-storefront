@@ -1,6 +1,10 @@
 import { createEntityAdapter, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import type { Product, ProductCard } from '../domain/models';
+import { detailKeyFor } from './productKeys';
+import { fetchProductDetail, fetchSimilarProducts } from './productThunks';
+
+export { FEATURED_DETAIL_KEY, detailKeyFor } from './productKeys';
 
 export type ProductEntity = ProductCard & {
   sizes?: Product['sizes'];
@@ -29,8 +33,6 @@ export type SimilarStatus = {
   pageStatus: SimilarPageStatus;
   requestId: string | null;
 };
-
-export const FEATURED_DETAIL_KEY = 'featured';
 
 export const productsAdapter = createEntityAdapter<ProductEntity>();
 
@@ -86,10 +88,6 @@ const initialState = productsAdapter.getInitialState({
 });
 
 export type ProductState = typeof initialState;
-
-export function detailKeyFor(productId?: string): string {
-  return productId ?? FEATURED_DETAIL_KEY;
-}
 
 export function selectDetailStatus(state: ProductState, key: string): DetailStatus {
   return state.detailStatus[key] ?? emptyDetailStatus();
@@ -222,6 +220,109 @@ const productSlice = createSlice({
         pageStatus: 'pageError',
       };
     },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchProductDetail.pending, (state, action) => {
+        const key = detailKeyFor(action.meta.arg.productId);
+        state.detailStatus[key] = {
+          status: 'loading',
+          error: null,
+          requestId: action.meta.requestId,
+          productId: action.meta.arg.productId ?? null,
+        };
+      })
+      .addCase(fetchProductDetail.fulfilled, (state, action) => {
+        const key = detailKeyFor(action.meta.arg.productId);
+        const current = state.detailStatus[key];
+
+        if (!current || current.requestId !== action.meta.requestId) {
+          return;
+        }
+
+        upsertProductEntities(state, [action.payload]);
+        state.detailStatus[key] = {
+          status: 'content',
+          error: null,
+          requestId: action.meta.requestId,
+          productId: action.payload.id,
+        };
+      })
+      .addCase(fetchProductDetail.rejected, (state, action) => {
+        const key = detailKeyFor(action.meta.arg.productId);
+        const current = state.detailStatus[key];
+
+        if (!current || current.requestId !== action.meta.requestId) {
+          return;
+        }
+
+        if (action.meta.aborted || action.payload?.code === 'cancelled') {
+          return;
+        }
+
+        const notFound = action.payload?.code === 'notFound';
+        state.detailStatus[key] = {
+          ...current,
+          status: notFound ? 'notFound' : 'error',
+          error: action.payload?.message ?? action.error.message ?? 'Could not load this product',
+          productId: null,
+        };
+      })
+      .addCase(fetchSimilarProducts.pending, (state, action) => {
+        const { productId, mode } = action.meta.arg;
+        const current = selectSimilarStatus(state, productId);
+        state.similar[productId] = {
+          ...current,
+          status: mode === 'first' ? 'loading' : current.status,
+          pageStatus: mode === 'more' ? 'loadingMore' : 'idle',
+          requestId: action.meta.requestId,
+        };
+      })
+      .addCase(fetchSimilarProducts.fulfilled, (state, action) => {
+        const { productId, mode } = action.meta.arg;
+        const current = state.similar[productId];
+
+        if (!current || current.requestId !== action.meta.requestId) {
+          return;
+        }
+
+        upsertProductEntities(state, action.payload.items);
+        const incomingIds = action.payload.items.map((item) => item.id);
+        state.similar[productId] = {
+          ids: mode === 'more' ? [...current.ids, ...incomingIds] : incomingIds,
+          nextCursor: action.payload.nextCursor,
+          hasMore: action.payload.hasMore,
+          status: 'content',
+          pageStatus: 'idle',
+          requestId: action.meta.requestId,
+        };
+      })
+      .addCase(fetchSimilarProducts.rejected, (state, action) => {
+        const { productId, mode } = action.meta.arg;
+        const current = state.similar[productId];
+
+        if (!current || current.requestId !== action.meta.requestId) {
+          return;
+        }
+
+        if (action.meta.aborted || action.payload?.code === 'cancelled') {
+          return;
+        }
+
+        if (mode === 'first') {
+          state.similar[productId] = {
+            ...emptySimilarStatus(),
+            status: 'hidden',
+            requestId: action.meta.requestId,
+          };
+          return;
+        }
+
+        state.similar[productId] = {
+          ...current,
+          pageStatus: 'pageError',
+        };
+      });
   },
 });
 
