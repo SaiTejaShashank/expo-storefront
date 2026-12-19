@@ -4,6 +4,7 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "skipLibCheck": true,
+    "types": ["jest"],
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
