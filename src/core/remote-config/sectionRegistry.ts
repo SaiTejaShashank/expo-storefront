@@ -23,3 +23,23 @@ export function isPdpSectionType(type: string): type is PdpSectionType {
 export function resolvePdpSections(sections: readonly SectionConfig[]): SectionConfig[] {
   return sections.filter((section) => section.enabled !== false && isPdpSectionType(section.type));
 }
+
+export const ACCOUNT_SECTION_TYPES = [
+  'account.profile',
+  'account.details',
+  'account.appInfo',
+] as const;
+
+export type AccountSectionType = (typeof ACCOUNT_SECTION_TYPES)[number];
+
+const knownAccountTypes = new Set<string>(ACCOUNT_SECTION_TYPES);
+
+export function isAccountSectionType(type: string): type is AccountSectionType {
+  return knownAccountTypes.has(type);
+}
+
+export function resolveAccountSections(sections: readonly SectionConfig[]): SectionConfig[] {
+  return sections.filter(
+    (section) => section.enabled !== false && isAccountSectionType(section.type),
+  );
+}

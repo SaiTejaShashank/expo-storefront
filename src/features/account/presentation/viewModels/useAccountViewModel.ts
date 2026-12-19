@@ -6,6 +6,7 @@ import {
   selectConfigVersion,
 } from '@/core/remote-config/selectors';
 import type { SectionConfig } from '@/core/remote-config/schema';
+import { resolveAccountSections } from '@/core/remote-config/sectionRegistry';
 import { useAppDispatch, useAppSelector } from '@/core/store/hooks';
 
 import type { UserProfile } from '../../domain/models';
@@ -54,9 +55,7 @@ export function useAccountViewModel(): {
 } {
   const dispatch = useAppDispatch();
   const profileId = useAppSelector(selectAccountProfileId);
-  const sections = useAppSelector(selectAccountSections).filter(
-    (section) => section.enabled !== false,
-  );
+  const sections = resolveAccountSections(useAppSelector(selectAccountSections));
   const configVersion = useAppSelector(selectConfigVersion);
   const profile = useAppSelector(selectAccountProfile);
   const requestStatus = useAppSelector(selectAccountStatus);

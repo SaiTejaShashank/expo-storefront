@@ -34,4 +34,18 @@ describe('imageUrl', () => {
     expect(imageUrl(image, 0, 2)).toBe('/images/tiger-tee-red_w1080.webp');
     expect(imageUrl(image, Number.NaN, 2)).toBe('/images/tiger-tee-red_w1080.webp');
   });
+
+  it('returns a complete image URL unchanged', () => {
+    expect(
+      imageUrl(
+        {
+          base: 'https://rickandmortyapi.com/api/character/avatar/1.jpeg',
+          width: 300,
+          height: 300,
+        },
+        96,
+        2,
+      ),
+    ).toBe('https://rickandmortyapi.com/api/character/avatar/1.jpeg');
+  });
 });

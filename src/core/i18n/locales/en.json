@@ -36,11 +36,46 @@
     "pageError": "Could not load more products"
   },
   "account": {
-    "title": "My account"
+    "title": "My account",
+    "profilePhoto": "Profile photo of {{name}}",
+    "status": {
+      "alive": "Alive",
+      "dead": "Dead",
+      "unknown": "Unknown"
+    },
+    "statusLabel": "Status {{status}}",
+    "species": "Species",
+    "detailsTitle": "Details",
+    "gender": "Gender",
+    "origin": "Origin",
+    "location": "Current location",
+    "episodes_one": "{{count}} episode",
+    "episodes_other": "{{count}} episodes",
+    "episodesLabel": "Episodes",
+    "genderValue": {
+      "female": "Female",
+      "male": "Male",
+      "genderless": "Genderless",
+      "unknown": "Unknown"
+    },
+    "unknownValue": "Unknown",
+    "appInfoTitle": "App info",
+    "appVersion": "App version",
+    "buildVariant": "Build variant",
+    "configVersion": "Config version",
+    "updateId": "EAS update id",
+    "channel": "Channel",
+    "embedded": "Embedded",
+    "errorTitle": "Could not load this profile",
+    "errorMessage": "Check your connection and try again.",
+    "notFoundTitle": "Profile not found",
+    "notFoundMessage": "That character is not in the directory."
   },
   "nav": {
     "notFoundTitle": "Page not found",
-    "notFoundMessage": "That screen does not exist."
+    "notFoundMessage": "That screen does not exist.",
+    "shop": "Shop",
+    "account": "Account"
   },
   "a11y": {
     "logo": "Store logo",
@@ -51,6 +86,9 @@
     "sizeOutOfStock": "Size {{size}}, out of stock",
     "colour": "Colour {{name}}",
     "openImage": "Open image full screen",
-    "close": "Close"
+    "close": "Close",
+    "shop": "Shop",
+    "account": "Account",
+    "detailPair": "{{label}}, {{value}}"
   }
 }
