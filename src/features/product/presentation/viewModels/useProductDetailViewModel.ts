@@ -4,7 +4,8 @@ import { useContainer } from '@/app-di/ContainerProvider';
 import { resolvePdpSections } from '@/core/remote-config/sectionRegistry';
 import { useAppDispatch, useAppSelector } from '@/core/store/hooks';
 
-import type { Category } from '@/features/catalog/domain/models';
+import { selectCategories } from '@/features/catalog/store/catalogSelectors';
+import { fetchCategories } from '@/features/catalog/store/catalogThunks';
 import type { ProductPreview } from '../../domain/models';
 import {
   makeSelectDetailStatus,
@@ -98,7 +99,7 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
   const similarStatus = useAppSelector((state) => selectSimilarStatus(state, similarProductId));
   const similarItems = useAppSelector((state) => selectSimilarCards(state, similarProductId));
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
-  const [categories, setCategories] = useState<Category[]>([]);
+  const categories = useAppSelector(selectCategories);
   const [bagCount, setBagCount] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const [transitionEnded, setTransitionEnded] = useState(false);
@@ -136,25 +137,8 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
   }, [loadDetail]);
 
   useEffect(() => {
-    let cancelled = false;
-
-    void container
-      .getCategories()
-      .then((next) => {
-        if (!cancelled) {
-          setCategories(next);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setCategories([]);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [container]);
+    void dispatch(fetchCategories());
+  }, [dispatch]);
 
   const similar = toSimilarState(similarStatus, similarItems);
   const status = toScreenStatus(detail.status, preview ?? null, Boolean(product));

@@ -3,7 +3,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useContainer } from '@/app-di/ContainerProvider';
 import { useAppDispatch, useAppSelector } from '@/core/store/hooks';
 import { debounce } from '@/core/utils/debounce';
-import type { Category } from '@/features/catalog/domain/models';
+import { selectCategories } from '@/features/catalog/store/catalogSelectors';
+import { fetchCategories } from '@/features/catalog/store/catalogThunks';
 
 import { normalizeSearchQuery } from '../../domain/usecases';
 import { makeSelectSearchCards, makeSelectSearchQuery } from '../../store/searchSelectors';
@@ -42,7 +43,7 @@ export function useSearchViewModel({ q, category }: SearchViewModelArgs): {
   const [selectedCategory, setSelectedCategory] = useState(initial.category);
   const [mode, setMode] = useState<SearchMode>(initial.mode);
   const [idle, setIdle] = useState(initial.status === 'idle');
-  const [categories, setCategories] = useState<Category[]>([]);
+  const categories = useAppSelector(selectCategories);
   const selectSearchQuery = useMemo(() => makeSelectSearchQuery(), []);
   const selectSearchCards = useMemo(() => makeSelectSearchCards(), []);
   const queryState = useAppSelector((state) => selectSearchQuery(state, query, selectedCategory));
@@ -148,25 +149,8 @@ export function useSearchViewModel({ q, category }: SearchViewModelArgs): {
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
-
-    void container
-      .getCategories()
-      .then((next) => {
-        if (!cancelled) {
-          setCategories(next);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setCategories([]);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [container]);
+    void dispatch(fetchCategories());
+  }, [dispatch]);
 
   const setInput = useCallback(
     (value: string) => {
