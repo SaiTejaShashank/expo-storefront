@@ -15,3 +15,15 @@ export function selectCategoryNavigation(state: RootState) {
 export function selectSearchFeatureConfig(state: RootState) {
   return state.remoteConfig.config.features.search;
 }
+
+export function selectAccountProfileId(state: RootState) {
+  return state.remoteConfig.config.screens.account.profileId;
+}
+
+export function selectAccountSections(state: RootState) {
+  return state.remoteConfig.config.screens.account.sections;
+}
+
+export function selectConfigVersion(state: RootState) {
+  return state.remoteConfig.config.schemaVersion;
+}
