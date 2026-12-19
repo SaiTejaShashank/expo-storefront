@@ -1,0 +1,77 @@
+{
+  "data": {
+    "id": "tiger-tee-red",
+    "title": "Tiger Medium Red",
+    "brand": "Nova Label",
+    "categoryId": "men",
+    "price": {
+      "amount": 250,
+      "currency": "AED",
+      "compareAt": null
+    },
+    "image": {
+      "base": "/images/tiger-tee-red",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Red graphic T-shirt, front view"
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "S",
+        "inStock": true
+      },
+      {
+        "code": "M",
+        "label": "M",
+        "inStock": true
+      },
+      {
+        "code": "L",
+        "label": "L",
+        "inStock": true
+      },
+      {
+        "code": "XL",
+        "label": "XL",
+        "inStock": false
+      }
+    ],
+    "colors": [
+      {
+        "name": "Red",
+        "hex": "#C62828",
+        "productId": "tiger-tee-red"
+      },
+      {
+        "name": "Black",
+        "hex": "#1F1F1F",
+        "productId": "tiger-tee-black"
+      },
+      {
+        "name": "Mint",
+        "hex": "#B9D3D2",
+        "productId": "tiger-tee-mint"
+      },
+      {
+        "name": "White",
+        "hex": "#F5F5F3",
+        "productId": "tiger-tee-white"
+      },
+      {
+        "name": "Pine",
+        "hex": "#0B4D45",
+        "productId": "tiger-tee-pine"
+      }
+    ],
+    "description": {
+      "summary": "Opt for a bold look with this T-shirt. With its graphic print on the chest, it is sure to turn heads. Pair it with jogging trousers and sneakers for a casual sportswear look.",
+      "highlights": [
+        "Short-sleeved T-shirt.",
+        "Round neck.",
+        "Graphic motif embroidered on the chest."
+      ]
+    },
+    "updatedAt": "2026-12-10T09:00:00Z"
+  }
+}

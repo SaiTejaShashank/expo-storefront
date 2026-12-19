@@ -1,0 +1,544 @@
+{
+  "data": [
+    {
+      "id": "tiger-tee-red",
+      "title": "Tiger Medium Red",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 250,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/tiger-tee-red",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Red graphic T-shirt, front view"
+      },
+      "searchText": "tiger medium red nova label men"
+    },
+    {
+      "id": "tiger-tee-black",
+      "title": "Tiger Medium Black",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 250,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/tiger-tee-black",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Black graphic T-shirt, front view"
+      },
+      "searchText": "tiger medium black nova label men"
+    },
+    {
+      "id": "tiger-tee-mint",
+      "title": "Tiger Medium Mint",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 250,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/tiger-tee-mint",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Mint graphic T-shirt, front view"
+      },
+      "searchText": "tiger medium mint nova label men"
+    },
+    {
+      "id": "tiger-tee-white",
+      "title": "Tiger Medium White",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 250,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/tiger-tee-white",
+        "width": 1080,
+        "height": 1350,
+        "alt": "White graphic T-shirt, front view"
+      },
+      "searchText": "tiger medium white nova label men"
+    },
+    {
+      "id": "tiger-tee-pine",
+      "title": "Tiger Medium Pine",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 250,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/tiger-tee-pine",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Pine graphic T-shirt, front view"
+      },
+      "searchText": "tiger medium pine nova label men"
+    },
+    {
+      "id": "men-oxford-shirt-blue",
+      "title": "Classic Oxford Shirt",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 320,
+        "currency": "AED",
+        "compareAt": 420
+      },
+      "image": {
+        "base": "/images/men-oxford-shirt-blue",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Blue oxford shirt, front view"
+      },
+      "searchText": "classic oxford shirt nova label men"
+    },
+    {
+      "id": "men-chino-trouser-beige",
+      "title": "Relaxed Fit Chino Trousers",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 280,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/men-chino-trouser-beige",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Beige chino trousers, front view"
+      },
+      "searchText": "relaxed fit chino trousers nova label men"
+    },
+    {
+      "id": "men-crew-sweatshirt-grey",
+      "title": "Crew Neck Sweatshirt",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 210,
+        "currency": "AED",
+        "compareAt": 260
+      },
+      "image": {
+        "base": "/images/men-crew-sweatshirt-grey",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Grey crew neck sweatshirt, front view"
+      },
+      "searchText": "crew neck sweatshirt nova label men"
+    },
+    {
+      "id": "women-wrap-dress-floral",
+      "title": "Floral Wrap Dress",
+      "brand": "Nova Label",
+      "categoryId": "women",
+      "price": {
+        "amount": 340,
+        "currency": "AED",
+        "compareAt": 480
+      },
+      "image": {
+        "base": "/images/women-wrap-dress-floral",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Floral wrap dress, front view"
+      },
+      "searchText": "floral wrap dress nova label women"
+    },
+    {
+      "id": "women-palazzo-pants-black",
+      "title": "High-Waist Palazzo Pants",
+      "brand": "Nova Label",
+      "categoryId": "women",
+      "price": {
+        "amount": 230,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/women-palazzo-pants-black",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Black palazzo pants, front view"
+      },
+      "searchText": "high-waist palazzo pants nova label women"
+    },
+    {
+      "id": "women-slip-dress-emerald",
+      "title": "Satin Slip Dress",
+      "brand": "Nova Label",
+      "categoryId": "women",
+      "price": {
+        "amount": 290,
+        "currency": "AED",
+        "compareAt": 360
+      },
+      "image": {
+        "base": "/images/women-slip-dress-emerald",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Emerald satin slip dress, front view"
+      },
+      "searchText": "satin slip dress nova label women"
+    },
+    {
+      "id": "women-denim-jacket-lightwash",
+      "title": "Cropped Denim Jacket",
+      "brand": "Nova Label",
+      "categoryId": "women",
+      "price": {
+        "amount": 260,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/women-denim-jacket-lightwash",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Light-wash cropped denim jacket, front view"
+      },
+      "searchText": "cropped denim jacket nova label women"
+    },
+    {
+      "id": "women-knit-top-rust",
+      "title": "Ribbed Knit Top",
+      "brand": "Nova Label",
+      "categoryId": "women",
+      "price": {
+        "amount": 140,
+        "currency": "AED",
+        "compareAt": 180
+      },
+      "image": {
+        "base": "/images/women-knit-top-rust",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Rust ribbed knit top, front view"
+      },
+      "searchText": "ribbed knit top nova label women"
+    },
+    {
+      "id": "women-pleated-skirt-navy",
+      "title": "Pleated Midi Skirt",
+      "brand": "Nova Label",
+      "categoryId": "women",
+      "price": {
+        "amount": 220,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/women-pleated-skirt-navy",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Navy pleated midi skirt, front view"
+      },
+      "searchText": "pleated midi skirt nova label women"
+    },
+    {
+      "id": "kids-dino-tee-green",
+      "title": "Dino Print Tee",
+      "brand": "Nova Label",
+      "categoryId": "kids",
+      "price": {
+        "amount": 65,
+        "currency": "AED",
+        "compareAt": 85
+      },
+      "image": {
+        "base": "/images/kids-dino-tee-green",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Green dinosaur print kids tee, front view"
+      },
+      "searchText": "dino print tee nova label kids"
+    },
+    {
+      "id": "kids-unicorn-hoodie-pink",
+      "title": "Unicorn Hoodie",
+      "brand": "Nova Label",
+      "categoryId": "kids",
+      "price": {
+        "amount": 110,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/kids-unicorn-hoodie-pink",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Pink unicorn hoodie for kids, front view"
+      },
+      "searchText": "unicorn hoodie nova label kids"
+    },
+    {
+      "id": "kids-cargo-shorts-khaki",
+      "title": "Cargo Shorts",
+      "brand": "Nova Label",
+      "categoryId": "kids",
+      "price": {
+        "amount": 75,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/kids-cargo-shorts-khaki",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Khaki cargo shorts for kids, front view"
+      },
+      "searchText": "cargo shorts nova label kids"
+    },
+    {
+      "id": "kids-striped-polo-navy",
+      "title": "Striped Polo",
+      "brand": "Nova Label",
+      "categoryId": "kids",
+      "price": {
+        "amount": 80,
+        "currency": "AED",
+        "compareAt": 100
+      },
+      "image": {
+        "base": "/images/kids-striped-polo-navy",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Navy striped polo for kids, front view"
+      },
+      "searchText": "striped polo nova label kids"
+    },
+    {
+      "id": "kids-leggings-floral",
+      "title": "Printed Leggings",
+      "brand": "Nova Label",
+      "categoryId": "kids",
+      "price": {
+        "amount": 55,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/kids-leggings-floral",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Floral print leggings for kids, front view"
+      },
+      "searchText": "printed leggings nova label kids"
+    },
+    {
+      "id": "ftw-sneaker-white",
+      "title": "Classic Low-Top Sneaker",
+      "brand": "Nova Label",
+      "categoryId": "ftw",
+      "price": {
+        "amount": 310,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/ftw-sneaker-white",
+        "width": 1080,
+        "height": 1350,
+        "alt": "White low-top sneaker, side view"
+      },
+      "searchText": "classic low-top sneaker nova label ftw"
+    },
+    {
+      "id": "ftw-running-shoe-black",
+      "title": "Chunky Running Shoe",
+      "brand": "Nova Label",
+      "categoryId": "ftw",
+      "price": {
+        "amount": 380,
+        "currency": "AED",
+        "compareAt": 460
+      },
+      "image": {
+        "base": "/images/ftw-running-shoe-black",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Black chunky running shoe, side view"
+      },
+      "searchText": "chunky running shoe nova label ftw"
+    },
+    {
+      "id": "ftw-chelsea-boot-brown",
+      "title": "Leather Chelsea Boot",
+      "brand": "Nova Label",
+      "categoryId": "ftw",
+      "price": {
+        "amount": 450,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/ftw-chelsea-boot-brown",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Brown leather Chelsea boot, side view"
+      },
+      "searchText": "leather chelsea boot nova label ftw"
+    },
+    {
+      "id": "ftw-canvas-slipon-navy",
+      "title": "Canvas Slip-On",
+      "brand": "Nova Label",
+      "categoryId": "ftw",
+      "price": {
+        "amount": 190,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/ftw-canvas-slipon-navy",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Navy canvas slip-on shoe, side view"
+      },
+      "searchText": "canvas slip-on nova label ftw"
+    },
+    {
+      "id": "ftw-block-heel-nude",
+      "title": "Strappy Block Heel",
+      "brand": "Nova Label",
+      "categoryId": "ftw",
+      "price": {
+        "amount": 270,
+        "currency": "AED",
+        "compareAt": 330
+      },
+      "image": {
+        "base": "/images/ftw-block-heel-nude",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Nude strappy block heel sandal, side view"
+      },
+      "searchText": "strappy block heel nova label ftw"
+    },
+    {
+      "id": "ftw-derby-shoe-tan",
+      "title": "Suede Derby Shoe",
+      "brand": "Nova Label",
+      "categoryId": "ftw",
+      "price": {
+        "amount": 340,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/ftw-derby-shoe-tan",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Tan suede derby shoe, side view"
+      },
+      "searchText": "suede derby shoe nova label ftw"
+    },
+    {
+      "id": "acc-logo-cap-black",
+      "title": "Logo Baseball Cap",
+      "brand": "Nova Label",
+      "categoryId": "accessories",
+      "price": {
+        "amount": 95,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/acc-logo-cap-black",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Black logo baseball cap"
+      },
+      "searchText": "logo baseball cap nova label accessories"
+    },
+    {
+      "id": "acc-leather-belt-brown",
+      "title": "Woven Leather Belt",
+      "brand": "Nova Label",
+      "categoryId": "accessories",
+      "price": {
+        "amount": 120,
+        "currency": "AED",
+        "compareAt": 150
+      },
+      "image": {
+        "base": "/images/acc-leather-belt-brown",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Brown woven leather belt"
+      },
+      "searchText": "woven leather belt nova label accessories"
+    },
+    {
+      "id": "acc-canvas-tote-beige",
+      "title": "Canvas Tote Bag",
+      "brand": "Nova Label",
+      "categoryId": "accessories",
+      "price": {
+        "amount": 85,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/acc-canvas-tote-beige",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Beige canvas tote bag"
+      },
+      "searchText": "canvas tote bag nova label accessories"
+    },
+    {
+      "id": "acc-aviator-sunglasses-gold",
+      "title": "Aviator Sunglasses",
+      "brand": "Nova Label",
+      "categoryId": "accessories",
+      "price": {
+        "amount": 160,
+        "currency": "AED",
+        "compareAt": 210
+      },
+      "image": {
+        "base": "/images/acc-aviator-sunglasses-gold",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Gold-frame aviator sunglasses"
+      },
+      "searchText": "aviator sunglasses nova label accessories"
+    },
+    {
+      "id": "acc-chain-bracelet-silver",
+      "title": "Chain Link Bracelet",
+      "brand": "Nova Label",
+      "categoryId": "accessories",
+      "price": {
+        "amount": 70,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/acc-chain-bracelet-silver",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Silver chain link bracelet"
+      },
+      "searchText": "chain link bracelet nova label accessories"
+    }
+  ]
+}

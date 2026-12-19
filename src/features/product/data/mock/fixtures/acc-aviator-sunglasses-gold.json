@@ -1,0 +1,30 @@
+{
+  "data": {
+    "id": "acc-aviator-sunglasses-gold",
+    "title": "Aviator Sunglasses",
+    "brand": "Nova Label",
+    "categoryId": "accessories",
+    "price": {
+      "amount": 160,
+      "currency": "AED",
+      "compareAt": 210
+    },
+    "image": {
+      "base": "/images/acc-aviator-sunglasses-gold",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Gold-frame aviator sunglasses"
+    },
+    "sizes": [],
+    "colors": [],
+    "description": {
+      "summary": "Classic aviator sunglasses with UV400 polarised lenses and a thin metal frame.",
+      "highlights": [
+        "UV400 polarised lenses.",
+        "Thin gold-tone metal frame.",
+        "Adjustable nose pads."
+      ]
+    },
+    "updatedAt": "2026-12-10T09:00:00Z"
+  }
+}

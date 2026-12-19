@@ -1,0 +1,77 @@
+{
+  "data": [
+    {
+      "id": "men-chino-trouser-beige",
+      "title": "Relaxed Fit Chino Trousers",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 280,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/men-chino-trouser-beige",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Beige chino trousers, front view"
+      }
+    },
+    {
+      "id": "men-crew-sweatshirt-grey",
+      "title": "Crew Neck Sweatshirt",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 210,
+        "currency": "AED",
+        "compareAt": 260
+      },
+      "image": {
+        "base": "/images/men-crew-sweatshirt-grey",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Grey crew neck sweatshirt, front view"
+      }
+    },
+    {
+      "id": "men-oxford-shirt-blue",
+      "title": "Classic Oxford Shirt",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 320,
+        "currency": "AED",
+        "compareAt": 420
+      },
+      "image": {
+        "base": "/images/men-oxford-shirt-blue",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Blue oxford shirt, front view"
+      }
+    },
+    {
+      "id": "tiger-tee-black",
+      "title": "Tiger Medium Black",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 250,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/tiger-tee-black",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Black graphic T-shirt, front view"
+      }
+    }
+  ],
+  "page": {
+    "nextCursor": "eyJvIjo0fQ",
+    "hasMore": true,
+    "limit": 4
+  }
+}

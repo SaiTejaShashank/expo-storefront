@@ -1,0 +1,26 @@
+{
+  "data": {
+    "id": "acc-canvas-tote-beige",
+    "title": "Canvas Tote Bag",
+    "brand": "Nova Label",
+    "categoryId": "accessories",
+    "price": {
+      "amount": 85,
+      "currency": "AED",
+      "compareAt": null
+    },
+    "image": {
+      "base": "/images/acc-canvas-tote-beige",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Beige canvas tote bag"
+    },
+    "sizes": [],
+    "colors": [],
+    "description": {
+      "summary": "A roomy canvas tote with reinforced handles, built for everyday carry.",
+      "highlights": ["Heavyweight canvas.", "Reinforced stitched handles.", "Interior zip pocket."]
+    },
+    "updatedAt": "2026-12-10T09:00:00Z"
+  }
+}

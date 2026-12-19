@@ -1,0 +1,77 @@
+{
+  "data": [
+    {
+      "id": "tiger-tee-mint",
+      "title": "Tiger Medium Mint",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 250,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/tiger-tee-mint",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Mint graphic T-shirt, front view"
+      }
+    },
+    {
+      "id": "tiger-tee-pine",
+      "title": "Tiger Medium Pine",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 250,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/tiger-tee-pine",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Pine graphic T-shirt, front view"
+      }
+    },
+    {
+      "id": "tiger-tee-white",
+      "title": "Tiger Medium White",
+      "brand": "Nova Label",
+      "categoryId": "men",
+      "price": {
+        "amount": 250,
+        "currency": "AED",
+        "compareAt": null
+      },
+      "image": {
+        "base": "/images/tiger-tee-white",
+        "width": 1080,
+        "height": 1350,
+        "alt": "White graphic T-shirt, front view"
+      }
+    },
+    {
+      "id": "acc-aviator-sunglasses-gold",
+      "title": "Aviator Sunglasses",
+      "brand": "Nova Label",
+      "categoryId": "accessories",
+      "price": {
+        "amount": 160,
+        "currency": "AED",
+        "compareAt": 210
+      },
+      "image": {
+        "base": "/images/acc-aviator-sunglasses-gold",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Gold-frame aviator sunglasses"
+      }
+    }
+  ],
+  "page": {
+    "nextCursor": null,
+    "hasMore": false,
+    "limit": 4
+  }
+}
