@@ -18,15 +18,16 @@ After the development build is installed, start Metro with `npx expo start`. Reb
 
 ## Scripts
 
-| Script              | What it does                                    |
-| ------------------- | ----------------------------------------------- |
-| `npm start`         | Start Metro for the development build           |
-| `npm run android`   | Build and launch the Android development client |
-| `npm run ios`       | Build and launch the iOS development client     |
-| `npm run lint`      | ESLint                                          |
-| `npm run typecheck` | `tsc --noEmit`                                  |
-| `npm test`          | Jest                                            |
-| `npm run verify`    | lint + typecheck + test                         |
+| Script                  | What it does                                    |
+| ----------------------- | ----------------------------------------------- |
+| `npm start`             | Start Metro for the development build           |
+| `npm run android`       | Build and launch the Android development client |
+| `npm run ios`           | Build and launch the iOS development client     |
+| `npm run lint`          | ESLint                                          |
+| `npm run typecheck`     | `tsc --noEmit`                                  |
+| `npm test`              | Jest                                            |
+| `npm run test:coverage` | Jest with coverage thresholds and HTML report   |
+| `npm run verify`        | lint + typecheck + test                         |
 
 ## Environment and variants
 
@@ -60,8 +61,21 @@ The Account route is lazy: `React.lazy` + `Suspense` shows the account skeleton 
 
 Deep link: `storefront://account` (development builds use the variant scheme, for example `storefront-dev://account`).
 
+## Testing
+
+Unit tests cover domain, data, store, and core. Functional tests are screen integration tests: real store, real ViewModel, mock data source, driven by user actions. Scenarios are listed in [docs/TEST_PLAN.md](docs/TEST_PLAN.md).
+
+```bash
+npm run verify
+npm run test:coverage
+```
+
+Coverage gates 80% lines on `src/core`, and on each feature's `domain`, `data`, and `store` folders. The last local run reported **89.97% lines** (853/948) on that set. Open `coverage/index.html` after `npm run test:coverage`. GitHub Actions runs lint, typecheck, and coverage on pull requests and `main`, then uploads the `coverage` artifact.
+
+There is no E2E suite. Maestro on EAS Workflows is the next layer and is listed in the test plan roadmap.
+
 ## Current status
 
 Step 0 (`step-0/foundation`) is the project skeleton: strict TypeScript, lint, tests, env, MMKV, i18n, image URL helper, and the API contract.
 
-Later steps add the design system, PDP, search, Redux Toolkit, remote data, the account screen, tests, and EAS builds.
+This branch (`step-5/testing`) adds the test plan, remaining scenario coverage, guard tests, accessibility role checks, coverage thresholds, and CI. EAS builds are the next step.
