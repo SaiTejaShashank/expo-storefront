@@ -1,5 +1,6 @@
 export { Divider, Icon, Image, Pressable, Skeleton, Text } from './atoms';
 export {
+  Button,
   CategoryTabs,
   ColorSwatch,
   EmptyState,
@@ -11,6 +12,7 @@ export {
   SizeOption,
 } from './molecules';
 export type {
+  ButtonProps,
   CategoryTab,
   CategoryTabsProps,
   ColorSwatchProps,
