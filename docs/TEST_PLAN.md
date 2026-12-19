@@ -56,7 +56,7 @@ Pattern: `<unit>.<behaviour>.test.ts(x)`.
 npm test                  # Jest watch
 npm test -- --watchAll=false
 npm run verify            # lint + typecheck + test
-npm test -- --coverage --watchAll=false
+npm run test:coverage
 ```
 
 Coverage writes `coverage/` (`text-summary` and `html`). Open `coverage/index.html` locally. CI uploads the same folder as an artifact.

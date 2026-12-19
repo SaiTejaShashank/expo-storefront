@@ -10,6 +10,7 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test": "jest",
+    "test:coverage": "jest --coverage --watchAll=false",
     "verify": "npm run lint && npm run typecheck && npm test -- --watchAll=false",
     "prepare": "husky"
   },
@@ -27,6 +28,67 @@
       "^react-redux$": "<rootDir>/node_modules/react-redux/dist/cjs/index.js",
       "^immer$": "<rootDir>/node_modules/immer/dist/cjs/index.js",
       "^reselect$": "<rootDir>/node_modules/reselect/dist/cjs/index.js"
+    },
+    "testTimeout": 15000,
+    "collectCoverageFrom": [
+      "src/core/**/*.{ts,tsx}",
+      "src/features/**/domain/**/*.{ts,tsx}",
+      "src/features/**/data/**/*.{ts,tsx}",
+      "src/features/**/store/**/*.{ts,tsx}",
+      "!src/**/*.test.{ts,tsx}",
+      "!src/**/*.guard.test.{ts,tsx}",
+      "!src/**/fixtures/**",
+      "!src/**/test/**",
+      "!src/**/testUtils.{ts,tsx}",
+      "!src/**/*.d.ts"
+    ],
+    "coverageReporters": [
+      "text-summary",
+      "html"
+    ],
+    "coverageThreshold": {
+      "./src/core/": {
+        "lines": 80
+      },
+      "./src/features/product/domain/": {
+        "lines": 80
+      },
+      "./src/features/product/data/": {
+        "lines": 80
+      },
+      "./src/features/product/store/": {
+        "lines": 80
+      },
+      "./src/features/search/domain/": {
+        "lines": 80
+      },
+      "./src/features/search/data/": {
+        "lines": 80
+      },
+      "./src/features/search/store/": {
+        "lines": 80
+      },
+      "./src/features/account/domain/": {
+        "lines": 80
+      },
+      "./src/features/account/data/": {
+        "lines": 80
+      },
+      "./src/features/account/store/": {
+        "lines": 80
+      },
+      "./src/features/catalog/domain/": {
+        "lines": 80
+      },
+      "./src/features/catalog/data/": {
+        "lines": 80
+      },
+      "./src/features/catalog/store/": {
+        "lines": 80
+      },
+      "./src/features/bag/store/": {
+        "lines": 80
+      }
     }
   },
   "lint-staged": {
