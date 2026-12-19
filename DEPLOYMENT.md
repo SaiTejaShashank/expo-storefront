@@ -1,0 +1,102 @@
+# Deployment
+
+EAS Build and EAS Update for Expo Storefront. Use `npx eas-cli@latest` for every EAS command.
+
+The EAS project is `@saitejashashank/expo-storefront` (`aa46897c-a689-4d55-9493-f9bd211edade`). Runtime version policy is `fingerprint`, so an update only reaches a binary whose native layer matches.
+
+Icon and splash changes are native. Verify them on a preview or production build, not Expo Go or a development client.
+
+## Prerequisites
+
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest whoami
+```
+
+## Environment variables
+
+`EXPO_PUBLIC_*` values are public. They are stored as plaintext EAS environment variables and also listed on each `eas.json` profile.
+
+| Environment   | `APP_VARIANT` | `EXPO_PUBLIC_DATA_SOURCE` | `EXPO_PUBLIC_API_BASE_URL`                    |
+| ------------- | ------------- | ------------------------- | --------------------------------------------- |
+| `development` | `development` | `mock`                    | `https://illustrious-dusk-3ad267.netlify.app` |
+| `preview`     | `preview`     | `api`                     | `https://illustrious-dusk-3ad267.netlify.app` |
+| `production`  | `production`  | `api`                     | `https://illustrious-dusk-3ad267.netlify.app` |
+
+Create or update a variable:
+
+```bash
+npx eas-cli@latest env:set --name EXPO_PUBLIC_DATA_SOURCE --value api --environment preview --visibility plaintext
+```
+
+List or pull variables:
+
+```bash
+npx eas-cli@latest env:list --environment preview
+npx eas-cli@latest env:pull --environment preview
+```
+
+`eas env:pull` writes a local `.env` file. Keep that file gitignored. Tests stay on the mock data source.
+
+Preview and production builds load the hosted catalog. Account uses the Rick and Morty API when the data source is `api`.
+
+## Build profiles
+
+| Profile                 | Output                | Channel      | Environment   |
+| ----------------------- | --------------------- | ------------ | ------------- |
+| `development`           | Dev client, internal  | —            | `development` |
+| `preview`               | Android APK, internal | `preview`    | `preview`     |
+| `preview-ios-simulator` | iOS Simulator build   | `preview`    | `preview`     |
+| `production`            | Android AAB           | `production` | `production`  |
+
+## Android preview APK
+
+```bash
+npx eas-cli@latest build -p android --profile preview
+```
+
+APK link / QR: _placeholder until the preview build exists._
+
+Install the APK, open Account › App info, and confirm the update source is **Embedded**.
+
+## OTA verification
+
+Publish the update only after the preview APK that contains the current icon, splash, and native config is installed. A fingerprint change requires a new binary.
+
+1. Build and install the preview APK. Account › App info shows **Embedded**.
+2. Change a visible string, for example `pdp.addToBag` in `src/core/i18n/locales/en.json`.
+3. Publish:
+
+```bash
+npx eas-cli@latest update --channel preview --message "Update add-to-bag copy" --environment preview
+```
+
+4. Force-close and relaunch the app twice. The new copy should appear, and Account › App info should show the new update id.
+5. Revert the copy change after screenshots unless the owner wants to keep it.
+
+Before screenshot: _placeholder — Embedded launch, original add-to-bag copy._
+
+After screenshot: _placeholder — relaunch after OTA, new copy and update id._
+
+## iOS
+
+This project does not ship an iOS binary. There is no Apple developer account on our side.
+
+A reviewer can build locally with Xcode:
+
+```bash
+npx expo run:ios
+```
+
+Or produce a simulator build on EAS (no Apple credentials required):
+
+```bash
+npx eas-cli@latest build -p ios --profile preview-ios-simulator
+```
+
+## Production
+
+```bash
+npx eas-cli@latest build -p android --profile production
+npx eas-cli@latest update --channel production --message "Production update" --environment production
+```

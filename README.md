@@ -47,6 +47,38 @@ Copy `.env.example` to `.env`.
 | preview     | Storefront (Preview) | `com.storefront.app.preview` | `storefront-preview` |
 | production  | Storefront           | `com.storefront.app`         | `storefront`         |
 
+To run locally against the hosted API, set `EXPO_PUBLIC_DATA_SOURCE=api` and keep `EXPO_PUBLIC_API_BASE_URL=https://illustrious-dusk-3ad267.netlify.app`. Tests stay on `mock`.
+
+## EAS builds and updates
+
+Build profiles live in [`eas.json`](eas.json). Preview and production use EAS environment variables, the hosted catalog API, and EAS Update channels. Full commands, env setup, and OTA proof steps are in [DEPLOYMENT.md](DEPLOYMENT.md).
+
+```bash
+npx eas-cli@latest build -p android --profile preview
+```
+
+APK: _placeholder until the preview build exists._
+
+OTA proof: install the preview APK, confirm Account › App info shows **Embedded**, publish an update to the `preview` channel, then relaunch twice. Screenshots belong in [DEPLOYMENT.md](DEPLOYMENT.md).
+
+The custom icon and splash screen are native assets. Check them on a preview or production build, not Expo Go or the development client.
+
+### iOS
+
+No iOS binary is shipped (no Apple developer account on our side). A reviewer can run:
+
+```bash
+npx eas-cli@latest build -p ios --profile preview-ios-simulator
+```
+
+or `npx expo run:ios` with Xcode.
+
+## Docs
+
+- [DEPLOYMENT.md](DEPLOYMENT.md) — EAS Build, env vars, APK, OTA, iOS handoff
+- [docs/SECURITY.md](docs/SECURITY.md) — release hardening done vs roadmap
+- [docs/ROADMAP.md](docs/ROADMAP.md) — out-of-scope items, including live remote config and Firebase adapters
+
 ## Architecture
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the ADRs in [docs/adr](docs/adr).
@@ -78,4 +110,4 @@ There is no E2E suite. Maestro on EAS Workflows is the next layer and is listed 
 
 Step 0 (`step-0/foundation`) is the project skeleton: strict TypeScript, lint, tests, env, MMKV, i18n, image URL helper, and the API contract.
 
-This branch (`step-5/testing`) adds the test plan, remaining scenario coverage, guard tests, accessibility role checks, coverage thresholds, and CI. EAS builds are the next step.
+This branch (`step-6/eas-build-update`) adds EAS Build profiles, fingerprint runtime updates, Android release hardening, Storefront icon and splash assets, and deployment docs. The preview APK and OTA proof still need a confirmed EAS build and a device install.
