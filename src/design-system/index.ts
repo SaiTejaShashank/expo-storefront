@@ -1,4 +1,6 @@
 export { embeddedFonts } from './fonts';
+export { defaultTheme, makeStyles, ThemeProvider, themes, useTheme } from './theme';
+export type { Theme, ThemeId } from './theme';
 export {
   colors,
   contrastPairs,
