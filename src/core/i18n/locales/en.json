@@ -12,6 +12,9 @@
     "addedToBag": "Added to bag",
     "description": "Description",
     "seeMore": "See more products",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "similarPageError": "Could not load more products",
     "availableSizes": "Available Sizes",
     "colors": "Colors"
   },
