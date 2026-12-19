@@ -1,3 +1,4 @@
+export { embeddedFonts } from './fonts';
 export {
   colors,
   contrastPairs,
