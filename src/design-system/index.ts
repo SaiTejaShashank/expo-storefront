@@ -1,6 +1,12 @@
 export { Divider, Icon, Image, Pressable, Skeleton, Text } from './atoms';
-export { CategoryTabs, SearchBarButton } from './molecules';
-export type { CategoryTab, CategoryTabsProps, SearchBarButtonProps } from './molecules';
+export { CategoryTabs, ColorSwatch, SearchBarButton, SizeOption } from './molecules';
+export type {
+  CategoryTab,
+  CategoryTabsProps,
+  ColorSwatchProps,
+  SearchBarButtonProps,
+  SizeOptionProps,
+} from './molecules';
 export type {
   DividerProps,
   IconName,
