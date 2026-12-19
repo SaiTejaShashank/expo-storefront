@@ -2,6 +2,14 @@ import { analytics } from '@/core/analytics/analytics';
 import { env, type Env } from '@/core/config/env';
 import { createApiClient } from '@/core/network/apiClient';
 import { LocalDefaultsProvider } from '@/core/remote-config/provider';
+import { createMockAccountDataSource } from '@/features/account/data/mock/mockDataSource';
+import {
+  createRemoteAccountDataSource,
+  RICK_AND_MORTY_URL,
+} from '@/features/account/data/remote/remoteDataSource';
+import { createAccountRepository } from '@/features/account/data/repository';
+import type { AccountRepository } from '@/features/account/domain/repository';
+import { createGetCurrentUserProfile } from '@/features/account/domain/usecases';
 import { createMockCatalogDataSource } from '@/features/catalog/data/mock/mockDataSource';
 import { createRemoteCatalogDataSource } from '@/features/catalog/data/remote/remoteDataSource';
 import type { CatalogRepository } from '@/features/catalog/domain/repository';
@@ -27,14 +35,17 @@ function createSources(runtime: Env): {
   product: ProductRepository;
   catalog: CatalogRepository;
   search: SearchRepository;
+  account: AccountRepository;
 } {
   if (runtime.dataSource === 'api') {
     const client = createApiClient({ baseURL: runtime.apiBaseUrl });
+    const rickAndMortyClient = createApiClient({ baseURL: RICK_AND_MORTY_URL });
 
     return {
       product: createRemoteProductDataSource(client, runtime.apiBaseUrl),
       catalog: createRemoteCatalogDataSource(client),
       search: createRemoteSearchDataSource(client, runtime.apiBaseUrl),
+      account: createRemoteAccountDataSource(rickAndMortyClient),
     };
   }
 
@@ -42,6 +53,7 @@ function createSources(runtime: Env): {
     product: createMockProductDataSource(),
     catalog: createMockCatalogDataSource(),
     search: createMockSearchDataSource(),
+    account: createMockAccountDataSource(),
   };
 }
 
@@ -51,6 +63,7 @@ export function createContainer(overrides: Partial<Container> = {}, runtime: Env
     dataSource: runtime.dataSource,
   });
   const searchRepository = createSearchRepository(sources.search);
+  const accountRepository = createAccountRepository(sources.account);
 
   return {
     getFeaturedProduct: createGetFeaturedProduct(productRepository),
@@ -60,6 +73,7 @@ export function createContainer(overrides: Partial<Container> = {}, runtime: Env
       productId ? productRepository.peekDetail(productId) : productRepository.peekFeatured(),
     getCategories: createGetCategories(sources.catalog),
     searchProducts: createSearchProducts(searchRepository),
+    getCurrentUserProfile: createGetCurrentUserProfile(accountRepository),
     remoteConfig: new LocalDefaultsProvider(),
     analytics,
     ...overrides,

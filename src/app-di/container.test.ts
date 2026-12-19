@@ -9,6 +9,10 @@ describe('createContainer', () => {
     await expect(container.searchProducts({ q: 'tiger' })).resolves.toMatchObject({
       items: expect.arrayContaining([expect.objectContaining({ id: 'tiger-tee-red' })]),
     });
+    await expect(container.getCurrentUserProfile(1)).resolves.toMatchObject({
+      id: 1,
+      name: 'Rick Sanchez',
+    });
   });
 
   it('lets tests replace a use case with a fake', async () => {
@@ -28,6 +32,7 @@ describe('createContainer', () => {
     );
 
     await expect(container.getFeaturedProduct()).resolves.toMatchObject({ id: 'tiger-tee-red' });
+    await expect(container.getCurrentUserProfile(1)).resolves.toMatchObject({ id: 1 });
   });
 
   it('selects remote sources when the data source is api', () => {
