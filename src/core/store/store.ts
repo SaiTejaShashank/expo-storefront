@@ -19,6 +19,9 @@ export function createAppStore(extra: Container = container) {
       bag: {
         lines: readPersistedBag(),
       },
+      remoteConfig: {
+        config: extra.remoteConfig.getConfig(),
+      },
     },
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({

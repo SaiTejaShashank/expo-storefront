@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { useContainer } from '@/app-di/ContainerProvider';
+import { selectPdpSections } from '@/core/remote-config/selectors';
 import { resolvePdpSections } from '@/core/remote-config/sectionRegistry';
 import { useAppDispatch, useAppSelector } from '@/core/store/hooks';
 
@@ -89,9 +89,8 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
   state: ProductDetailState;
   actions: ProductDetailActions;
 } {
-  const container = useContainer();
   const dispatch = useAppDispatch();
-  const sections = resolvePdpSections(container.remoteConfig.getConfig().screens.pdp.sections);
+  const sections = resolvePdpSections(useAppSelector(selectPdpSections));
   const selectDetailStatus = useMemo(() => makeSelectDetailStatus(), []);
   const selectProductDetail = useMemo(() => makeSelectProductDetail(), []);
   const selectSimilarStatus = useMemo(() => makeSelectSimilarStatus(), []);

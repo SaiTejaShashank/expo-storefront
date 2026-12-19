@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { useContainer } from '@/app-di/ContainerProvider';
+import { selectSearchFeatureConfig } from '@/core/remote-config/selectors';
 import { useAppDispatch, useAppSelector } from '@/core/store/hooks';
 import { debounce } from '@/core/utils/debounce';
 import { selectCategories } from '@/features/catalog/store/catalogSelectors';
@@ -34,9 +34,8 @@ export function useSearchViewModel({ q, category }: SearchViewModelArgs): {
   actions: SearchActions;
   autoFocus: boolean;
 } {
-  const container = useContainer();
   const dispatch = useAppDispatch();
-  const searchConfig = container.remoteConfig.getConfig().features.search;
+  const searchConfig = useAppSelector(selectSearchFeatureConfig);
   const initial = createInitialSearchState({ q, category });
   const [input, setInputValue] = useState(initial.input);
   const [query, setQuery] = useState(initial.query);

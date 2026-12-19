@@ -1,5 +1,6 @@
 import { combineReducers } from '@reduxjs/toolkit';
 
+import { remoteConfigReducer } from '@/core/remote-config/slice';
 import { bagReducer } from '@/features/bag/store/bagSlice';
 import { catalogReducer } from '@/features/catalog/store/catalogSlice';
 import { productReducer } from '@/features/product/store/productSlice';
@@ -10,6 +11,7 @@ export const rootReducer = combineReducers({
   search: searchReducer,
   catalog: catalogReducer,
   bag: bagReducer,
+  remoteConfig: remoteConfigReducer,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;
