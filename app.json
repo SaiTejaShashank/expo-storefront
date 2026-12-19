@@ -9,7 +9,11 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.storefront.app.dev",
+      "infoPlist": {
+        "CFBundleLocalizations": ["en"]
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +23,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.storefront.app.dev"
     },
     "web": {
       "output": "static",
@@ -60,6 +65,19 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "appVariant": "development",
+      "eas": {
+        "projectId": "aa46897c-a689-4d55-9493-f9bd211edade"
+      }
+    },
+    "owner": "saitejashashank",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/aa46897c-a689-4d55-9493-f9bd211edade"
     }
   }
 }
