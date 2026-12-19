@@ -1,9 +1,8 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native';
-import type { ReactNode } from 'react';
 
-import { ContainerProvider } from '@/app-di/ContainerProvider';
 import { createContainer } from '@/app-di/container';
 import { AppError } from '@/core/errors/appError';
+import { createStoreWrapper } from '@/core/store/testUtils';
 import type { Page, ProductCard } from '@/features/product/domain/models';
 
 import { useSearchViewModel } from './useSearchViewModel';
@@ -30,9 +29,7 @@ const shoe: ProductCard = {
 };
 
 function wrapperFor(container: ReturnType<typeof createContainer>) {
-  return function Wrapper({ children }: { children: ReactNode }) {
-    return <ContainerProvider container={container}>{children}</ContainerProvider>;
-  };
+  return createStoreWrapper(container);
 }
 
 describe('useSearchViewModel stale responses', () => {
