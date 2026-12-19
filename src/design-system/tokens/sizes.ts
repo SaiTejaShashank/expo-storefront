@@ -1,0 +1,14 @@
+export const sizes = {
+  hitTarget: 44,
+  iconSm: 16,
+  iconMd: 20,
+  iconLg: 24,
+  swatch: 28,
+  searchBar: 40,
+  button: 48,
+  divider: 1,
+  hairline: 1,
+  logo: 32,
+} as const;
+
+export type SizeToken = keyof typeof sizes;
