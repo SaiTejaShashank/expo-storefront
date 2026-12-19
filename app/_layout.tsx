@@ -4,10 +4,12 @@ import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { I18nextProvider } from 'react-i18next';
+import { Provider } from 'react-redux';
 
 import { ContainerProvider } from '@/app-di/ContainerProvider';
 import { container } from '@/app-di/container';
 import i18n from '@/core/i18n';
+import { store } from '@/core/store/store';
 import { ensureStorageReady } from '@/core/storage/kv';
 import { ThemeProvider, fontFamilies, makeStyles } from '@ds';
 
@@ -63,9 +65,11 @@ export default function RootLayout() {
   return (
     <I18nextProvider i18n={i18n}>
       <ThemeProvider>
-        <ContainerProvider container={container}>
-          <RootStack />
-        </ContainerProvider>
+        <Provider store={store}>
+          <ContainerProvider container={container}>
+            <RootStack />
+          </ContainerProvider>
+        </Provider>
       </ThemeProvider>
     </I18nextProvider>
   );
