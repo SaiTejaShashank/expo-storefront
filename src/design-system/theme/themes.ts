@@ -1,4 +1,4 @@
-import { colors, elevation, radii, sizes, spacing, typography, zIndex } from '../tokens';
+import { colors, elevation, opacity, radii, sizes, spacing, typography, zIndex } from '../tokens';
 
 export const defaultTheme = {
   id: 'default',
@@ -6,6 +6,7 @@ export const defaultTheme = {
   spacing,
   radii,
   elevation,
+  opacity,
   typography,
   zIndex,
   sizes,

@@ -1,5 +1,5 @@
-export { Icon, Text } from './atoms';
-export type { IconName, IconProps, IconSize, TextProps } from './atoms';
+export { Icon, Pressable, Text } from './atoms';
+export type { IconName, IconProps, IconSize, PressableProps, TextProps } from './atoms';
 export { embeddedFonts } from './fonts';
 export { defaultTheme, makeStyles, ThemeProvider, themes, useTheme } from './theme';
 export type { Theme, ThemeId } from './theme';
@@ -10,6 +10,7 @@ export {
   elevation,
   fontFamilies,
   maxFontSizeMultiplier,
+  opacity,
   radii,
   relativeLuminance,
   sizes,
@@ -20,6 +21,7 @@ export {
 export type {
   ColorToken,
   ElevationToken,
+  OpacityToken,
   RadiiToken,
   SizeToken,
   SpacingToken,
