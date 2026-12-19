@@ -38,7 +38,6 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
   const container = useContainer();
   const scrollRef = useRef<ScrollView>(null);
   const { state, actions } = useProductDetailViewModel({ productId, preview });
-  const config = container.remoteConfig.getConfig();
 
   useEffect(() => {
     if (state.status === 'content' && state.product) {
@@ -60,17 +59,9 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
     };
   }, [actions, navigation]);
 
-  const tabs = useMemo(() => {
-    const hidden = new Set(config.navigation.categories.hidden);
-    return config.navigation.categories.order
-      .filter((id) => !hidden.has(id))
-      .map((id) => state.categories.find((category) => category.id === id))
-      .filter((category): category is { id: string; label: string } => Boolean(category));
-  }, [config.navigation.categories.hidden, config.navigation.categories.order, state.categories]);
-
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
   const highlightedCategoryId =
-    selectedCategoryId ?? state.product?.categoryId ?? tabs[0]?.id ?? 'men';
+    selectedCategoryId ?? state.product?.categoryId ?? state.categoryTabs[0]?.id ?? 'men';
 
   const onLogoPress = useCallback(() => {
     if (!productId) {
@@ -159,7 +150,7 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <PdpHeader
-        categories={tabs}
+        categories={state.categoryTabs}
         selectedCategoryId={highlightedCategoryId}
         onLogoPress={onLogoPress}
         onCategoryPress={onCategoryPress}

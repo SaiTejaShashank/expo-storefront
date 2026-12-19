@@ -21,6 +21,7 @@ export type ProductDetailState = {
   priceRefreshing: boolean;
   selectedSize: string | null;
   categories: Category[];
+  categoryTabs: Category[];
   similar: SimilarState;
   sections: SectionConfig[];
   bagCount: number;
@@ -53,6 +54,7 @@ export function createInitialState(
     priceRefreshing: false,
     selectedSize: null,
     categories: [],
+    categoryTabs: [],
     similar: {
       status: 'idle',
       items: [],

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { selectPdpSections } from '@/core/remote-config/selectors';
+import { selectCategoryNavigation, selectPdpSections } from '@/core/remote-config/selectors';
 import { resolvePdpSections } from '@/core/remote-config/sectionRegistry';
 import { useAppDispatch, useAppSelector } from '@/core/store/hooks';
 
@@ -91,6 +91,7 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
 } {
   const dispatch = useAppDispatch();
   const sections = resolvePdpSections(useAppSelector(selectPdpSections));
+  const categoryNavigation = useAppSelector(selectCategoryNavigation);
   const selectDetailStatus = useMemo(() => makeSelectDetailStatus(), []);
   const selectProductDetail = useMemo(() => makeSelectProductDetail(), []);
   const selectSimilarStatus = useMemo(() => makeSelectSimilarStatus(), []);
@@ -142,6 +143,13 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
     void dispatch(fetchCategories());
   }, [dispatch]);
 
+  const categoryTabs = useMemo(() => {
+    const hidden = new Set(categoryNavigation.hidden);
+    return categoryNavigation.order
+      .filter((id) => !hidden.has(id))
+      .map((id) => categories.find((category) => category.id === id))
+      .filter((category): category is { id: string; label: string } => Boolean(category));
+  }, [categories, categoryNavigation.hidden, categoryNavigation.order]);
   const similar = toSimilarState(similarStatus, similarItems);
   const status = toScreenStatus(detail.status, preview ?? null, Boolean(product));
 
@@ -202,6 +210,7 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
       priceRefreshing: detail.priceRefreshing,
       selectedSize,
       categories,
+      categoryTabs,
       similar,
       sections,
       bagCount,

@@ -2,6 +2,7 @@ import { waitFor } from '@testing-library/react-native';
 
 import { createContainer } from '@/app-di/container';
 import { AppError } from '@/core/errors/appError';
+import { remoteConfigDefaults } from '@/core/remote-config/defaults';
 
 import { renderWithProviders } from '../test/renderWithProviders';
 import { ProductDetailScreen } from './ProductDetailScreen';
@@ -50,6 +51,44 @@ describe('ProductDetailScreen', () => {
     });
 
     expect(view.getByRole('button', { name: 'Retry' })).toBeTruthy();
+  });
+
+  it('follows a swapped remote config provider for sections and category order', async () => {
+    const view = await renderWithProviders(<ProductDetailScreen />, {
+      container: createContainer({
+        remoteConfig: {
+          getConfig: () => ({
+            ...remoteConfigDefaults,
+            navigation: {
+              categories: {
+                order: ['women', 'men', 'kids', 'ftw', 'accessories'],
+                hidden: [],
+              },
+            },
+            screens: {
+              ...remoteConfigDefaults.screens,
+              pdp: {
+                sections: [
+                  { id: 'summary', type: 'pdp.summary' },
+                  { id: 'gallery', type: 'pdp.gallery' },
+                ],
+              },
+            },
+          }),
+        },
+      }),
+    });
+
+    await waitFor(() => {
+      expect(view.getByText('Tiger Medium Red')).toBeTruthy();
+    });
+
+    expect(view.queryByRole('button', { name: 'Size M' })).toBeNull();
+    const tabs = view
+      .getAllByRole('tab')
+      .map((tab) => tab.props.accessibilityLabel ?? tab.props.children);
+    expect(tabs[0]).toBe('WOMEN');
+    expect(tabs[1]).toBe('MEN');
   });
 
   it('shows not-found copy for a missing product', async () => {
