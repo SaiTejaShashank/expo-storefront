@@ -1,5 +1,5 @@
-import { View } from 'react-native';
+import { ProductDetailScreen } from '@/features/product/presentation/screens/ProductDetailScreen';
 
-export default function Index() {
-  return <View style={{ flex: 1 }} />;
+export default function IndexRoute() {
+  return <ProductDetailScreen />;
 }

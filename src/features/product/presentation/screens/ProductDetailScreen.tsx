@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useNavigation, useRouter, type Href } from 'expo-router';
+import { useNavigation, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useContainer } from '@/app-di/ContainerProvider';
@@ -75,25 +75,25 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
 
   const onCategoryPress = useCallback(
     (id: string) => {
-      router.push(`/search?category=${id}` as Href);
+      router.push({ pathname: '/search', params: { category: id } });
     },
     [router],
   );
 
   const onSearchPress = useCallback(() => {
-    router.push('/search' as Href);
+    router.push('/search');
   }, [router]);
 
   const onZoomPress = useCallback(() => {
     const id = state.product?.id ?? productId;
     if (id) {
-      router.push(`/product/${id}/gallery` as Href);
+      router.push({ pathname: '/product/[id]/gallery', params: { id } });
     }
   }, [productId, router, state.product?.id]);
 
   const onColorPress = useCallback(
     (id: string) => {
-      router.replace(`/product/${id}` as Href);
+      router.replace({ pathname: '/product/[id]', params: { id } });
     },
     [router],
   );
@@ -101,15 +101,17 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
   const onSimilarPress = useCallback(
     (id: string) => {
       const item = state.similar.items.find((product) => product.id === id);
-      const params = new URLSearchParams();
-      if (item) {
-        params.set('previewTitle', item.title);
-        params.set('previewPrice', String(item.price.amount));
-        params.set('previewCurrency', item.price.currency);
-        params.set('previewImage', item.image.base);
-        params.set('previewAlt', item.image.alt);
-      }
-      router.push(`/product/${id}?${params.toString()}` as Href);
+      router.push({
+        pathname: '/product/[id]',
+        params: {
+          id,
+          previewTitle: item?.title,
+          previewPrice: item ? String(item.price.amount) : undefined,
+          previewCurrency: item?.price.currency,
+          previewImage: item?.image.base,
+          previewAlt: item?.image.alt,
+        },
+      });
     },
     [router, state.similar.items],
   );

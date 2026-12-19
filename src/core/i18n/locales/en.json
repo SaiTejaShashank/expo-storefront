@@ -30,6 +30,10 @@
   "account": {
     "title": "My account"
   },
+  "nav": {
+    "notFoundTitle": "Page not found",
+    "notFoundMessage": "That screen does not exist."
+  },
   "a11y": {
     "logo": "Store logo",
     "home": "Home",
