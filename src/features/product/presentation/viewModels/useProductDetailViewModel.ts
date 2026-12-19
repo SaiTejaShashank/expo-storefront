@@ -1,14 +1,23 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useContainer } from '@/app-di/ContainerProvider';
-import { isAppError } from '@/core/errors/appError';
 import { resolvePdpSections } from '@/core/remote-config/sectionRegistry';
+import { useAppDispatch, useAppSelector } from '@/core/store/hooks';
 
+import type { Category } from '@/features/catalog/domain/models';
 import type { ProductPreview } from '../../domain/models';
 import {
-  createInitialState,
-  productDetailReducer,
-  type ProductDetailState,
+  makeSelectDetailStatus,
+  makeSelectProductDetail,
+  makeSelectSimilarCards,
+  makeSelectSimilarStatus,
+} from '../../store/productSelectors';
+import { fetchProductDetail, fetchSimilarProducts } from '../../store/productThunks';
+import type {
+  DetailStatus,
+  ProductDetailState,
+  SimilarState,
+  SimilarStatus,
 } from './productDetailReducer';
 
 export type ProductDetailViewModelArgs = {
@@ -26,113 +35,103 @@ export type ProductDetailActions = {
   onTransitionEnd: () => void;
 };
 
+function toScreenStatus(
+  requestStatus: string,
+  preview: ProductPreview | null,
+  hasProduct: boolean,
+): DetailStatus {
+  if (requestStatus === 'content' && hasProduct) {
+    return 'content';
+  }
+
+  if (requestStatus === 'error') {
+    return 'error';
+  }
+
+  if (requestStatus === 'notFound') {
+    return 'notFound';
+  }
+
+  return preview ? 'preview' : 'skeleton';
+}
+
+function toSimilarState(
+  status: ReturnType<ReturnType<typeof makeSelectSimilarStatus>>,
+  items: SimilarState['items'],
+): SimilarState {
+  let screenStatus: SimilarStatus = 'idle';
+
+  if (status.pageStatus === 'loadingMore') {
+    screenStatus = 'loadingMore';
+  } else if (status.pageStatus === 'pageError') {
+    screenStatus = 'pageError';
+  } else if (status.status === 'loading') {
+    screenStatus = 'skeleton';
+  } else if (status.status === 'content') {
+    screenStatus = 'content';
+  } else if (status.status === 'hidden') {
+    screenStatus = 'hidden';
+  }
+
+  return {
+    status: screenStatus,
+    items,
+    nextCursor: status.nextCursor,
+    hasMore: status.hasMore,
+  };
+}
+
 export function useProductDetailViewModel({ productId, preview }: ProductDetailViewModelArgs): {
   state: ProductDetailState;
   actions: ProductDetailActions;
 } {
   const container = useContainer();
+  const dispatch = useAppDispatch();
   const sections = resolvePdpSections(container.remoteConfig.getConfig().screens.pdp.sections);
-  const [state, dispatch] = useReducer(
-    productDetailReducer,
-    createInitialState(preview ?? null, sections),
-  );
-  const requestIdRef = useRef(0);
-  const similarRequestIdRef = useRef(0);
-  const abortRef = useRef<AbortController | null>(null);
-  const similarAbortRef = useRef<AbortController | null>(null);
+  const selectDetailStatus = useMemo(() => makeSelectDetailStatus(), []);
+  const selectProductDetail = useMemo(() => makeSelectProductDetail(), []);
+  const selectSimilarStatus = useMemo(() => makeSelectSimilarStatus(), []);
+  const selectSimilarCards = useMemo(() => makeSelectSimilarCards(), []);
+  const detail = useAppSelector((state) => selectDetailStatus(state, productId));
+  const product = useAppSelector((state) => selectProductDetail(state, productId));
+  const similarProductId = product?.id ?? '';
+  const similarStatus = useAppSelector((state) => selectSimilarStatus(state, similarProductId));
+  const similarItems = useAppSelector((state) => selectSimilarCards(state, similarProductId));
+  const [selectedSize, setSelectedSize] = useState<string | null>(null);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [bagCount, setBagCount] = useState(0);
+  const [toast, setToast] = useState<string | null>(null);
   const [transitionEnded, setTransitionEnded] = useState(false);
+  const detailRequestRef = useRef<{ abort: () => void } | null>(null);
+  const similarRequestRef = useRef<{ abort: () => void } | null>(null);
 
-  const loadDetail = useCallback(async () => {
-    const requestId = requestIdRef.current + 1;
-    requestIdRef.current = requestId;
-    abortRef.current?.abort();
-    similarAbortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-
-    dispatch({ type: 'loadStart', preview: preview ?? null });
-
-    try {
-      const product = productId
-        ? await container.getProductDetail(productId, { signal: controller.signal })
-        : await container.getFeaturedProduct({ signal: controller.signal });
-
-      if (requestId !== requestIdRef.current) {
-        return;
-      }
-
-      dispatch({ type: 'detailSuccess', product });
-    } catch (error) {
-      if (requestId !== requestIdRef.current) {
-        return;
-      }
-
-      if (isAppError(error) && error.code === 'cancelled') {
-        return;
-      }
-
-      if (isAppError(error) && error.code === 'notFound') {
-        dispatch({ type: 'detailNotFound' });
-        return;
-      }
-
-      dispatch({ type: 'detailError' });
-    }
-  }, [container, preview, productId]);
+  const loadDetail = useCallback(() => {
+    detailRequestRef.current?.abort();
+    similarRequestRef.current?.abort();
+    detailRequestRef.current = dispatch(fetchProductDetail({ productId }));
+  }, [dispatch, productId]);
 
   const loadSimilar = useCallback(
-    async (cursor: string | null, mode: 'first' | 'more') => {
-      const product = state.product;
-
+    (cursor: string | null, mode: 'first' | 'more') => {
       if (!product) {
         return;
       }
 
-      const requestId = similarRequestIdRef.current + 1;
-      similarRequestIdRef.current = requestId;
-      similarAbortRef.current?.abort();
-      const controller = new AbortController();
-      similarAbortRef.current = controller;
-
-      dispatch({ type: mode === 'first' ? 'similarStart' : 'similarLoadMore' });
-
-      try {
-        const page = await container.getSimilarProducts(product.id, cursor, {
-          signal: controller.signal,
-        });
-
-        if (requestId !== similarRequestIdRef.current) {
-          return;
-        }
-
-        const items = mode === 'more' ? [...state.similar.items, ...page.items] : page.items;
-        dispatch({
-          type: 'similarSuccess',
-          items,
-          nextCursor: page.nextCursor,
-          hasMore: page.hasMore,
-        });
-      } catch (error) {
-        if (requestId !== similarRequestIdRef.current) {
-          return;
-        }
-
-        if (isAppError(error) && error.code === 'cancelled') {
-          return;
-        }
-
-        dispatch({ type: mode === 'first' ? 'similarHide' : 'similarPageError' });
-      }
+      similarRequestRef.current?.abort();
+      similarRequestRef.current = dispatch(
+        fetchSimilarProducts({ productId: product.id, cursor, mode }),
+      );
     },
-    [container, state.product, state.similar.items],
+    [dispatch, product],
   );
 
   useEffect(() => {
-    void loadDetail();
+    setSelectedSize(null);
+    loadDetail();
 
     return () => {
-      abortRef.current?.abort();
-      similarAbortRef.current?.abort();
+      detailRequestRef.current?.abort();
+      similarRequestRef.current?.abort();
     };
   }, [loadDetail]);
 
@@ -141,14 +140,14 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
 
     void container
       .getCategories()
-      .then((categories) => {
+      .then((next) => {
         if (!cancelled) {
-          dispatch({ type: 'categoriesLoaded', categories });
+          setCategories(next);
         }
       })
       .catch(() => {
         if (!cancelled) {
-          dispatch({ type: 'categoriesLoaded', categories: [] });
+          setCategories([]);
         }
       });
 
@@ -157,50 +156,60 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
     };
   }, [container]);
 
+  const similar = toSimilarState(similarStatus, similarItems);
+  const status = toScreenStatus(detail.status, preview ?? null, Boolean(product));
+
   useEffect(() => {
-    if (state.status === 'content' && transitionEnded && state.similar.status === 'idle') {
-      void loadSimilar(null, 'first');
+    if (status === 'content' && transitionEnded && similar.status === 'idle' && product) {
+      loadSimilar(null, 'first');
     }
-  }, [loadSimilar, state.similar.status, state.status, transitionEnded]);
+  }, [loadSimilar, product, similar.status, status, transitionEnded]);
 
   const retry = useCallback(() => {
-    void loadDetail();
+    loadDetail();
   }, [loadDetail]);
 
   const selectSize = useCallback((code: string) => {
-    dispatch({ type: 'selectSize', code });
+    setSelectedSize(code);
   }, []);
 
   const addToBag = useCallback(() => {
-    dispatch({ type: 'addToBag' });
+    setBagCount((count) => count + 1);
+    setToast('added');
   }, []);
 
   const clearToast = useCallback(() => {
-    dispatch({ type: 'clearToast' });
+    setToast(null);
   }, []);
 
   const loadMoreSimilar = useCallback(() => {
-    if (
-      state.similar.status === 'loadingMore' ||
-      state.similar.status === 'skeleton' ||
-      !state.similar.hasMore
-    ) {
+    if (similar.status === 'loadingMore' || similar.status === 'skeleton' || !similar.hasMore) {
       return;
     }
 
-    void loadSimilar(state.similar.nextCursor, 'more');
-  }, [loadSimilar, state.similar.hasMore, state.similar.nextCursor, state.similar.status]);
+    loadSimilar(similar.nextCursor, 'more');
+  }, [loadSimilar, similar.hasMore, similar.nextCursor, similar.status]);
 
   const retrySimilarPage = useCallback(() => {
-    void loadSimilar(state.similar.nextCursor, 'more');
-  }, [loadSimilar, state.similar.nextCursor]);
+    loadSimilar(similar.nextCursor, 'more');
+  }, [loadSimilar, similar.nextCursor]);
 
   const onTransitionEnd = useCallback(() => {
     setTransitionEnded(true);
   }, []);
 
   return {
-    state,
+    state: {
+      status,
+      preview: preview ?? null,
+      product,
+      selectedSize,
+      categories,
+      similar,
+      sections,
+      bagCount,
+      toast,
+    },
     actions: {
       retry,
       selectSize,

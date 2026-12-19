@@ -58,7 +58,7 @@ describe('product thunks', () => {
     await request;
 
     expect(store.getState().product.detailStatus.featured?.status).not.toBe('error');
-    expect(store.getState().product.detailStatus.featured?.status).toBe('loading');
+    expect(store.getState().product.detailStatus.featured?.status).toBe('idle');
   });
 
   it('hides similar products when the first page fails', async () => {
@@ -95,7 +95,7 @@ describe('product thunks', () => {
     request.abort();
     await request;
 
-    expect(store.getState().product.similar['tiger-tee-red']?.status).not.toBe('hidden');
-    expect(store.getState().product.similar['tiger-tee-red']?.pageStatus).not.toBe('pageError');
+    expect(store.getState().product.similar['tiger-tee-red']?.status).toBe('idle');
+    expect(store.getState().product.similar['tiger-tee-red']?.pageStatus).toBe('idle');
   });
 });

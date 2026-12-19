@@ -1,17 +1,14 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native';
-import type { ReactNode } from 'react';
 
-import { ContainerProvider } from '@/app-di/ContainerProvider';
 import { createContainer } from '@/app-di/container';
 import { AppError } from '@/core/errors/appError';
+import { createStoreWrapper } from '@/core/store/testUtils';
 
 import type { Product } from '../../domain/models';
 import { useProductDetailViewModel } from './useProductDetailViewModel';
 
 function wrapperFor(container = createContainer()) {
-  return function Wrapper({ children }: { children: ReactNode }) {
-    return <ContainerProvider container={container}>{children}</ContainerProvider>;
-  };
+  return createStoreWrapper(container);
 }
 
 describe('useProductDetailViewModel', () => {

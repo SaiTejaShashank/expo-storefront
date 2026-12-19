@@ -36,21 +36,25 @@ export type SimilarStatus = {
 
 export const productsAdapter = createEntityAdapter<ProductEntity>();
 
-const emptyDetailStatus = (): DetailStatus => ({
+const EMPTY_DETAIL_STATUS: DetailStatus = {
   status: 'idle',
   error: null,
   requestId: null,
   productId: null,
-});
+};
 
-const emptySimilarStatus = (): SimilarStatus => ({
+const EMPTY_SIMILAR_STATUS: SimilarStatus = {
   ids: [],
   nextCursor: null,
   hasMore: false,
   status: 'idle',
   pageStatus: 'idle',
   requestId: null,
-});
+};
+
+const emptyDetailStatus = (): DetailStatus => EMPTY_DETAIL_STATUS;
+
+const emptySimilarStatus = (): SimilarStatus => EMPTY_SIMILAR_STATUS;
 
 function isFullProduct(entity: ProductEntity): entity is Product {
   return Array.isArray(entity.sizes) && typeof entity.updatedAt === 'string';
@@ -257,6 +261,13 @@ const productSlice = createSlice({
         }
 
         if (action.meta.aborted || action.payload?.code === 'cancelled') {
+          if (current.status === 'loading') {
+            state.detailStatus[key] = {
+              ...current,
+              status: 'idle',
+              error: null,
+            };
+          }
           return;
         }
 
@@ -306,6 +317,11 @@ const productSlice = createSlice({
         }
 
         if (action.meta.aborted || action.payload?.code === 'cancelled') {
+          state.similar[productId] = {
+            ...current,
+            status: mode === 'first' && current.status === 'loading' ? 'idle' : current.status,
+            pageStatus: 'idle',
+          };
           return;
         }
 
