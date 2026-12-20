@@ -95,4 +95,4 @@ If a Firebase call fails, remote config stays on the stored snapshot, or bundled
 | `EXPO_PUBLIC_ANALYTICS_SINK`       | `console` \| `firebase`  | `console`  |
 | `EXPO_PUBLIC_CRASH_SINK`           | `console` \| `firebase`  | `console`  |
 
-EAS profiles currently keep the defaults. Set the Firebase values on a profile only after that profile's native build includes matching config files.
+EAS profiles and EAS environment variables currently keep the defaults. Set the Firebase values on a profile and on the matching EAS environment only after that profile's native build includes matching config files.

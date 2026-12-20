@@ -15,13 +15,13 @@ npx eas-cli@latest whoami
 
 ## Environment variables
 
-`EXPO_PUBLIC_*` values are public. They are stored as plaintext EAS environment variables and also listed on each `eas.json` profile.
+`EXPO_PUBLIC_*` values are public. They are stored as plaintext EAS environment variables and also listed on each `eas.json` profile. `eas update --environment` reads the EAS environment, not the `eas.json` `env` block.
 
-| Environment   | `APP_VARIANT` | `EXPO_PUBLIC_DATA_SOURCE` | `EXPO_PUBLIC_API_BASE_URL`                    | Firebase switches            |
-| ------------- | ------------- | ------------------------- | --------------------------------------------- | ---------------------------- |
-| `development` | `development` | `mock`                    | `https://illustrious-dusk-3ad267.netlify.app` | defaults / console / console |
-| `preview`     | `preview`     | `api`                     | `https://illustrious-dusk-3ad267.netlify.app` | defaults / console / console |
-| `production`  | `production`  | `api`                     | `https://illustrious-dusk-3ad267.netlify.app` | defaults / console / console |
+| Environment   | `APP_VARIANT` | `EXPO_PUBLIC_DATA_SOURCE` | `EXPO_PUBLIC_API_BASE_URL`                    | `EXPO_PUBLIC_REMOTE_CONFIG_SOURCE` | `EXPO_PUBLIC_ANALYTICS_SINK` | `EXPO_PUBLIC_CRASH_SINK` |
+| ------------- | ------------- | ------------------------- | --------------------------------------------- | ---------------------------------- | ---------------------------- | ------------------------ |
+| `development` | `development` | `mock`                    | `https://illustrious-dusk-3ad267.netlify.app` | `defaults`                         | `console`                    | `console`                |
+| `preview`     | `preview`     | `api`                     | `https://illustrious-dusk-3ad267.netlify.app` | `defaults`                         | `console`                    | `console`                |
+| `production`  | `production`  | `api`                     | `https://illustrious-dusk-3ad267.netlify.app` | `defaults`                         | `console`                    | `console`                |
 
 Firebase Remote Config, Analytics, and Crashlytics stay off until native config files are added. Local files stay gitignored. EAS builds read secret file variables `GOOGLE_SERVICES_JSON` and `GOOGLE_SERVICE_INFO_PLIST`. Setup steps are in [docs/FIREBASE.md](docs/FIREBASE.md).
 
