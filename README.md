@@ -160,6 +160,34 @@ Profiles are in [`eas.json`](eas.json). Commands and OTA proof steps are in [DEP
 npx eas-cli@latest build -p android --profile preview
 ```
 
+### Final Android build
+
+The preview APK is version `1.0.1`, runtime `1.0.1(1)`, channel `preview`.
+
+Find it here:
+
+`/Users/punnasaitejashashank/Downloads/release.apk`
+
+A local copy is also in `release/storefront-preview-1.0.1.apk`. That file stays out of git.
+
+- EAS build: https://expo.dev/accounts/saitejashashank/projects/expo-storefront/builds/9b3816c0-1ffc-4d25-a84d-4696e315c85b
+- APK download: https://expo.dev/artifacts/eas/cbLy6weKfmUzIkL9a0F1xOHxigRPWZQprtDT8hrG4jI.apk
+
+### OTA release
+
+The preview channel already has the add-to-bag copy update. Both A/B variants (`inline` and `sticky`) now show **Add to bag (Changed via OTA)**.
+
+- Update group: https://expo.dev/accounts/saitejashashank/projects/expo-storefront/updates/cc31c594-a6f4-40a0-9d2d-c67cc6118560
+- Android update id: `01a292d9-e4ea-7b5f-bddf-4526bec66e17`
+
+Verify on the installed preview build:
+
+1. Install `/Users/punnasaitejashashank/Downloads/release.apk`.
+2. Open a product. Inline and sticky layouts share the same add-to-bag label.
+3. Force-close and relaunch the app twice so the update can download and apply.
+4. Confirm the button reads **Add to bag (Changed via OTA)**.
+5. Open Account › App info. Channel should be `preview`, and EAS update id should be `01a292d9-e4ea-7b5f-bddf-4526bec66e17`.
+
 There is no Apple Developer account on this side, so no IPA is shipped. A reviewer can run `npx expo run:ios` or:
 
 ```bash
