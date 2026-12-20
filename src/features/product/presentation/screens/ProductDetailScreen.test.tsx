@@ -99,6 +99,49 @@ describe('ProductDetailScreen', () => {
       .map((tab) => tab.props.accessibilityLabel ?? tab.props.children);
     expect(tabs[0]).toBe('WOMEN');
     expect(tabs[1]).toBe('MEN');
+    expect(view.getByRole('tab', { name: 'WOMEN' })).toHaveProp('accessibilityState', {
+      selected: true,
+      disabled: false,
+    });
+    expect(view.getByRole('tab', { name: 'MEN' })).toHaveProp('accessibilityState', {
+      selected: false,
+      disabled: false,
+    });
+  });
+
+  it('selects the first remote-config category when the shop opens', async () => {
+    const view = await renderWithProviders(<ProductDetailScreen />, {
+      container: createContainer({
+        remoteConfig: {
+          getConfig: () => ({
+            ...remoteConfigDefaults,
+            navigation: {
+              categories: {
+                order: ['accessories', 'women', 'men', 'kids', 'ftw'],
+                hidden: [],
+              },
+            },
+          }),
+        },
+      }),
+    });
+
+    await waitFor(() => {
+      expect(view.getByText('Tiger Medium Red')).toBeTruthy();
+    });
+
+    const tabs = view
+      .getAllByRole('tab')
+      .map((tab) => tab.props.accessibilityLabel ?? tab.props.children);
+    expect(tabs[0]).toBe('ACCESSORIES');
+    expect(view.getByRole('tab', { name: 'ACCESSORIES' })).toHaveProp('accessibilityState', {
+      selected: true,
+      disabled: false,
+    });
+    expect(view.getByRole('tab', { name: 'MEN' })).toHaveProp('accessibilityState', {
+      selected: false,
+      disabled: false,
+    });
   });
 
   it('renders the sticky add-to-bag variant from a swapped config provider', async () => {

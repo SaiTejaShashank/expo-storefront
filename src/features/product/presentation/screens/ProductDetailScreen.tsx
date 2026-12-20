@@ -40,8 +40,6 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
   const scrollRef = useRef<ScrollView>(null);
   const { state, actions } = useProductDetailViewModel({ productId, preview });
   const stickyCta = state.status === 'content' && state.addToBagVariant === 'sticky';
-  const needsSize = Boolean(state.product && state.product.sizes.length > 0);
-  const needsSizePrompt = needsSize && !state.selectedSize;
   const toastLabel =
     state.toast === 'added'
       ? t('pdp.addedToBag')
@@ -79,9 +77,9 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
   const highlightedCategoryId =
     selectedCategoryId ??
     categoryParam ??
-    state.product?.categoryId ??
+    (productId ? state.product?.categoryId : undefined) ??
     state.categoryTabs[0]?.id ??
-    'men';
+    '';
 
   const onLogoPress = useCallback(() => {
     if (!productId) {
@@ -220,6 +218,7 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
                 addedToBagLabel={t('pdp.addedToBag')}
                 removedFromBagLabel={t('pdp.removedFromBag')}
                 selectSizeHint={t('pdp.selectSize')}
+                onToastDismiss={actions.clearToast}
                 onZoomPress={onZoomPress}
                 onColorPress={onColorPress}
                 onSimilarPress={onSimilarPress}
@@ -231,8 +230,9 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
                   variant="sticky"
                   disabled={false}
                   inBag={state.inBag}
-                  hint={needsSizePrompt ? t('pdp.selectSize') : undefined}
                   toast={toastLabel}
+                  toastKey={state.toastKey}
+                  onToastDismiss={actions.clearToast}
                   onPress={onAddToBag}
                 />
               </SafeAreaView>

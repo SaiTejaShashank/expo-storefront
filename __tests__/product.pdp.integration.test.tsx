@@ -68,7 +68,7 @@ describe('PDP integration', () => {
     expect(view.getByRole('button', { name: 'Add to bag now' })).toHaveProp('accessibilityState', {
       disabled: false,
     });
-    expect(view.getByText('Please select size')).toBeTruthy();
+    expect(view.queryByText('Please select size')).toBeNull();
     expect(view.getByRole('button', { name: 'Size XL, out of stock' })).toHaveProp(
       'accessibilityState',
       {
@@ -89,6 +89,9 @@ describe('PDP integration', () => {
     expect(view.getByRole('button', { name: 'Add to bag now' })).toHaveProp('accessibilityState', {
       disabled: false,
     });
+    expect(view.queryByText('Please select size')).toBeNull();
+
+    await user.press(view.getByRole('button', { name: 'Add to bag now' }));
     expect(view.getByText('Please select size')).toBeTruthy();
 
     await user.press(view.getByRole('button', { name: 'Size M' }));

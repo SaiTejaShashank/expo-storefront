@@ -112,6 +112,7 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
     product && bagSize !== null ? selectBagLineQty(state, product.id, bagSize) > 0 : false,
   );
   const [toast, setToast] = useState<string | null>(null);
+  const [toastKey, setToastKey] = useState(0);
   const [transitionEnded, setTransitionEnded] = useState(false);
   const detailRequestRef = useRef<{ abort: () => void } | null>(null);
   const similarRequestRef = useRef<{ abort: () => void } | null>(null);
@@ -201,6 +202,7 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
 
     if (needsSize && !selectedSize) {
       setToast('selectSize');
+      setToastKey((key) => key + 1);
       return;
     }
 
@@ -209,11 +211,13 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
     if (inBag) {
       dispatch(removeBagLine({ productId: product.id, size }));
       setToast('removed');
+      setToastKey((key) => key + 1);
       return;
     }
 
     dispatch(addBagLine({ productId: product.id, size }));
     setToast('added');
+    setToastKey((key) => key + 1);
   }, [dispatch, inBag, product, selectedSize]);
 
   const clearToast = useCallback(() => {
@@ -250,6 +254,7 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
       bagCount,
       inBag,
       toast,
+      toastKey,
       addToBagVariant,
     },
     actions: {

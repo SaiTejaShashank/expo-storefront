@@ -1,14 +1,15 @@
-import { memo, useEffect } from 'react';
-import { AccessibilityInfo, View } from 'react-native';
+import { memo, useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, Animated, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { Pressable, Text, makeStyles } from '@ds';
+import { Pressable, Text, makeStyles, useTheme } from '@ds';
 
 export type AddToBagSectionProps = {
   disabled: boolean;
   inBag?: boolean;
-  hint?: string;
   toast: string | null;
+  toastKey?: number;
+  onToastDismiss?: () => void;
   onPress: () => void;
   variant?: 'inline' | 'sticky';
   bottomInset?: number;
@@ -48,21 +49,115 @@ const useStyles = makeStyles((theme) => ({
 function AddToBagSectionComponent({
   disabled,
   inBag = false,
-  hint,
   toast,
+  toastKey = 0,
+  onToastDismiss,
   onPress,
   variant = 'inline',
   bottomInset = 0,
 }: AddToBagSectionProps) {
   const { t } = useTranslation();
+  const theme = useTheme();
   const styles = useStyles();
   const label = inBag ? t('pdp.removeFromBag') : t('pdp.addToBag');
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [visibleToast, setVisibleToast] = useState<string | null>(toast);
+  const opacity = useRef(new Animated.Value(toast ? theme.opacity.full : 0)).current;
+  const translateY = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    let mounted = true;
+
+    AccessibilityInfo.isReduceMotionEnabled().then((enabled) => {
+      if (mounted) {
+        setReduceMotion(enabled);
+      }
+    });
+
+    const subscription = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduceMotion);
+
+    return () => {
+      mounted = false;
+      subscription.remove();
+    };
+  }, []);
 
   useEffect(() => {
     if (toast) {
       AccessibilityInfo.announceForAccessibility(toast);
     }
-  }, [toast]);
+  }, [toast, toastKey]);
+
+  useEffect(() => {
+    if (!toast) {
+      opacity.setValue(0);
+      translateY.setValue(0);
+      setVisibleToast(null);
+      return;
+    }
+
+    setVisibleToast(toast);
+
+    const holdMs = theme.motion.toastHoldMs;
+    const inMs = reduceMotion ? 0 : theme.motion.toastInMs;
+    const outMs = reduceMotion ? 0 : theme.motion.toastOutMs;
+
+    opacity.setValue(reduceMotion ? theme.opacity.full : 0);
+    translateY.setValue(reduceMotion ? 0 : theme.spacing.sm);
+
+    const animation = Animated.sequence([
+      Animated.parallel([
+        Animated.timing(opacity, {
+          toValue: theme.opacity.full,
+          duration: inMs,
+          useNativeDriver: true,
+        }),
+        Animated.timing(translateY, {
+          toValue: 0,
+          duration: inMs,
+          useNativeDriver: true,
+        }),
+      ]),
+      Animated.delay(holdMs),
+      Animated.parallel([
+        Animated.timing(opacity, {
+          toValue: 0,
+          duration: outMs,
+          useNativeDriver: true,
+        }),
+        Animated.timing(translateY, {
+          toValue: theme.spacing.sm,
+          duration: outMs,
+          useNativeDriver: true,
+        }),
+      ]),
+    ]);
+
+    animation.start(({ finished }) => {
+      if (!finished) {
+        return;
+      }
+
+      setVisibleToast(null);
+      onToastDismiss?.();
+    });
+
+    return () => {
+      animation.stop();
+    };
+  }, [
+    onToastDismiss,
+    opacity,
+    reduceMotion,
+    theme.motion.toastHoldMs,
+    theme.motion.toastInMs,
+    theme.motion.toastOutMs,
+    theme.opacity.full,
+    theme.spacing.sm,
+    toast,
+    toastKey,
+    translateY,
+  ]);
 
   return (
     <View
@@ -79,11 +174,6 @@ function AddToBagSectionComponent({
           : null,
       ]}
     >
-      {hint ? (
-        <Text variant="caption" color="success">
-          {hint}
-        </Text>
-      ) : null}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
@@ -96,10 +186,12 @@ function AddToBagSectionComponent({
           {label}
         </Text>
       </Pressable>
-      {toast ? (
-        <Text variant="caption" color="success" style={styles.toast}>
-          {toast}
-        </Text>
+      {visibleToast ? (
+        <Animated.View style={{ opacity, transform: [{ translateY }] }}>
+          <Text variant="caption" color="success" style={styles.toast}>
+            {visibleToast}
+          </Text>
+        </Animated.View>
       ) : null}
     </View>
   );

@@ -1,13 +1,19 @@
-import { userEvent } from '@testing-library/react-native';
+import { act, userEvent, waitFor } from '@testing-library/react-native';
+
+import { motion } from '@ds';
 
 import { renderWithProviders } from '../test/renderWithProviders';
 import { AddToBagSection } from './AddToBagSection';
 
 describe('AddToBagSection', () => {
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
   it('stays enabled and asks for a size in green copy', async () => {
     const onPress = jest.fn();
     const view = await renderWithProviders(
-      <AddToBagSection disabled={false} hint="Please select size" toast={null} onPress={onPress} />,
+      <AddToBagSection disabled={false} toast="Please select size" onPress={onPress} />,
     );
 
     expect(view.getByText('Please select size')).toBeTruthy();
@@ -48,5 +54,29 @@ describe('AddToBagSection', () => {
     );
 
     expect(view.getByRole('button', { name: 'Remove from cart' })).toBeTruthy();
+  });
+
+  it('dismisses the toast after it animates away', async () => {
+    jest.useFakeTimers();
+    const onToastDismiss = jest.fn();
+    const view = await renderWithProviders(
+      <AddToBagSection
+        disabled={false}
+        toast="Added to bag"
+        onToastDismiss={onToastDismiss}
+        onPress={jest.fn()}
+      />,
+    );
+
+    expect(view.getByText('Added to bag')).toBeTruthy();
+
+    await act(async () => {
+      jest.advanceTimersByTime(motion.toastInMs + motion.toastHoldMs + motion.toastOutMs + 50);
+    });
+
+    await waitFor(() => {
+      expect(onToastDismiss).toHaveBeenCalledTimes(1);
+    });
+    expect(view.queryByText('Added to bag')).toBeNull();
   });
 });

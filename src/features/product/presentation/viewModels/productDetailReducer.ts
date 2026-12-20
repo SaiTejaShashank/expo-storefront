@@ -27,6 +27,7 @@ export type ProductDetailState = {
   bagCount: number;
   inBag: boolean;
   toast: string | null;
+  toastKey: number;
   addToBagVariant: string;
 };
 
@@ -67,6 +68,7 @@ export function createInitialState(
     bagCount: 0,
     inBag: false,
     toast: null,
+    toastKey: 0,
     addToBagVariant: 'inline',
   };
 }
