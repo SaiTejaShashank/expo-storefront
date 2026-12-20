@@ -80,7 +80,7 @@ function AddToBagSectionComponent({
       ]}
     >
       {hint ? (
-        <Text variant="caption" color="textSecondary">
+        <Text variant="caption" color="success">
           {hint}
         </Text>
       ) : null}
@@ -97,7 +97,7 @@ function AddToBagSectionComponent({
         </Text>
       </Pressable>
       {toast ? (
-        <Text variant="caption" style={styles.toast}>
+        <Text variant="caption" color="success" style={styles.toast}>
           {toast}
         </Text>
       ) : null}

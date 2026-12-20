@@ -4,21 +4,21 @@ import { renderWithProviders } from '../test/renderWithProviders';
 import { AddToBagSection } from './AddToBagSection';
 
 describe('AddToBagSection', () => {
-  it('stays disabled until a size is selected', async () => {
+  it('stays enabled and asks for a size in green copy', async () => {
     const onPress = jest.fn();
     const view = await renderWithProviders(
-      <AddToBagSection disabled hint="Select a size" toast={null} onPress={onPress} />,
+      <AddToBagSection disabled={false} hint="Please select size" toast={null} onPress={onPress} />,
     );
 
-    expect(view.getByText('Select a size')).toBeTruthy();
+    expect(view.getByText('Please select size')).toBeTruthy();
     expect(view.getByRole('button', { name: 'Add to bag now' })).toHaveProp('accessibilityState', {
-      disabled: true,
+      disabled: false,
     });
 
     const user = userEvent.setup();
     await user.press(view.getByRole('button', { name: 'Add to bag now' }));
 
-    expect(onPress).not.toHaveBeenCalled();
+    expect(onPress).toHaveBeenCalledTimes(1);
   });
 
   it('renders the sticky variant', async () => {

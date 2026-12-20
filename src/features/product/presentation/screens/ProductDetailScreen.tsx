@@ -41,13 +41,15 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
   const { state, actions } = useProductDetailViewModel({ productId, preview });
   const stickyCta = state.status === 'content' && state.addToBagVariant === 'sticky';
   const needsSize = Boolean(state.product && state.product.sizes.length > 0);
-  const addDisabled = needsSize && !state.selectedSize;
+  const needsSizePrompt = needsSize && !state.selectedSize;
   const toastLabel =
     state.toast === 'added'
       ? t('pdp.addedToBag')
       : state.toast === 'removed'
         ? t('pdp.removedFromBag')
-        : null;
+        : state.toast === 'selectSize'
+          ? t('pdp.selectSize')
+          : null;
 
   useEffect(() => {
     if (state.status === 'content' && state.product) {
@@ -208,9 +210,9 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
               <SafeAreaView edges={['bottom']}>
                 <AddToBagSection
                   variant="sticky"
-                  disabled={addDisabled}
+                  disabled={false}
                   inBag={state.inBag}
-                  hint={addDisabled ? t('pdp.selectSize') : undefined}
+                  hint={needsSizePrompt ? t('pdp.selectSize') : undefined}
                   toast={toastLabel}
                   onPress={onAddToBag}
                 />

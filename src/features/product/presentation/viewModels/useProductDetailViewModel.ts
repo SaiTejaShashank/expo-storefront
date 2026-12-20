@@ -172,6 +172,7 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
   const selectSize = useCallback(
     (code: string) => {
       setSelectedSize(code);
+      setToast(null);
 
       if (product) {
         dispatch(sizeSelected({ productId: product.id, size: code }));
@@ -188,6 +189,7 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
     const needsSize = product.sizes.length > 0;
 
     if (needsSize && !selectedSize) {
+      setToast('selectSize');
       return;
     }
 

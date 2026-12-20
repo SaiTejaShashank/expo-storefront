@@ -43,13 +43,15 @@ function PdpSectionsComponent({
   onSimilarPress,
 }: PdpSectionsProps) {
   const needsSize = product.sizes.length > 0;
-  const addDisabled = needsSize && !state.selectedSize;
+  const needsSizePrompt = needsSize && !state.selectedSize;
   const toastLabel =
     state.toast === 'added'
       ? addedToBagLabel
       : state.toast === 'removed'
         ? removedFromBagLabel
-        : null;
+        : state.toast === 'selectSize'
+          ? selectSizeHint
+          : null;
 
   return (
     <>
@@ -100,9 +102,9 @@ function PdpSectionsComponent({
             return (
               <AddToBagSection
                 key={section.id}
-                disabled={addDisabled}
+                disabled={false}
                 inBag={state.inBag}
-                hint={addDisabled ? selectSizeHint : undefined}
+                hint={needsSizePrompt ? selectSizeHint : undefined}
                 toast={toastLabel}
                 onPress={actions.addToBag}
               />
