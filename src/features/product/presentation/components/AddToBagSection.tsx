@@ -6,6 +6,7 @@ import { Pressable, Text, makeStyles } from '@ds';
 
 export type AddToBagSectionProps = {
   disabled: boolean;
+  inBag?: boolean;
   hint?: string;
   toast: string | null;
   onPress: () => void;
@@ -46,6 +47,7 @@ const useStyles = makeStyles((theme) => ({
 
 function AddToBagSectionComponent({
   disabled,
+  inBag = false,
   hint,
   toast,
   onPress,
@@ -54,6 +56,7 @@ function AddToBagSectionComponent({
 }: AddToBagSectionProps) {
   const { t } = useTranslation();
   const styles = useStyles();
+  const label = inBag ? t('pdp.removeFromBag') : t('pdp.addToBag');
 
   useEffect(() => {
     if (toast) {
@@ -83,14 +86,14 @@ function AddToBagSectionComponent({
       ) : null}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={t('pdp.addToBag')}
+        accessibilityLabel={label}
         accessibilityState={{ disabled }}
         disabled={disabled}
         onPress={onPress}
         style={[styles.bar, disabled ? null : styles.enabled]}
       >
         <Text variant="label" color={disabled ? 'buttonDisabledText' : 'textPrimary'}>
-          {t('pdp.addToBag')}
+          {label}
         </Text>
       </Pressable>
       {toast ? (

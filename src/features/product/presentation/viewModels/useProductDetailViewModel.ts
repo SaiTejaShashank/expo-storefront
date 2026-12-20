@@ -5,8 +5,8 @@ import { selectCategoryNavigation, selectPdpSections } from '@/core/remote-confi
 import { resolvePdpSections } from '@/core/remote-config/sectionRegistry';
 import { useAppDispatch, useAppSelector } from '@/core/store/hooks';
 
-import { selectBagCount } from '@/features/bag/store/bagSelectors';
-import { addBagLine } from '@/features/bag/store/bagSlice';
+import { selectBagCount, selectBagLineQty } from '@/features/bag/store/bagSelectors';
+import { addBagLine, removeBagLine } from '@/features/bag/store/bagSlice';
 import { selectCategories } from '@/features/catalog/store/catalogSelectors';
 import { fetchCategories } from '@/features/catalog/store/catalogThunks';
 import type { ProductPreview } from '../../domain/models';
@@ -106,6 +106,10 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const categories = useAppSelector(selectCategories);
   const bagCount = useAppSelector(selectBagCount);
+  const bagSize = selectedSize ?? (product && product.sizes.length === 0 ? '' : null);
+  const inBag = useAppSelector((state) =>
+    product && bagSize !== null ? selectBagLineQty(state, product.id, bagSize) > 0 : false,
+  );
   const [toast, setToast] = useState<string | null>(null);
   const [transitionEnded, setTransitionEnded] = useState(false);
   const detailRequestRef = useRef<{ abort: () => void } | null>(null);
@@ -177,12 +181,27 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
   );
 
   const addToBag = useCallback(() => {
-    if (product && selectedSize) {
-      dispatch(addBagLine({ productId: product.id, size: selectedSize }));
+    if (!product) {
+      return;
     }
 
+    const needsSize = product.sizes.length > 0;
+
+    if (needsSize && !selectedSize) {
+      return;
+    }
+
+    const size = selectedSize ?? '';
+
+    if (inBag) {
+      dispatch(removeBagLine({ productId: product.id, size }));
+      setToast('removed');
+      return;
+    }
+
+    dispatch(addBagLine({ productId: product.id, size }));
     setToast('added');
-  }, [dispatch, product, selectedSize]);
+  }, [dispatch, inBag, product, selectedSize]);
 
   const clearToast = useCallback(() => {
     setToast(null);
@@ -216,6 +235,7 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
       similar,
       sections,
       bagCount,
+      inBag,
       toast,
       addToBagVariant,
     },

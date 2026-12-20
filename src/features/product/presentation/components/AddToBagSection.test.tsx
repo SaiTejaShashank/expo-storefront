@@ -11,12 +11,12 @@ describe('AddToBagSection', () => {
     );
 
     expect(view.getByText('Select a size')).toBeTruthy();
-    expect(view.getByRole('button', { name: 'Add to bag' })).toHaveProp('accessibilityState', {
+    expect(view.getByRole('button', { name: 'Add to bag now' })).toHaveProp('accessibilityState', {
       disabled: true,
     });
 
     const user = userEvent.setup();
-    await user.press(view.getByRole('button', { name: 'Add to bag' }));
+    await user.press(view.getByRole('button', { name: 'Add to bag now' }));
 
     expect(onPress).not.toHaveBeenCalled();
   });
@@ -36,9 +36,17 @@ describe('AddToBagSection', () => {
     );
 
     const user = userEvent.setup();
-    await user.press(view.getByRole('button', { name: 'Add to bag' }));
+    await user.press(view.getByRole('button', { name: 'Add to bag now' }));
 
     expect(onPress).toHaveBeenCalledTimes(1);
     expect(view.getByText('Added to bag')).toBeTruthy();
+  });
+
+  it('shows remove from cart when the selected size is already in the bag', async () => {
+    const view = await renderWithProviders(
+      <AddToBagSection disabled={false} inBag toast={null} onPress={jest.fn()} />,
+    );
+
+    expect(view.getByRole('button', { name: 'Remove from cart' })).toBeTruthy();
   });
 });

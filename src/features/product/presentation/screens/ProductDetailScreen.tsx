@@ -42,6 +42,12 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
   const stickyCta = state.status === 'content' && state.addToBagVariant === 'sticky';
   const needsSize = Boolean(state.product && state.product.sizes.length > 0);
   const addDisabled = needsSize && !state.selectedSize;
+  const toastLabel =
+    state.toast === 'added'
+      ? t('pdp.addedToBag')
+      : state.toast === 'removed'
+        ? t('pdp.removedFromBag')
+        : null;
 
   useEffect(() => {
     if (state.status === 'content' && state.product) {
@@ -156,6 +162,7 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
       <PdpHeader
         categories={state.categoryTabs}
         selectedCategoryId={highlightedCategoryId}
+        bagCount={state.bagCount}
         onLogoPress={onLogoPress}
         onCategoryPress={onCategoryPress}
         onSearchPress={onSearchPress}
@@ -190,6 +197,7 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
                 state={state}
                 actions={sectionActions}
                 addedToBagLabel={t('pdp.addedToBag')}
+                removedFromBagLabel={t('pdp.removedFromBag')}
                 selectSizeHint={t('pdp.selectSize')}
                 onZoomPress={onZoomPress}
                 onColorPress={onColorPress}
@@ -201,8 +209,9 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
                 <AddToBagSection
                   variant="sticky"
                   disabled={addDisabled}
+                  inBag={state.inBag}
                   hint={addDisabled ? t('pdp.selectSize') : undefined}
-                  toast={state.toast ? t('pdp.addedToBag') : null}
+                  toast={toastLabel}
                   onPress={onAddToBag}
                 />
               </SafeAreaView>

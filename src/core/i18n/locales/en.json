@@ -7,9 +7,11 @@
   },
   "pdp": {
     "logo": "LOGO",
-    "addToBag": "Add to bag",
+    "addToBag": "Add to bag now",
+    "removeFromBag": "Remove from cart",
     "selectSize": "Select a size",
     "addedToBag": "Added to bag",
+    "removedFromBag": "Removed from cart",
     "errorTitle": "Could not load this product",
     "errorMessage": "Check your connection and try again.",
     "notFoundTitle": "Product no longer available",
@@ -89,6 +91,7 @@
     "close": "Close",
     "shop": "Shop",
     "account": "Account",
+    "cart": "Cart, {{count}} items",
     "detailPair": "{{label}}, {{value}}"
   }
 }

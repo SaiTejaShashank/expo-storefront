@@ -4,7 +4,7 @@ import { createAppStore } from '@/core/store/store';
 
 import { BAG_STORAGE_KEY } from './bagPersistence';
 import { selectBagCount, selectBagLines } from './bagSelectors';
-import { addBagLine } from './bagSlice';
+import { addBagLine, removeBagLine } from './bagSlice';
 
 describe('bag slice', () => {
   beforeEach(() => {
@@ -35,5 +35,20 @@ describe('bag slice', () => {
     expect(selectBagLines(hydrated.getState())).toEqual([
       { productId: 'tiger-tee-red', size: 'M', qty: 1 },
     ]);
+  });
+
+  it('decrements quantity and removes the line at zero', () => {
+    const store = createAppStore(createContainer());
+
+    store.dispatch(addBagLine({ productId: 'tiger-tee-red', size: 'M' }));
+    store.dispatch(addBagLine({ productId: 'tiger-tee-red', size: 'M' }));
+    store.dispatch(removeBagLine({ productId: 'tiger-tee-red', size: 'M' }));
+
+    expect(selectBagCount(store.getState())).toBe(1);
+
+    store.dispatch(removeBagLine({ productId: 'tiger-tee-red', size: 'M' }));
+
+    expect(selectBagLines(store.getState())).toEqual([]);
+    expect(getJSON(BAG_STORAGE_KEY)).toEqual([]);
   });
 });

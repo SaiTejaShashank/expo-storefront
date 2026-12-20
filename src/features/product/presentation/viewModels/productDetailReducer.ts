@@ -25,6 +25,7 @@ export type ProductDetailState = {
   similar: SimilarState;
   sections: SectionConfig[];
   bagCount: number;
+  inBag: boolean;
   toast: string | null;
   addToBagVariant: string;
 };
@@ -64,6 +65,7 @@ export function createInitialState(
     },
     sections,
     bagCount: 0,
+    inBag: false,
     toast: null,
     addToBagVariant: 'inline',
   };

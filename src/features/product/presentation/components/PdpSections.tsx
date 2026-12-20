@@ -19,6 +19,7 @@ export type PdpSectionsProps = {
   state: ProductDetailState;
   actions: ProductDetailActions;
   addedToBagLabel: string;
+  removedFromBagLabel: string;
   selectSizeHint: string;
   onZoomPress: () => void;
   onColorPress: (productId: string) => void;
@@ -35,6 +36,7 @@ function PdpSectionsComponent({
   state,
   actions,
   addedToBagLabel,
+  removedFromBagLabel,
   selectSizeHint,
   onZoomPress,
   onColorPress,
@@ -42,6 +44,12 @@ function PdpSectionsComponent({
 }: PdpSectionsProps) {
   const needsSize = product.sizes.length > 0;
   const addDisabled = needsSize && !state.selectedSize;
+  const toastLabel =
+    state.toast === 'added'
+      ? addedToBagLabel
+      : state.toast === 'removed'
+        ? removedFromBagLabel
+        : null;
 
   return (
     <>
@@ -93,8 +101,9 @@ function PdpSectionsComponent({
               <AddToBagSection
                 key={section.id}
                 disabled={addDisabled}
+                inBag={state.inBag}
                 hint={addDisabled ? selectSizeHint : undefined}
-                toast={state.toast ? addedToBagLabel : null}
+                toast={toastLabel}
                 onPress={actions.addToBag}
               />
             );

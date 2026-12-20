@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { CategoryTabs, Pressable, SearchBarButton, Text, makeStyles } from '@ds';
+import { CategoryTabs, Icon, Pressable, SearchBarButton, Text, makeStyles } from '@ds';
 
 export type PdpHeaderCategory = {
   id: string;
@@ -11,6 +11,7 @@ export type PdpHeaderCategory = {
 export type PdpHeaderProps = {
   categories: readonly PdpHeaderCategory[];
   selectedCategoryId: string;
+  bagCount: number;
   onLogoPress: () => void;
   onCategoryPress: (id: string) => void;
   onSearchPress: () => void;
@@ -23,10 +24,37 @@ const useStyles = makeStyles((theme) => ({
     gap: theme.spacing.sm,
   },
   logoRow: {
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: theme.sizes.hitTarget,
     paddingTop: theme.spacing.sm,
+    paddingHorizontal: theme.spacing.md,
+  },
+  logo: {
+    width: theme.sizes.logo,
+    height: theme.sizes.logo,
+  },
+  cart: {
+    position: 'absolute',
+    right: theme.spacing.md,
+    top: theme.spacing.sm,
+    minHeight: theme.sizes.hitTarget,
+    minWidth: theme.sizes.hitTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badge: {
+    position: 'absolute',
+    top: 4,
+    right: 2,
+    minWidth: theme.spacing.md,
+    height: theme.spacing.md,
+    borderRadius: theme.radii.pill,
+    backgroundColor: theme.colors.buttonPrimary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: theme.spacing.xxs,
   },
   search: {
     paddingHorizontal: theme.spacing.md,
@@ -36,6 +64,7 @@ const useStyles = makeStyles((theme) => ({
 export function PdpHeader({
   categories,
   selectedCategoryId,
+  bagCount,
   onLogoPress,
   onCategoryPress,
   onSearchPress,
@@ -53,6 +82,20 @@ export function PdpHeader({
         >
           <Text variant="title">{t('pdp.logo')}</Text>
         </Pressable>
+        <View
+          accessible
+          accessibilityLabel={t('a11y.cart', { count: bagCount })}
+          style={styles.cart}
+        >
+          <Icon name="bag-outline" />
+          {bagCount > 0 ? (
+            <View style={styles.badge}>
+              <Text variant="caption" color="buttonPrimaryText">
+                {bagCount > 99 ? '99+' : String(bagCount)}
+              </Text>
+            </View>
+          ) : null}
+        </View>
       </View>
       <CategoryTabs tabs={categories} selectedId={selectedCategoryId} onSelect={onCategoryPress} />
       <View style={styles.search}>
