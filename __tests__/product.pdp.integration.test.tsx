@@ -65,7 +65,7 @@ describe('PDP integration', () => {
 
     await user.press(view.getByRole('radio', { name: 'Size XL, out of stock' }));
 
-    expect(view.getByRole('button', { name: 'Add to bag (Changed via OTA)' })).toHaveProp(
+    expect(view.getByRole('button', { name: 'Add to bag (updated via OTA)' })).toHaveProp(
       'accessibilityState',
       {
         disabled: false,
@@ -90,7 +90,7 @@ describe('PDP integration', () => {
       expect(view.getByRole('radio', { name: 'Size M' })).toBeTruthy();
     });
 
-    expect(view.getByRole('button', { name: 'Add to bag (Changed via OTA)' })).toHaveProp(
+    expect(view.getByRole('button', { name: 'Add to bag (updated via OTA)' })).toHaveProp(
       'accessibilityState',
       {
         disabled: false,
@@ -98,11 +98,11 @@ describe('PDP integration', () => {
     );
     expect(view.queryByText('Please select size')).toBeNull();
 
-    await user.press(view.getByRole('button', { name: 'Add to bag (Changed via OTA)' }));
+    await user.press(view.getByRole('button', { name: 'Add to bag (updated via OTA)' }));
     expect(view.getByText('Please select size')).toBeTruthy();
 
     await user.press(view.getByRole('radio', { name: 'Size M' }));
-    await user.press(view.getByRole('button', { name: 'Add to bag (Changed via OTA)' }));
+    await user.press(view.getByRole('button', { name: 'Add to bag (updated via OTA)' }));
 
     expect(view.getByText('Added to bag')).toBeTruthy();
     expect(view.getByLabelText('Cart, 1 items')).toBeTruthy();
@@ -112,7 +112,7 @@ describe('PDP integration', () => {
 
     expect(view.getByText('Removed from cart')).toBeTruthy();
     expect(view.getByLabelText('Cart, 0 items')).toBeTruthy();
-    expect(view.getByRole('button', { name: 'Add to bag (Changed via OTA)' })).toBeTruthy();
+    expect(view.getByRole('button', { name: 'Add to bag (updated via OTA)' })).toBeTruthy();
   });
 
   it('retries detail after an error', async () => {
