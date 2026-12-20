@@ -13,15 +13,14 @@ export type SearchBarButtonProps = {
 
 const useStyles = makeStyles((theme) => ({
   bar: {
-    minHeight: theme.sizes.searchBar,
-    borderWidth: theme.sizes.hairline,
-    borderColor: theme.colors.border,
-    borderRadius: theme.radii.sm,
-    paddingHorizontal: theme.spacing.sm,
+    minHeight: theme.sizes.hitTarget,
+    borderRadius: theme.radii.pill,
+    paddingHorizontal: theme.spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: theme.colors.background,
+    backgroundColor: theme.colors.surface,
+    gap: theme.spacing.sm,
   },
 }));
 
@@ -38,10 +37,10 @@ export function SearchBarButton({
       accessibilityRole="search"
       accessibilityLabel={accessibilityLabel}
       onPress={onPress}
-      visualSize={theme.sizes.searchBar}
+      visualSize={theme.sizes.hitTarget}
       style={styles.bar}
     >
-      <Text variant="caption" color="textSecondary">
+      <Text variant="body" color="textSecondary">
         {placeholder}
       </Text>
       <View>

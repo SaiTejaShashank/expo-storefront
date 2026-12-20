@@ -37,6 +37,7 @@ const useStyles = makeStyles((theme) => ({
     color: theme.colors.textPrimary,
     fontFamily: theme.typography.body.fontFamily,
     fontSize: theme.typography.body.fontSize,
+    lineHeight: theme.typography.body.lineHeight,
     paddingVertical: theme.spacing.xs,
   },
 }));
