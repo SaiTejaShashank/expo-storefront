@@ -26,7 +26,7 @@
     "priceRefreshing": "Updating price"
   },
   "search": {
-    "placeholder": "Search",
+    "placeholder": "Search for items",
     "idleHint": "Search for products by name or brand.",
     "empty": "No products found",
     "emptyQuery": "No results for “{{q}}”",

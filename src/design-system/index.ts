@@ -17,6 +17,7 @@ export {
   SearchBarButton,
   SectionTitle,
   SizeOption,
+  useSearchFieldStyles,
 } from './molecules';
 export type {
   ButtonProps,

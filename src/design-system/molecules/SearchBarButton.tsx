@@ -3,7 +3,9 @@ import { View } from 'react-native';
 import { Icon } from '../atoms/Icon';
 import { Pressable } from '../atoms/Pressable';
 import { Text } from '../atoms/Text';
-import { makeStyles, useTheme } from '../theme';
+import { useTheme } from '../theme';
+
+import { useSearchFieldStyles } from './searchFieldStyles';
 
 export type SearchBarButtonProps = {
   placeholder: string;
@@ -11,34 +13,21 @@ export type SearchBarButtonProps = {
   onPress: () => void;
 };
 
-const useStyles = makeStyles((theme) => ({
-  bar: {
-    minHeight: theme.sizes.hitTarget,
-    borderRadius: theme.radii.pill,
-    paddingHorizontal: theme.spacing.md,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: theme.colors.surface,
-    gap: theme.spacing.sm,
-  },
-}));
-
 export function SearchBarButton({
   placeholder,
   accessibilityLabel,
   onPress,
 }: SearchBarButtonProps) {
   const theme = useTheme();
-  const styles = useStyles();
+  const styles = useSearchFieldStyles();
 
   return (
     <Pressable
       accessibilityRole="search"
       accessibilityLabel={accessibilityLabel}
       onPress={onPress}
-      visualSize={theme.sizes.hitTarget}
-      style={styles.bar}
+      visualSize={theme.sizes.searchBar}
+      style={styles.field}
     >
       <Text variant="body" color="textSecondary">
         {placeholder}

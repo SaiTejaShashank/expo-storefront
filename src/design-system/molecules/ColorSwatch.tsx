@@ -17,25 +17,16 @@ const useStyles = makeStyles((theme) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  ring: {
-    width: theme.sizes.swatch + theme.spacing.xxs,
-    height: theme.sizes.swatch + theme.spacing.xxs,
-    borderRadius: theme.radii.pill,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: theme.sizes.hairline,
-    borderColor: theme.colors.background,
-  },
-  ringSelected: {
-    borderColor: theme.colors.selected,
-    borderWidth: theme.spacing.xxs / 2,
-  },
   swatch: {
     width: theme.sizes.swatch,
     height: theme.sizes.swatch,
-    borderRadius: theme.radii.pill,
+    borderRadius: theme.radii.sm,
     borderWidth: theme.sizes.hairline,
     borderColor: theme.colors.swatchBorder,
+  },
+  swatchSelected: {
+    borderColor: theme.colors.selected,
+    borderWidth: theme.sizes.hairline * 2,
   },
 }));
 
@@ -57,9 +48,9 @@ export function ColorSwatch({
       visualSize={theme.sizes.hitTarget}
       style={styles.hit}
     >
-      <View style={[styles.ring, selected ? styles.ringSelected : null]}>
-        <View style={[styles.swatch, { backgroundColor: color }]} />
-      </View>
+      <View
+        style={[styles.swatch, { backgroundColor: color }, selected ? styles.swatchSelected : null]}
+      />
     </Pressable>
   );
 }

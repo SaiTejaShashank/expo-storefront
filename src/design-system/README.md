@@ -55,7 +55,7 @@ Every remote image goes through the `Image` atom:
 | `SearchBarButton`                           | `search`                                                           |
 | `CategoryTabs`                              | `tab` with `selected`                                              |
 | `SizeOption`                                | `button`; out of stock uses strikethrough and the label from props |
-| `ColorSwatch`                               | `button`; label includes the colour name; selected ring            |
+| `ColorSwatch`                               | `button`; label includes the colour name; selected border          |
 | `Button`                                    | `button`; `disabled` and `busy` while loading                      |
 | `ErrorState` / `EmptyState` / `InlineError` | announce on mount; retry is a button                               |
 | `ProductCard`                               | `button` labelled with title and price                             |

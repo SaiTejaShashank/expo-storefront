@@ -1,6 +1,6 @@
 import { TextInput, View } from 'react-native';
 
-import { Icon, Pressable, makeStyles, useTheme } from '@ds';
+import { Icon, Pressable, makeStyles, useSearchFieldStyles, useTheme } from '@ds';
 
 export type SearchInputProps = {
   value: string;
@@ -24,13 +24,6 @@ const useStyles = makeStyles((theme) => ({
   },
   field: {
     flex: 1,
-    minHeight: theme.sizes.hitTarget,
-    borderRadius: theme.radii.pill,
-    backgroundColor: theme.colors.surface,
-    paddingHorizontal: theme.spacing.md,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.spacing.sm,
   },
   input: {
     flex: 1,
@@ -55,6 +48,7 @@ export function SearchInput({
 }: SearchInputProps) {
   const theme = useTheme();
   const styles = useStyles();
+  const fieldStyles = useSearchFieldStyles();
 
   return (
     <View style={styles.row}>
@@ -66,7 +60,7 @@ export function SearchInput({
       >
         <Icon name="arrow-back" />
       </Pressable>
-      <View style={styles.field}>
+      <View style={[fieldStyles.field, styles.field]}>
         <TextInput
           value={value}
           placeholder={placeholder}
@@ -77,6 +71,7 @@ export function SearchInput({
           autoCorrect={false}
           autoCapitalize="none"
           returnKeyType="search"
+          underlineColorAndroid="transparent"
           onChangeText={onChangeText}
           onSubmitEditing={onSubmit}
           style={styles.input}
