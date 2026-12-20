@@ -101,6 +101,7 @@ describe('account integration', () => {
     setAccountMockKnob({ latencyMs: 40 });
     const view = await renderApp('/account');
 
+    expect(view.getByRole('header', { name: 'My account' })).toBeTruthy();
     expect(view.getAllByLabelText('Loading').length).toBeGreaterThan(0);
     expect(view.queryByText('Rick Sanchez')).toBeNull();
 
