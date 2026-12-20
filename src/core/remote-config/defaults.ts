@@ -25,6 +25,7 @@ export const remoteConfigDefaults: RemoteConfig = {
       sections: [
         { id: 'profile', type: 'account.profile' },
         { id: 'details', type: 'account.details' },
+        { id: 'preferences', type: 'account.preferences' },
         { id: 'appInfo', type: 'account.appInfo' },
       ],
     },

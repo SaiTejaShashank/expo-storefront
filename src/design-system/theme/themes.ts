@@ -1,7 +1,8 @@
 import {
   aspectRatios,
-  colors,
+  darkColors,
   elevation,
+  lightColors,
   motion,
   opacity,
   radii,
@@ -11,9 +12,7 @@ import {
   zIndex,
 } from '../tokens';
 
-export const defaultTheme = {
-  id: 'default',
-  colors,
+const shared = {
   spacing,
   radii,
   elevation,
@@ -25,8 +24,24 @@ export const defaultTheme = {
   aspectRatios,
 } as const;
 
+export const lightTheme = {
+  id: 'light',
+  colors: lightColors,
+  ...shared,
+} as const;
+
+export const darkTheme = {
+  id: 'dark',
+  colors: darkColors,
+  ...shared,
+} as const;
+
+export const defaultTheme = lightTheme;
+
 export const themes = {
-  default: defaultTheme,
+  default: lightTheme,
+  light: lightTheme,
+  dark: darkTheme,
 } as const;
 
 export type ThemeId = keyof typeof themes;

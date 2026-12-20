@@ -28,6 +28,7 @@ export const ACCOUNT_SECTION_TYPES = [
   'account.profile',
   'account.details',
   'account.appInfo',
+  'account.preferences',
 ] as const;
 
 export type AccountSectionType = (typeof ACCOUNT_SECTION_TYPES)[number];

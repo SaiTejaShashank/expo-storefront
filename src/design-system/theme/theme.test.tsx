@@ -27,8 +27,9 @@ function Sample() {
 
 describe('theme', () => {
   it('exposes a bundled default theme keyed by themeId', () => {
-    expect(Object.keys(themes)).toEqual(['default']);
+    expect(Object.keys(themes)).toEqual(['default', 'light', 'dark']);
     expect(themes.default.colors).toBe(colors);
+    expect(themes.dark.colors.textPrimary).toBe('#FFFFFF');
   });
 
   it('provides the default theme through useTheme', async () => {
@@ -38,7 +39,17 @@ describe('theme', () => {
       </ThemeProvider>,
     );
 
-    expect(view.getByTestId('theme-id')).toHaveTextContent(`default:${colors.textPrimary}`);
+    expect(view.getByTestId('theme-id')).toHaveTextContent(`light:${colors.textPrimary}`);
+  });
+
+  it('honours an explicit dark themeId', async () => {
+    const view = await render(
+      <ThemeProvider themeId="dark">
+        <Sample />
+      </ThemeProvider>,
+    );
+
+    expect(view.getByTestId('theme-id')).toHaveTextContent('dark:#FFFFFF');
   });
 
   it('throws when useTheme is called outside the provider', async () => {

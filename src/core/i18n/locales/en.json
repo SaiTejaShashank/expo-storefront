@@ -61,6 +61,13 @@
       "unknown": "Unknown"
     },
     "unknownValue": "Unknown",
+    "preferencesTitle": "Preferences",
+    "themeLabel": "Theme",
+    "theme": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
     "appInfoTitle": "App info",
     "appVersion": "App version",
     "buildVariant": "Build variant",

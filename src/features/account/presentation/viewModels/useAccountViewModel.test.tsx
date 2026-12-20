@@ -39,6 +39,7 @@ describe('useAccountViewModel', () => {
     expect(result.current.state.sections.map((section) => section.type)).toEqual([
       'account.profile',
       'account.details',
+      'account.preferences',
       'account.appInfo',
     ]);
   });

@@ -7,6 +7,7 @@ import {
 import type { UserProfile } from '../../domain/models';
 import { AppInfoSection } from './AppInfoSection';
 import { DetailsSection } from './DetailsSection';
+import { PreferencesSection } from './PreferencesSection';
 import { ProfileHeaderSection } from './ProfileHeaderSection';
 
 export type AccountSectionsProps = {
@@ -30,6 +31,8 @@ export function AccountSections({ profile, sections, configVersion }: AccountSec
             return <ProfileHeaderSection key={section.id} profile={profile} />;
           case 'account.details':
             return <DetailsSection key={section.id} profile={profile} />;
+          case 'account.preferences':
+            return <PreferencesSection key={section.id} />;
           case 'account.appInfo':
             return <AppInfoSection key={section.id} configVersion={configVersion} />;
         }

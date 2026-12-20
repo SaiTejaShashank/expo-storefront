@@ -7,7 +7,7 @@ import {
 
 import { makeStyles, useTheme } from '../theme';
 
-type PressableRole = 'button' | 'tab' | 'search' | 'link' | 'adjustable' | 'imagebutton';
+type PressableRole = 'button' | 'tab' | 'search' | 'link' | 'adjustable' | 'imagebutton' | 'radio';
 
 export type PressableProps = Omit<RNPressableProps, 'accessibilityRole' | 'children'> & {
   accessibilityRole: PressableRole;

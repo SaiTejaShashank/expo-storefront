@@ -42,10 +42,19 @@ export type {
   TextProps,
 } from './atoms';
 export { embeddedFonts } from './fonts';
-export { defaultTheme, makeStyles, ThemeProvider, themes, useTheme } from './theme';
+export {
+  defaultTheme,
+  makeStyles,
+  ThemeProvider,
+  themes,
+  useTheme,
+  useThemePreference,
+} from './theme';
 export type { Theme, ThemeId } from './theme';
 export {
   colors,
+  darkColors,
+  lightColors,
   contrastPairs,
   contrastRatio,
   elevation,

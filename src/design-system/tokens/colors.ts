@@ -1,4 +1,4 @@
-export const colors = {
+export const lightColors = {
   background: '#FFFFFF',
   surface: '#F4F5F7',
   surfaceMuted: '#E5E5E5',
@@ -20,10 +20,39 @@ export const colors = {
   buttonDisabled: '#E5E5E5',
   buttonDisabledText: '#666666',
   danger: '#B3261E',
+  success: '#0B7A3B',
   overlay: '#000000',
 } as const;
 
-export type ColorToken = keyof typeof colors;
+export const darkColors = {
+  background: '#1A1A1A',
+  surface: '#2A2A2A',
+  surfaceMuted: '#3A3A3A',
+  border: '#3A3A3A',
+  textPrimary: '#FFFFFF',
+  textSecondary: '#B3B3B3',
+  textInverse: '#1A1A1A',
+  tabActive: '#FFFFFF',
+  tabInactive: '#B3B3B3',
+  icon: '#FFFFFF',
+  iconMuted: '#B3B3B3',
+  skeleton: '#3A3A3A',
+  placeholder: '#2A2A2A',
+  swatchBorder: '#666666',
+  selected: '#FFFFFF',
+  disabled: '#666666',
+  buttonPrimary: '#FFFFFF',
+  buttonPrimaryText: '#1A1A1A',
+  buttonDisabled: '#3A3A3A',
+  buttonDisabledText: '#B3B3B3',
+  danger: '#FF8A80',
+  success: '#5DDB8C',
+  overlay: '#000000',
+} as const;
+
+export const colors = lightColors;
+
+export type ColorToken = keyof typeof lightColors;
 
 export const contrastPairs = [
   { foreground: 'textPrimary', background: 'background' },
@@ -35,6 +64,7 @@ export const contrastPairs = [
   { foreground: 'buttonPrimaryText', background: 'buttonPrimary' },
   { foreground: 'buttonDisabledText', background: 'buttonDisabled' },
   { foreground: 'danger', background: 'background' },
+  { foreground: 'success', background: 'background' },
 ] as const satisfies readonly {
   foreground: ColorToken;
   background: ColorToken;

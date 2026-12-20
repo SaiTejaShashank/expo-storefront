@@ -31,6 +31,7 @@ describe('AccountScreen', () => {
 
     expect(view.getByLabelText('Status Alive')).toBeTruthy();
     expect(view.getByText('Details')).toBeTruthy();
+    expect(view.getByText('Preferences')).toBeTruthy();
     expect(view.getByText('App info')).toBeTruthy();
   });
 

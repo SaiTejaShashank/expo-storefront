@@ -1,4 +1,4 @@
-export { colors, contrastPairs, type ColorToken } from './colors';
+export { colors, contrastPairs, darkColors, lightColors, type ColorToken } from './colors';
 export { contrastRatio, relativeLuminance } from './contrast';
 export { elevation, type ElevationToken } from './elevation';
 export { opacity, type OpacityToken } from './opacity';

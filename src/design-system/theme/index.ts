@@ -1,3 +1,3 @@
 export { makeStyles } from './makeStyles';
-export { ThemeProvider, useTheme } from './ThemeProvider';
-export { defaultTheme, themes, type Theme, type ThemeId } from './themes';
+export { ThemeProvider, useTheme, useThemePreference } from './ThemeProvider';
+export { darkTheme, defaultTheme, lightTheme, themes, type Theme, type ThemeId } from './themes';

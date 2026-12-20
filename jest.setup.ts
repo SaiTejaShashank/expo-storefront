@@ -11,6 +11,10 @@ jest.mock('@/features/account/presentation/loadAccountScreen', () => ({
     Promise.resolve(require('@/features/account/presentation/screens/AccountScreen')),
 }));
 
+jest.mock('expo-status-bar', () => ({
+  StatusBar: () => null,
+}));
+
 afterEach(() => {
   clearAll();
   clearProductCaches();

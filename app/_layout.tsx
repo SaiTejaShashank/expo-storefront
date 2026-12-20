@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { I18nextProvider } from 'react-i18next';
 import { Provider } from 'react-redux';
@@ -11,7 +12,7 @@ import { container } from '@/app-di/container';
 import i18n from '@/core/i18n';
 import { store } from '@/core/store/store';
 import { ensureStorageReady } from '@/core/storage/kv';
-import { ThemeProvider, fontFamilies, makeStyles } from '@ds';
+import { ThemeProvider, fontFamilies, makeStyles, useTheme } from '@ds';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -24,9 +25,11 @@ const useStyles = makeStyles((theme) => ({
 
 function RootStack() {
   const styles = useStyles();
+  const theme = useTheme();
 
   return (
     <GestureHandlerRootView style={styles.root}>
+      <StatusBar style={theme.id === 'dark' ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="product/[id]" />
