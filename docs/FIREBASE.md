@@ -4,6 +4,8 @@ The app boots from bundled remote-config defaults and console analytics/crash lo
 
 React Native Firebase is used, not the Firebase JS SDK. Analytics and Crashlytics need a development build. Expo Go is not supported.
 
+This Expo SDK 54 app pins `@react-native-firebase/*` to `26.4.2`. Version 27 needs Kotlin 2.4 and fails to compile on the Kotlin toolchain that ships with SDK 54.
+
 ## 1. Keep the default boot path
 
 Copy `.env.example` to `.env` if needed. These values keep Firebase idle:
