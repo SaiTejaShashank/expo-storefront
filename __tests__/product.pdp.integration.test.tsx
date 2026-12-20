@@ -65,9 +65,12 @@ describe('PDP integration', () => {
 
     await user.press(view.getByRole('radio', { name: 'Size XL, out of stock' }));
 
-    expect(view.getByRole('button', { name: 'Add to bag now' })).toHaveProp('accessibilityState', {
-      disabled: false,
-    });
+    expect(view.getByRole('button', { name: 'Add to bag (Changed via OTA)' })).toHaveProp(
+      'accessibilityState',
+      {
+        disabled: false,
+      },
+    );
     expect(view.queryByText('Please select size')).toBeNull();
     expect(view.getByRole('radio', { name: 'Size XL, out of stock' })).toHaveProp(
       'accessibilityState',
@@ -87,16 +90,19 @@ describe('PDP integration', () => {
       expect(view.getByRole('radio', { name: 'Size M' })).toBeTruthy();
     });
 
-    expect(view.getByRole('button', { name: 'Add to bag now' })).toHaveProp('accessibilityState', {
-      disabled: false,
-    });
+    expect(view.getByRole('button', { name: 'Add to bag (Changed via OTA)' })).toHaveProp(
+      'accessibilityState',
+      {
+        disabled: false,
+      },
+    );
     expect(view.queryByText('Please select size')).toBeNull();
 
-    await user.press(view.getByRole('button', { name: 'Add to bag now' }));
+    await user.press(view.getByRole('button', { name: 'Add to bag (Changed via OTA)' }));
     expect(view.getByText('Please select size')).toBeTruthy();
 
     await user.press(view.getByRole('radio', { name: 'Size M' }));
-    await user.press(view.getByRole('button', { name: 'Add to bag now' }));
+    await user.press(view.getByRole('button', { name: 'Add to bag (Changed via OTA)' }));
 
     expect(view.getByText('Added to bag')).toBeTruthy();
     expect(view.getByLabelText('Cart, 1 items')).toBeTruthy();
@@ -106,7 +112,7 @@ describe('PDP integration', () => {
 
     expect(view.getByText('Removed from cart')).toBeTruthy();
     expect(view.getByLabelText('Cart, 0 items')).toBeTruthy();
-    expect(view.getByRole('button', { name: 'Add to bag now' })).toBeTruthy();
+    expect(view.getByRole('button', { name: 'Add to bag (Changed via OTA)' })).toBeTruthy();
   });
 
   it('retries detail after an error', async () => {

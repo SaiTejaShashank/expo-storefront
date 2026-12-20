@@ -17,12 +17,15 @@ describe('AddToBagSection', () => {
     );
 
     expect(view.getByText('Please select size')).toBeTruthy();
-    expect(view.getByRole('button', { name: 'Add to bag now' })).toHaveProp('accessibilityState', {
-      disabled: false,
-    });
+    expect(view.getByRole('button', { name: 'Add to bag (Changed via OTA)' })).toHaveProp(
+      'accessibilityState',
+      {
+        disabled: false,
+      },
+    );
 
     const user = userEvent.setup();
-    await user.press(view.getByRole('button', { name: 'Add to bag now' }));
+    await user.press(view.getByRole('button', { name: 'Add to bag (Changed via OTA)' }));
 
     expect(onPress).toHaveBeenCalledTimes(1);
   });
@@ -42,7 +45,7 @@ describe('AddToBagSection', () => {
     );
 
     const user = userEvent.setup();
-    await user.press(view.getByRole('button', { name: 'Add to bag now' }));
+    await user.press(view.getByRole('button', { name: 'Add to bag (Changed via OTA)' }));
 
     expect(onPress).toHaveBeenCalledTimes(1);
     expect(view.getByText('Added to bag')).toBeTruthy();

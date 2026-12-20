@@ -7,7 +7,7 @@
   },
   "pdp": {
     "logo": "LOGO",
-    "addToBag": "Add to bag now",
+    "addToBag": "Add to bag (Changed via OTA)",
     "removeFromBag": "Remove from cart",
     "selectSize": "Please select size",
     "addedToBag": "Added to bag",

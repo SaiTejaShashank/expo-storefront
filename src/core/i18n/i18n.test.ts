@@ -2,7 +2,7 @@ import i18n from './index';
 
 describe('i18n', () => {
   it('returns the English copy for a known key', () => {
-    expect(i18n.t('pdp.addToBag')).toBe('Add to bag now');
+    expect(i18n.t('pdp.addToBag')).toBe('Add to bag (Changed via OTA)');
   });
 
   it('interpolates accessibility labels', () => {
