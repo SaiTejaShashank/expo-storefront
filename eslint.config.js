@@ -15,7 +15,13 @@ module.exports = defineConfig([
     ignores: ['dist/*', 'coverage/*', 'app-example/*'],
   },
   {
-    files: ['app.config.ts', 'commitlint.config.js', 'eslint.config.js', 'jest.setup.ts'],
+    files: [
+      'app.config.ts',
+      'commitlint.config.js',
+      'eslint.config.js',
+      'jest.setup.ts',
+      'plugins/**/*.js',
+    ],
     languageOptions: {
       globals: {
         process: 'readonly',

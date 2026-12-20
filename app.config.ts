@@ -105,6 +105,7 @@ function firebaseNativeConfig(
   plugins.push('@react-native-firebase/app');
   plugins.push('@react-native-firebase/analytics');
   plugins.push('@react-native-firebase/crashlytics');
+  plugins.push('./plugins/withCrashlyticsGoogleServicesPlist');
 
   const buildPropertiesIndex = plugins.findIndex(
     (plugin) => Array.isArray(plugin) && plugin[0] === 'expo-build-properties',

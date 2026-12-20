@@ -14,6 +14,7 @@ function readExpoConfig(variant: string) {
     runtimeVersion?: { policy?: string };
     ios?: { bundleIdentifier?: string; googleServicesFile?: string };
     android?: { package?: string; googleServicesFile?: string };
+    plugins?: (string | [string, unknown])[];
   };
 }
 
@@ -55,6 +56,7 @@ describe('APP_VARIANT config', () => {
 
     expect(development.android?.googleServicesFile).toBe('./google-services.json');
     expect(development.ios?.googleServicesFile).toBe('./GoogleService-Info.plist');
+    expect(development.plugins).toContain('./plugins/withCrashlyticsGoogleServicesPlist');
     expect(preview.android?.googleServicesFile).toBeUndefined();
     expect(preview.ios?.googleServicesFile).toBeUndefined();
   });

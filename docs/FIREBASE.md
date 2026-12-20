@@ -60,7 +60,7 @@ npx expo run:ios
 
 Rebuild after adding the files. An older development client will not contain the Firebase native modules.
 
-iOS uses dynamic frameworks because React Native Firebase resolves the Apple SDK with Swift Package Manager.
+iOS uses dynamic frameworks because React Native Firebase resolves the Apple SDK with Swift Package Manager. Crashlytics with SPM reads `ios/GoogleService-Info.plist`, so `plugins/withCrashlyticsGoogleServicesPlist.js` copies the plist there during prebuild.
 
 ## 5. EAS Build files
 
