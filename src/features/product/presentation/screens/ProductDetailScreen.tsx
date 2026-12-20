@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useNavigation, useRouter } from 'expo-router';
+import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useContainer } from '@/app-di/ContainerProvider';
@@ -71,9 +71,17 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
     };
   }, [actions, navigation]);
 
-  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
+  const params = useLocalSearchParams<{ category?: string | string[] }>();
+  const categoryParam = Array.isArray(params.category) ? params.category[0] : params.category;
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(
+    categoryParam ?? null,
+  );
   const highlightedCategoryId =
-    selectedCategoryId ?? state.product?.categoryId ?? state.categoryTabs[0]?.id ?? 'men';
+    selectedCategoryId ??
+    categoryParam ??
+    state.product?.categoryId ??
+    state.categoryTabs[0]?.id ??
+    'men';
 
   const onLogoPress = useCallback(() => {
     if (!productId) {
@@ -84,9 +92,20 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
     router.push('/');
   }, [productId, router]);
 
-  const onCategoryPress = useCallback((id: string) => {
-    setSelectedCategoryId(id);
-  }, []);
+  const onCategoryPress = useCallback(
+    (id: string) => {
+      setSelectedCategoryId(id);
+
+      if (productId) {
+        router.replace({ pathname: '/', params: { category: id } });
+        return;
+      }
+
+      router.setParams({ category: id });
+      actions.refetchFeatured();
+    },
+    [actions, productId, router],
+  );
 
   const onSearchPress = useCallback(() => {
     router.push('/search');

@@ -1,4 +1,4 @@
-import { waitFor } from '@testing-library/react-native';
+import { userEvent, waitFor } from '@testing-library/react-native';
 
 import { createContainer } from '@/app-di/container';
 import { AppError } from '@/core/errors/appError';
@@ -15,17 +15,27 @@ jest.mock('expo-image', () => {
   };
 });
 
+const mockReplace = jest.fn();
+const mockSetParams = jest.fn();
+
 jest.mock('expo-router', () => ({
   useRouter: () => ({
     push: jest.fn(),
-    replace: jest.fn(),
+    replace: mockReplace,
+    setParams: mockSetParams,
   }),
   useNavigation: () => ({
     addListener: () => jest.fn(),
   }),
+  useLocalSearchParams: () => ({}),
 }));
 
 describe('ProductDetailScreen', () => {
+  beforeEach(() => {
+    mockReplace.mockClear();
+    mockSetParams.mockClear();
+  });
+
   it('loads the featured product into content', async () => {
     const view = await renderWithProviders(<ProductDetailScreen />);
 
@@ -132,5 +142,44 @@ describe('ProductDetailScreen', () => {
     await waitFor(() => {
       expect(view.getByText('Product no longer available')).toBeTruthy();
     });
+  });
+
+  it('refetches the featured product when a category tab is pressed', async () => {
+    const base = createContainer();
+    const getFeaturedProduct = jest.fn(base.getFeaturedProduct);
+    const view = await renderWithProviders(<ProductDetailScreen />, {
+      container: createContainer({ getFeaturedProduct }),
+    });
+    const user = userEvent.setup();
+
+    await waitFor(() => {
+      expect(view.getByText('Tiger Medium Red')).toBeTruthy();
+    });
+
+    expect(getFeaturedProduct).toHaveBeenCalledTimes(1);
+
+    await user.press(view.getByRole('tab', { name: 'WOMEN' }));
+
+    await waitFor(() => {
+      expect(getFeaturedProduct).toHaveBeenCalledTimes(2);
+    });
+    expect(mockSetParams).toHaveBeenCalledWith({ category: 'women' });
+    expect(view.getByRole('tab', { name: 'WOMEN' })).toHaveProp('accessibilityState', {
+      selected: true,
+      disabled: false,
+    });
+  });
+
+  it('opens the featured shop screen when a category tab is pressed on a nested product', async () => {
+    const view = await renderWithProviders(<ProductDetailScreen productId="tiger-tee-black" />);
+    const user = userEvent.setup();
+
+    await waitFor(() => {
+      expect(view.getByText('Tiger Medium Black')).toBeTruthy();
+    });
+
+    await user.press(view.getByRole('tab', { name: 'WOMEN' }));
+
+    expect(mockReplace).toHaveBeenCalledWith({ pathname: '/', params: { category: 'women' } });
   });
 });

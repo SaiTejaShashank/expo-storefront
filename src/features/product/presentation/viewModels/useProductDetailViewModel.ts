@@ -32,6 +32,7 @@ export type ProductDetailViewModelArgs = {
 
 export type ProductDetailActions = {
   retry: () => void;
+  refetchFeatured: () => void;
   selectSize: (code: string) => void;
   addToBag: () => void;
   clearToast: () => void;
@@ -169,6 +170,12 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
     loadDetail();
   }, [loadDetail]);
 
+  const refetchFeatured = useCallback(() => {
+    detailRequestRef.current?.abort();
+    similarRequestRef.current?.abort();
+    detailRequestRef.current = dispatch(fetchProductDetail({}));
+  }, [dispatch]);
+
   const selectSize = useCallback(
     (code: string) => {
       setSelectedSize(code);
@@ -243,6 +250,7 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
     },
     actions: {
       retry,
+      refetchFeatured,
       selectSize,
       addToBag,
       clearToast,

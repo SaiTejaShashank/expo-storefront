@@ -15,10 +15,12 @@ jest.mock('expo-router', () => ({
   useRouter: () => ({
     push: jest.fn(),
     replace: jest.fn(),
+    setParams: jest.fn(),
   }),
   useNavigation: () => ({
     addListener: () => jest.fn(),
   }),
+  useLocalSearchParams: () => ({}),
 }));
 
 describe('Index', () => {
