@@ -168,8 +168,32 @@ npx eas-cli@latest build -p ios --profile preview-ios-simulator
 
 ## Next
 
+These can be added later. The same list lives in [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/SECURITY.md](docs/SECURITY.md).
+
+**Product**
+
+- Product listing page
+- Per-category featured product API
+- Cart, checkout, wishlist, and login
+- Write APIs
+- Store switcher
+- Live search ranking
+- Split product APIs for content, price, and stock
+
+**Security**
+
 - SSL pinning
 - App integrity (Play Integrity / App Attest)
+- Root and jailbreak detection
+- MMKV encryption key in SecureStore
+
+**Platform and quality**
+
+- Universal Links / App Links
+- RTL
+- Storybook
+- Maestro end-to-end tests on EAS Workflows
+- Amplitude remote config and analytics adapters
 
 ## Docs
 
