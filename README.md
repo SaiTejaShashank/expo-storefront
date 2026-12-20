@@ -53,7 +53,9 @@ Copy `.env.example` to `.env`. Every supported variable is listed there.
 | `EXPO_PUBLIC_REMOTE_CONFIG_SOURCE` | `defaults` \| `firebase`                   | Bundled layout or Firebase Remote Config |
 | `EXPO_PUBLIC_ANALYTICS_SINK`       | `console` \| `firebase`                    | Console logs or Firebase Analytics       |
 | `EXPO_PUBLIC_CRASH_SINK`           | `console` \| `firebase`                    | Console logs or Crashlytics              |
-| `APP_VARIANT`                      | `development` \| `preview` \| `production` | App name, identifier, and scheme         |
+| `APP_VARIANT`                      | `development` \| `preview` \| `production` | URL scheme, plus fallback name and id    |
+| `APP_NAME`                         | string                                     | Native app name                          |
+| `APP_BUNDLE_ID`                    | reverse-DNS id                             | iOS bundle id and Android package        |
 
 To run against the hosted API, set `EXPO_PUBLIC_DATA_SOURCE=api`. Tests stay on `mock`.
 
@@ -65,11 +67,13 @@ Deep links on a development build:
 - `storefront-dev://search`
 - `storefront-dev://account`
 
-| Variant     | Name                 | Identifier                   | Scheme               |
-| ----------- | -------------------- | ---------------------------- | -------------------- |
-| development | Storefront (Dev)     | `com.storefront.app.dev`     | `storefront-dev`     |
-| preview     | Storefront (Preview) | `com.storefront.app.preview` | `storefront-preview` |
-| production  | Storefront           | `com.storefront.app`         | `storefront`         |
+`APP_NAME` and `APP_BUNDLE_ID` override the native name and identifier. Preview and production currently use `com.storefront.app.dev` so they match the Firebase files and Remote Config can run on the APK.
+
+| Variant     | Default name         | Current identifier       | Scheme               |
+| ----------- | -------------------- | ------------------------ | -------------------- |
+| development | Storefront (Dev)     | `com.storefront.app.dev` | `storefront-dev`     |
+| preview     | Storefront (Preview) | `com.storefront.app.dev` | `storefront-preview` |
+| production  | Storefront           | `com.storefront.app.dev` | `storefront`         |
 
 ## Backend
 

@@ -31,6 +31,11 @@ function resolveVariant(value: string | undefined): AppVariant {
   return 'development';
 }
 
+function resolveOverride(value: string | undefined, fallback: string): string {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : fallback;
+}
+
 function resolveGoogleServicesFile(localName: string, envName: string): string | null {
   const localPath = join(process.cwd(), localName);
   if (existsSync(localPath)) {
@@ -145,20 +150,22 @@ function firebaseNativeConfig(
 export default ({ config }: ConfigContext): ExpoConfig => {
   const appVariant = resolveVariant(process.env.APP_VARIANT);
   const variant = VARIANTS[appVariant];
-  const firebase = firebaseNativeConfig(config, variant.bundleIdentifier);
+  const appName = resolveOverride(process.env.APP_NAME, variant.name);
+  const bundleIdentifier = resolveOverride(process.env.APP_BUNDLE_ID, variant.bundleIdentifier);
+  const firebase = firebaseNativeConfig(config, bundleIdentifier);
 
   return {
     ...config,
-    name: variant.name,
+    name: appName,
     slug: config.slug ?? 'expo-storefront',
     scheme: variant.scheme,
     ios: {
       ...firebase.ios,
-      bundleIdentifier: variant.bundleIdentifier,
+      bundleIdentifier,
     },
     android: {
       ...firebase.android,
-      package: variant.bundleIdentifier,
+      package: bundleIdentifier,
     },
     plugins: firebase.plugins,
     extra: {

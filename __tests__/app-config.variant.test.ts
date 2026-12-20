@@ -1,10 +1,18 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 
-function readExpoConfig(variant: string) {
+function readExpoConfig(overrides: Record<string, string | undefined>) {
+  const env = { ...process.env, ...overrides };
+
+  for (const [key, value] of Object.entries(overrides)) {
+    if (value === undefined) {
+      delete env[key];
+    }
+  }
+
   const output = execFileSync('npx', ['expo', 'config', '--json'], {
     encoding: 'utf8',
-    env: { ...process.env, APP_VARIANT: variant },
+    env,
   });
 
   return JSON.parse(output) as {
@@ -24,9 +32,13 @@ describe('APP_VARIANT config', () => {
     ['preview', 'Storefront (Preview)', 'com.storefront.app.preview', 'storefront-preview'],
     ['production', 'Storefront', 'com.storefront.app', 'storefront'],
   ] as const)(
-    'maps %s to a unique name, identifier, and scheme',
+    'maps %s to a fallback name, identifier, and scheme',
     (variant, name, identifier, scheme) => {
-      const config = readExpoConfig(variant);
+      const config = readExpoConfig({
+        APP_VARIANT: variant,
+        APP_NAME: undefined,
+        APP_BUNDLE_ID: undefined,
+      });
 
       expect(config.name).toBe(name);
       expect(config.scheme).toBe(scheme);
@@ -35,29 +47,54 @@ describe('APP_VARIANT config', () => {
     },
   );
 
-  it('uses nativeVersion so a version bump isolates previously published updates', () => {
-    const config = readExpoConfig('preview');
+  it('reads app name and bundle id from environment variables', () => {
+    const config = readExpoConfig({
+      APP_VARIANT: 'preview',
+      APP_NAME: 'Storefront QA',
+      APP_BUNDLE_ID: 'com.storefront.app.dev',
+    });
 
-    expect(config.version).toBe('1.0.1');
+    expect(config.name).toBe('Storefront QA');
+    expect(config.ios?.bundleIdentifier).toBe('com.storefront.app.dev');
+    expect(config.android?.package).toBe('com.storefront.app.dev');
+    expect(config.scheme).toBe('storefront-preview');
+  });
+
+  it('uses nativeVersion so a version bump isolates previously published updates', () => {
+    const config = readExpoConfig({
+      APP_VARIANT: 'preview',
+      APP_NAME: undefined,
+      APP_BUNDLE_ID: undefined,
+    });
+
+    expect(config.version).toBe('1.0.2');
     expect(config.runtimeVersion?.policy).toBe('nativeVersion');
   });
 
-  it('attaches Firebase files only when they match the variant identifier', () => {
-    const development = readExpoConfig('development');
-    const preview = readExpoConfig('preview');
+  it('attaches Firebase files when they match APP_BUNDLE_ID', () => {
+    const preview = readExpoConfig({
+      APP_VARIANT: 'preview',
+      APP_NAME: undefined,
+      APP_BUNDLE_ID: 'com.storefront.app.dev',
+    });
+    const unmatched = readExpoConfig({
+      APP_VARIANT: 'preview',
+      APP_NAME: undefined,
+      APP_BUNDLE_ID: 'com.storefront.app.preview',
+    });
     const hasLocalFiles =
       existsSync('google-services.json') && existsSync('GoogleService-Info.plist');
 
     if (!hasLocalFiles) {
-      expect(development.android?.googleServicesFile).toBeUndefined();
-      expect(development.ios?.googleServicesFile).toBeUndefined();
+      expect(preview.android?.googleServicesFile).toBeUndefined();
+      expect(preview.ios?.googleServicesFile).toBeUndefined();
       return;
     }
 
-    expect(development.android?.googleServicesFile).toBe('./google-services.json');
-    expect(development.ios?.googleServicesFile).toBe('./GoogleService-Info.plist');
-    expect(development.plugins).toContain('./plugins/withCrashlyticsGoogleServicesPlist');
-    expect(preview.android?.googleServicesFile).toBeUndefined();
-    expect(preview.ios?.googleServicesFile).toBeUndefined();
+    expect(preview.android?.googleServicesFile).toBe('./google-services.json');
+    expect(preview.ios?.googleServicesFile).toBe('./GoogleService-Info.plist');
+    expect(preview.plugins).toContain('./plugins/withCrashlyticsGoogleServicesPlist');
+    expect(unmatched.android?.googleServicesFile).toBeUndefined();
+    expect(unmatched.ios?.googleServicesFile).toBeUndefined();
   });
 });

@@ -35,7 +35,7 @@ cp GoogleService-Info.plist.example GoogleService-Info.plist
 
 Place both files in the project root. They are gitignored. Package names and bundle ids for each variant are listed in the README.
 
-`app.config.ts` adds the React Native Firebase plugins only when a config file is present **and** its package name or bundle id matches the current `APP_VARIANT`. A development file for `com.storefront.app.dev` does not attach to a preview or production build.
+`app.config.ts` adds the React Native Firebase plugins only when a config file is present **and** its package name or bundle id matches `APP_BUNDLE_ID`. Preview and production currently set `APP_BUNDLE_ID=com.storefront.app.dev` so the existing Firebase files attach.
 
 ## 3. Enable Remote Config
 
@@ -71,7 +71,7 @@ npx eas-cli@latest env:set --name GOOGLE_SERVICES_JSON --type file --value ./goo
 npx eas-cli@latest env:set --name GOOGLE_SERVICE_INFO_PLIST --type file --value ./GoogleService-Info.plist --environment development --environment preview --environment production --visibility secret --scope project
 ```
 
-During a cloud build, `eas-build-pre-install` copies those files into the project root before prebuild. Preview and production still need Firebase apps registered for `com.storefront.app.preview` and `com.storefront.app`. After those Console apps exist, download the new files and run the `env:set` commands again.
+During a cloud build, `eas-build-pre-install` copies those files into the project root before prebuild. Keep `APP_BUNDLE_ID` equal to the package name and bundle id inside those files. If you later change the identifier, register matching Firebase apps, download the new files, and run the `env:set` commands again.
 
 ## 6. Switch the adapters
 
@@ -95,4 +95,4 @@ If a Firebase call fails, remote config stays on the stored snapshot, or bundled
 | `EXPO_PUBLIC_ANALYTICS_SINK`       | `console` \| `firebase`  | `console`  |
 | `EXPO_PUBLIC_CRASH_SINK`           | `console` \| `firebase`  | `console`  |
 
-EAS profiles and EAS environment variables currently keep the defaults. Set the Firebase values on a profile and on the matching EAS environment only after that profile's native build includes matching config files.
+Preview and production EAS profiles currently use the Firebase adapters. Development EAS stays on defaults and console. Change those values later on the matching EAS environment, then rebuild if the native identifier also changes.

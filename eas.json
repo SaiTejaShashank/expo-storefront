@@ -10,6 +10,8 @@
       "environment": "development",
       "env": {
         "APP_VARIANT": "development",
+        "APP_NAME": "Storefront (Dev)",
+        "APP_BUNDLE_ID": "com.storefront.app.dev",
         "EXPO_PUBLIC_DATA_SOURCE": "mock",
         "EXPO_PUBLIC_API_BASE_URL": "https://illustrious-dusk-3ad267.netlify.app",
         "EXPO_PUBLIC_REMOTE_CONFIG_SOURCE": "defaults",
@@ -26,11 +28,13 @@
       },
       "env": {
         "APP_VARIANT": "preview",
+        "APP_NAME": "Storefront (Preview)",
+        "APP_BUNDLE_ID": "com.storefront.app.dev",
         "EXPO_PUBLIC_DATA_SOURCE": "api",
         "EXPO_PUBLIC_API_BASE_URL": "https://illustrious-dusk-3ad267.netlify.app",
-        "EXPO_PUBLIC_REMOTE_CONFIG_SOURCE": "defaults",
-        "EXPO_PUBLIC_ANALYTICS_SINK": "console",
-        "EXPO_PUBLIC_CRASH_SINK": "console"
+        "EXPO_PUBLIC_REMOTE_CONFIG_SOURCE": "firebase",
+        "EXPO_PUBLIC_ANALYTICS_SINK": "firebase",
+        "EXPO_PUBLIC_CRASH_SINK": "firebase"
       }
     },
     "preview-ios-simulator": {
@@ -47,11 +51,13 @@
       },
       "env": {
         "APP_VARIANT": "production",
+        "APP_NAME": "Storefront",
+        "APP_BUNDLE_ID": "com.storefront.app.dev",
         "EXPO_PUBLIC_DATA_SOURCE": "api",
         "EXPO_PUBLIC_API_BASE_URL": "https://illustrious-dusk-3ad267.netlify.app",
-        "EXPO_PUBLIC_REMOTE_CONFIG_SOURCE": "defaults",
-        "EXPO_PUBLIC_ANALYTICS_SINK": "console",
-        "EXPO_PUBLIC_CRASH_SINK": "console"
+        "EXPO_PUBLIC_REMOTE_CONFIG_SOURCE": "firebase",
+        "EXPO_PUBLIC_ANALYTICS_SINK": "firebase",
+        "EXPO_PUBLIC_CRASH_SINK": "firebase"
       }
     }
   }
