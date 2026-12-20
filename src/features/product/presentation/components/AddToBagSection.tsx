@@ -187,7 +187,11 @@ function AddToBagSectionComponent({
         </Text>
       </Pressable>
       {visibleToast ? (
-        <Animated.View style={{ opacity, transform: [{ translateY }] }}>
+        <Animated.View
+          accessibilityLiveRegion="polite"
+          accessibilityRole="alert"
+          style={{ opacity, transform: [{ translateY }] }}
+        >
           <Text variant="caption" color="success" style={styles.toast}>
             {visibleToast}
           </Text>

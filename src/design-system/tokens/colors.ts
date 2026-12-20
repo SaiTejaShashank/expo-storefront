@@ -22,6 +22,7 @@ export const lightColors = {
   danger: '#B3261E',
   success: '#0B7A3B',
   overlay: '#000000',
+  onOverlay: '#FFFFFF',
 } as const;
 
 export const darkColors = {
@@ -48,6 +49,7 @@ export const darkColors = {
   danger: '#FF8A80',
   success: '#5DDB8C',
   overlay: '#000000',
+  onOverlay: '#FFFFFF',
 } as const;
 
 export const colors = lightColors;
@@ -65,6 +67,7 @@ export const contrastPairs = [
   { foreground: 'buttonDisabledText', background: 'buttonDisabled' },
   { foreground: 'danger', background: 'background' },
   { foreground: 'success', background: 'background' },
+  { foreground: 'onOverlay', background: 'overlay' },
 ] as const satisfies readonly {
   foreground: ColorToken;
   background: ColorToken;

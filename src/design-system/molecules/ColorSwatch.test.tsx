@@ -10,13 +10,14 @@ describe('ColorSwatch', () => {
       <ColorSwatch color="#1F1F1F" accessibilityLabel="Black" selected onPress={onPress} />,
     );
 
-    expect(view.getByRole('button', { name: 'Black' })).toHaveProp('accessibilityState', {
+    expect(view.getByRole('radio', { name: 'Black' })).toHaveProp('accessibilityState', {
       selected: true,
+      checked: true,
       disabled: false,
     });
 
     const user = userEvent.setup();
-    await user.press(view.getByRole('button', { name: 'Black' }));
+    await user.press(view.getByRole('radio', { name: 'Black' }));
 
     expect(onPress).toHaveBeenCalledTimes(1);
   });

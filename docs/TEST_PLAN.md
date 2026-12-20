@@ -133,9 +133,12 @@ Each row maps to at least one test file. Functional rows are screen integration 
 
 ### Accessibility
 
-| ID     | Rule                                                                    | Test file                                      |
-| ------ | ----------------------------------------------------------------------- | ---------------------------------------------- |
-| A11Y-1 | Interactive design-system components expose the expected role and label | `src/design-system/a11y.roles.labels.test.tsx` |
+| ID     | Rule                                                                                     | Test file                                                                                                                                     |
+| ------ | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| A11Y-1 | Interactive design-system components expose the expected role and label                  | `src/design-system/a11y.roles.labels.test.tsx`                                                                                                |
+| A11Y-2 | Home logo is a button, category tabs sit in a tab list, and description reports expanded | `src/features/product/presentation/components/PdpHeader.test.tsx`, `src/features/product/presentation/components/descriptionSimilar.test.tsx` |
+| A11Y-3 | Product cards announce title and price once; the image stays hidden inside the button    | `src/design-system/organisms/ProductCard.test.tsx`                                                                                            |
+| A11Y-4 | Size and colour choices are radios inside a labelled group                               | `src/design-system/molecules/SizeOption.test.tsx`, `src/features/product/presentation/components/productSections.test.tsx`                    |
 
 ## Roadmap
 

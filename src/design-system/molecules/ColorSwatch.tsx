@@ -41,9 +41,9 @@ export function ColorSwatch({
 
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole="radio"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ selected }}
+      accessibilityState={{ selected, checked: selected }}
       onPress={onPress}
       visualSize={theme.sizes.hitTarget}
       style={styles.hit}

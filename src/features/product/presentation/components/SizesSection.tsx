@@ -38,7 +38,11 @@ function SizesSectionComponent({ sizes, selectedSize, onSelect }: SizesSectionPr
       <Text variant="caption" color="textSecondary">
         {t('pdp.availableSizes')}
       </Text>
-      <View style={styles.row}>
+      <View
+        style={styles.row}
+        accessibilityRole="radiogroup"
+        accessibilityLabel={t('pdp.availableSizes')}
+      >
         {sizes.map((size) => (
           <SizeOption
             key={size.code}

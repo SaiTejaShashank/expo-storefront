@@ -60,13 +60,13 @@ const cases: RoleCase[] = [
   },
   {
     name: 'SizeOption',
-    role: 'button',
+    role: 'radio',
     label: 'Size M',
     render: () => <SizeOption label="M" accessibilityLabel="Size M" onPress={jest.fn()} />,
   },
   {
     name: 'ColorSwatch',
-    role: 'button',
+    role: 'radio',
     label: 'Colour Black',
     render: () => (
       <ColorSwatch color="#1F1F1F" accessibilityLabel="Colour Black" onPress={jest.fn()} />

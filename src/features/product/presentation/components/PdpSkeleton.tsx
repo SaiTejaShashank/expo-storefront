@@ -1,4 +1,5 @@
-import { useWindowDimensions, View } from 'react-native';
+import { useEffect } from 'react';
+import { AccessibilityInfo, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Skeleton, makeStyles, useTheme } from '@ds';
@@ -22,13 +23,38 @@ export function PdpSkeleton() {
   const imageHeight = width / theme.aspectRatios.product;
   const label = t('common.loading');
 
+  useEffect(() => {
+    AccessibilityInfo.announceForAccessibility(label);
+  }, [label]);
+
   return (
-    <View style={styles.wrap}>
-      <Skeleton width={width} height={imageHeight} accessibilityLabel={label} />
+    <View
+      accessible
+      accessibilityLabel={label}
+      accessibilityRole="progressbar"
+      accessibilityState={{ busy: true }}
+      style={styles.wrap}
+    >
+      <Skeleton width={width} height={imageHeight} accessibilityLabel={label} accessible={false} />
       <View style={styles.block}>
-        <Skeleton width="70%" height={theme.spacing.lg} accessibilityLabel={label} />
-        <Skeleton width="30%" height={theme.spacing.md} accessibilityLabel={label} />
-        <Skeleton width="50%" height={theme.spacing.md} accessibilityLabel={label} />
+        <Skeleton
+          width="70%"
+          height={theme.spacing.lg}
+          accessibilityLabel={label}
+          accessible={false}
+        />
+        <Skeleton
+          width="30%"
+          height={theme.spacing.md}
+          accessibilityLabel={label}
+          accessible={false}
+        />
+        <Skeleton
+          width="50%"
+          height={theme.spacing.md}
+          accessibilityLabel={label}
+          accessible={false}
+        />
       </View>
     </View>
   );

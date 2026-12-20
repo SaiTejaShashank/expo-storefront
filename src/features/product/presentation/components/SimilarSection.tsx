@@ -79,11 +79,18 @@ function SimilarSectionComponent({
         <SectionTitle>{t('pdp.seeMore')}</SectionTitle>
       </View>
       {similar.status === 'skeleton' ? (
-        <View style={styles.rail}>
+        <View
+          style={styles.rail}
+          accessible
+          accessibilityLabel={t('common.loading')}
+          accessibilityRole="progressbar"
+          accessibilityState={{ busy: true }}
+        >
           <Skeleton
             width={theme.sizes.railItem}
             height={theme.sizes.railItem}
             accessibilityLabel={t('common.loading')}
+            accessible={false}
           />
         </View>
       ) : (
@@ -93,6 +100,7 @@ function SimilarSectionComponent({
             onPress={handlePress}
             onEndReached={onEndReached}
             loadingMore={similar.status === 'loadingMore'}
+            loadingLabel={t('common.loading')}
             loadMoreError={similar.status === 'pageError' ? t('pdp.similarPageError') : undefined}
             retryLabel={t('common.retry')}
             onRetry={onRetryPage}

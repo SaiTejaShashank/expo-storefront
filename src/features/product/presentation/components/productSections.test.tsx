@@ -65,8 +65,8 @@ describe('PDP gallery, summary, sizes and colors', () => {
     );
 
     const user = userEvent.setup();
-    await user.press(view.getByRole('button', { name: 'Size M' }));
-    await user.press(view.getByRole('button', { name: 'Size XL, out of stock' }));
+    await user.press(view.getByRole('radio', { name: 'Size M' }));
+    await user.press(view.getByRole('radio', { name: 'Size XL, out of stock' }));
 
     expect(onSelect).toHaveBeenCalledWith('M');
     expect(onSelect).toHaveBeenCalledTimes(1);
@@ -93,13 +93,14 @@ describe('PDP gallery, summary, sizes and colors', () => {
       />,
     );
 
-    expect(view.getByRole('button', { name: 'Colour Red' })).toHaveProp('accessibilityState', {
+    expect(view.getByRole('radio', { name: 'Colour Red' })).toHaveProp('accessibilityState', {
       selected: true,
+      checked: true,
       disabled: false,
     });
 
     const user = userEvent.setup();
-    await user.press(view.getByRole('button', { name: 'Colour Black' }));
+    await user.press(view.getByRole('radio', { name: 'Colour Black' }));
 
     expect(onSelect).toHaveBeenCalledWith('tiger-tee-black');
   });

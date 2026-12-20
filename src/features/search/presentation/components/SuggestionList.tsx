@@ -13,6 +13,7 @@ export type SuggestionListProps = {
   onPress: (id: string) => void;
   onEndReached?: () => void;
   loadingMore?: boolean;
+  loadingLabel?: string;
   loadMoreError?: string;
   retryLabel?: string;
   onRetry?: () => void;
@@ -32,6 +33,7 @@ export function SuggestionList({
   onPress,
   onEndReached,
   loadingMore = false,
+  loadingLabel,
   loadMoreError,
   retryLabel,
   onRetry,
@@ -58,7 +60,7 @@ export function SuggestionList({
       </View>
     ) : loadingMore ? (
       <View style={styles.footer}>
-        <ActivityIndicator color={theme.colors.textPrimary} />
+        <ActivityIndicator color={theme.colors.textPrimary} accessibilityLabel={loadingLabel} />
       </View>
     ) : null;
 

@@ -28,11 +28,19 @@ describe('DescriptionSection', () => {
     expect(view.getByText('Opt for a bold look with this T-shirt.')).toBeTruthy();
     expect(view.queryByText('Round neck.')).toBeNull();
 
+    expect(view.getByRole('button', { name: 'Show more' })).toHaveProp('accessibilityState', {
+      expanded: false,
+      disabled: false,
+    });
+
     const user = userEvent.setup();
     await user.press(view.getByRole('button', { name: 'Show more' }));
 
     expect(view.getByText('Round neck.')).toBeTruthy();
-    expect(view.getByRole('button', { name: 'Show less' })).toBeTruthy();
+    expect(view.getByRole('button', { name: 'Show less' })).toHaveProp('accessibilityState', {
+      expanded: true,
+      disabled: false,
+    });
   });
 });
 

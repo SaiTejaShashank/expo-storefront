@@ -45,11 +45,12 @@ function ProductCardComponent({ product, width, variant = 'grid', onPress }: Pro
       onPress={() => onPress(product.id)}
       style={styles.card}
     >
-      <View>
+      <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         <Image
           image={product.image}
           width={width}
           alt={product.alt}
+          accessible={false}
           inList
           recyclingKey={product.id}
           style={styles.image}

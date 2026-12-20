@@ -41,6 +41,10 @@ export function SearchScreen({ q }: SearchScreenProps) {
   }, [router, state.input]);
 
   useEffect(() => {
+    if (state.status === 'loading') {
+      AccessibilityInfo.announceForAccessibility(t('common.loading'));
+    }
+
     if (state.status === 'content') {
       AccessibilityInfo.announceForAccessibility(
         t('search.results', { count: state.items.length }),
@@ -105,7 +109,12 @@ export function SearchScreen({ q }: SearchScreenProps) {
         ) : null}
         {state.status === 'loading' ? (
           <View style={styles.hint}>
-            <Text variant="body" color="textSecondary" accessibilityLabel={t('common.loading')}>
+            <Text
+              variant="body"
+              color="textSecondary"
+              accessibilityLiveRegion="polite"
+              accessibilityRole="progressbar"
+            >
               {t('common.loading')}
             </Text>
           </View>
@@ -130,6 +139,7 @@ export function SearchScreen({ q }: SearchScreenProps) {
             onPress={onProductPress}
             onEndReached={actions.loadMore}
             loadingMore={state.pageStatus === 'loadingMore'}
+            loadingLabel={t('common.loading')}
             loadMoreError={state.pageStatus === 'pageError' ? t('search.pageError') : undefined}
             retryLabel={t('common.retry')}
             onRetry={actions.retryPage}

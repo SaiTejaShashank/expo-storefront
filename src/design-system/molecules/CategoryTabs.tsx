@@ -37,6 +37,7 @@ export function CategoryTabs({ tabs, selectedId, onSelect }: CategoryTabsProps) 
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
+      accessibilityRole="tablist"
       style={styles.row}
       contentContainerStyle={styles.content}
     >

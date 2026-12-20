@@ -51,13 +51,13 @@ describe('PDP first paint guard', () => {
     });
 
     expect(view.getAllByLabelText('Loading').length).toBeGreaterThan(0);
-    expect(view.queryByRole('button', { name: 'Size M' })).toBeNull();
+    expect(view.queryByRole('radio', { name: 'Size M' })).toBeNull();
 
     const featured = await createContainer().getFeaturedProduct();
     resolveDetail?.(featured);
 
     await waitFor(() => {
-      expect(view.getByRole('button', { name: 'Size M' })).toBeTruthy();
+      expect(view.getByRole('radio', { name: 'Size M' })).toBeTruthy();
     });
   });
 
@@ -77,13 +77,13 @@ describe('PDP first paint guard', () => {
 
     expect(view.getByText('Tiger Medium Red')).toBeTruthy();
     expect(view.getAllByText('AED 250').length).toBeGreaterThan(0);
-    expect(view.queryByRole('button', { name: 'Size M' })).toBeNull();
+    expect(view.queryByRole('radio', { name: 'Size M' })).toBeNull();
 
     const featured = await createContainer().getFeaturedProduct();
     resolveDetail?.(featured);
 
     await waitFor(() => {
-      expect(view.getByRole('button', { name: 'Size M' })).toBeTruthy();
+      expect(view.getByRole('radio', { name: 'Size M' })).toBeTruthy();
     });
   });
 });

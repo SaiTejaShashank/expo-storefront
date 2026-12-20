@@ -157,14 +157,14 @@ export function ProductGalleryScreen({ productId }: ProductGalleryScreenProps) {
   }));
 
   return (
-    <View style={styles.screen}>
+    <View style={styles.screen} accessibilityViewIsModal>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t('a11y.close')}
         onPress={close}
         style={styles.close}
       >
-        <Text variant="label" color="textInverse">
+        <Text variant="label" color="onOverlay">
           {t('a11y.close')}
         </Text>
       </Pressable>

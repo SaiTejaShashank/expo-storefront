@@ -1,6 +1,13 @@
 import { TextInput, View } from 'react-native';
 
-import { Icon, Pressable, makeStyles, useSearchFieldStyles, useTheme } from '@ds';
+import {
+  Icon,
+  Pressable,
+  makeStyles,
+  maxFontSizeMultiplier,
+  useSearchFieldStyles,
+  useTheme,
+} from '@ds';
 
 export type SearchInputProps = {
   value: string;
@@ -72,6 +79,7 @@ export function SearchInput({
           autoCapitalize="none"
           returnKeyType="search"
           underlineColorAndroid="transparent"
+          maxFontSizeMultiplier={maxFontSizeMultiplier}
           onChangeText={onChangeText}
           onSubmitEditing={onSubmit}
           style={styles.input}

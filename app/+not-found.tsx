@@ -10,6 +10,11 @@ const useStyles = makeStyles((theme) => ({
     backgroundColor: theme.colors.background,
     justifyContent: 'center',
   },
+  home: {
+    minHeight: theme.sizes.hitTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 }));
 
 export default function NotFoundRoute() {
@@ -20,7 +25,14 @@ export default function NotFoundRoute() {
     <View style={styles.screen}>
       <Stack.Screen options={{ title: t('nav.notFoundTitle') }} />
       <EmptyState title={t('nav.notFoundTitle')} message={t('nav.notFoundMessage')} />
-      <Link href="/">{t('a11y.home')}</Link>
+      <Link
+        href="/"
+        accessibilityRole="button"
+        accessibilityLabel={t('a11y.home')}
+        style={styles.home}
+      >
+        {t('a11y.home')}
+      </Link>
     </View>
   );
 }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { AccessibilityInfo, ScrollView, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -83,7 +83,9 @@ export function ProductDetailScreen({ productId, preview }: ProductDetailScreenP
 
   const onLogoPress = useCallback(() => {
     if (!productId) {
-      scrollRef.current?.scrollTo({ y: 0, animated: true });
+      void AccessibilityInfo.isReduceMotionEnabled().then((reduceMotion) => {
+        scrollRef.current?.scrollTo({ y: 0, animated: !reduceMotion });
+      });
       return;
     }
 

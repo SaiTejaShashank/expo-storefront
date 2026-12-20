@@ -44,7 +44,7 @@ describe('ProductDetailScreen', () => {
     });
 
     expect(view.getAllByText('AED 250').length).toBeGreaterThan(0);
-    expect(view.getByRole('button', { name: 'Size M' })).toBeTruthy();
+    expect(view.getByRole('radio', { name: 'Size M' })).toBeTruthy();
   });
 
   it('shows a retryable error when detail fails', async () => {
@@ -93,7 +93,7 @@ describe('ProductDetailScreen', () => {
       expect(view.getByText('Tiger Medium Red')).toBeTruthy();
     });
 
-    expect(view.queryByRole('button', { name: 'Size M' })).toBeNull();
+    expect(view.queryByRole('radio', { name: 'Size M' })).toBeNull();
     const tabs = view
       .getAllByRole('tab')
       .map((tab) => tab.props.accessibilityLabel ?? tab.props.children);

@@ -32,10 +32,10 @@ describe('ProductCard', () => {
     );
 
     expect(view.getByRole('button', { name: 'Tiger Medium Red, AED 250' })).toBeOnTheScreen();
-    expect(view.getByLabelText('Red graphic T-shirt, front view')).toHaveProp(
-      'recyclingKey',
-      'tiger-tee-red',
-    );
+    expect(view.queryByRole('image', { name: 'Red graphic T-shirt, front view' })).toBeNull();
+    expect(
+      view.getByLabelText('Red graphic T-shirt, front view', { includeHiddenElements: true }),
+    ).toHaveProp('recyclingKey', 'tiger-tee-red');
 
     const user = userEvent.setup();
     await user.press(view.getByRole('button', { name: 'Tiger Medium Red, AED 250' }));

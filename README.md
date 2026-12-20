@@ -111,7 +111,7 @@ Each assignment step is on its own branch. `main` has the final app.
 8. Theme: system, light, and dark.
 9. Language: English and Hindi.
 10. Analytics and crash reporting, with console or Firebase sinks.
-11. Accessibility pass is still pending and will be added and verified next.
+11. Accessibility covers roles, labels, selected and expanded states, loading announcements, and reduced motion.
 12. Product images use width-based CDN URLs and on-device caching.
 
 ## Decisions
@@ -149,7 +149,7 @@ There is no Apple Developer account on this side, so no IPA is shipped. A review
 npx eas-cli@latest build -p ios --profile preview-ios-simulator
 ```
 
-The next planned change is the accessibility pass, then an OTA update.
+The next planned change is an OTA update.
 
 ## Docs
 

@@ -57,6 +57,7 @@ export function Pressable({
   return (
     <RNPressable
       {...rest}
+      accessible
       accessibilityRole={accessibilityRole}
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ ...accessibilityState, disabled: Boolean(disabled) }}

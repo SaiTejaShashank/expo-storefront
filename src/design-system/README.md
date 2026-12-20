@@ -45,20 +45,20 @@ Every remote image goes through the `Image` atom:
 
 ## Accessibility contract
 
-| Component                                   | Role / label / state                                               |
-| ------------------------------------------- | ------------------------------------------------------------------ |
-| `Text`                                      | `text`, or `header` for titles and section titles                  |
-| `Icon`                                      | `image` when labelled; hidden when decorative                      |
-| `Pressable`                                 | caller supplies role and label; 44×44 hit area via `hitSlop`       |
-| `Image`                                     | `image` with `alt` as the label                                    |
-| `Skeleton`                                  | busy placeholder with a label                                      |
-| `SearchBarButton`                           | `search`                                                           |
-| `CategoryTabs`                              | `tab` with `selected`                                              |
-| `SizeOption`                                | `button`; out of stock uses strikethrough and the label from props |
-| `ColorSwatch`                               | `button`; label includes the colour name; selected border          |
-| `Button`                                    | `button`; `disabled` and `busy` while loading                      |
-| `ErrorState` / `EmptyState` / `InlineError` | announce on mount; retry is a button                               |
-| `ProductCard`                               | `button` labelled with title and price                             |
+| Component                                   | Role / label / state                                              |
+| ------------------------------------------- | ----------------------------------------------------------------- |
+| `Text`                                      | `text`, or `header` for titles and section titles                 |
+| `Icon`                                      | `image` when labelled; hidden when decorative                     |
+| `Pressable`                                 | caller supplies role and label; 44×44 hit area via `hitSlop`      |
+| `Image`                                     | `image` with `alt`; hidden when the parent already names it       |
+| `Skeleton`                                  | busy placeholder with a label                                     |
+| `SearchBarButton`                           | `search`                                                          |
+| `CategoryTabs`                              | `tablist` of `tab` with `selected`                                |
+| `SizeOption`                                | `radio`; out of stock uses strikethrough and the label from props |
+| `ColorSwatch`                               | `radio`; label includes the colour name; selected border          |
+| `Button`                                    | `button`; `disabled` and `busy` while loading                     |
+| `ErrorState` / `EmptyState` / `InlineError` | announce on mount; retry is a button                              |
+| `ProductCard`                               | `button` labelled with title and price                            |
 
 Tests query by role or label.
 

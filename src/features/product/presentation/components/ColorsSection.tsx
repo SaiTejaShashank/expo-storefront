@@ -37,7 +37,7 @@ function ColorsSectionComponent({ colors, selectedProductId, onSelect }: ColorsS
       <Text variant="caption" color="textSecondary">
         {t('pdp.colors')}
       </Text>
-      <View style={styles.row}>
+      <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel={t('pdp.colors')}>
         {colors.map((color) => (
           <ColorSwatch
             key={color.productId}

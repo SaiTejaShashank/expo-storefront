@@ -7,6 +7,7 @@ export type SkeletonProps = {
   width: number | `${number}%`;
   height: number;
   accessibilityLabel: string;
+  accessible?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -18,7 +19,13 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-export function Skeleton({ width, height, accessibilityLabel, style }: SkeletonProps) {
+export function Skeleton({
+  width,
+  height,
+  accessibilityLabel,
+  accessible = true,
+  style,
+}: SkeletonProps) {
   const theme = useTheme();
   const styles = useStyles();
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -77,10 +84,12 @@ export function Skeleton({ width, height, accessibilityLabel, style }: SkeletonP
 
   return (
     <Animated.View
-      accessible
-      accessibilityLabel={accessibilityLabel}
-      accessibilityRole="progressbar"
-      accessibilityState={{ busy: true }}
+      accessible={accessible}
+      accessibilityLabel={accessible ? accessibilityLabel : undefined}
+      accessibilityRole={accessible ? 'progressbar' : undefined}
+      accessibilityState={accessible ? { busy: true } : undefined}
+      accessibilityElementsHidden={!accessible}
+      importantForAccessibility={accessible ? 'yes' : 'no'}
       style={[styles.bone, { width, height, opacity: pulse }, style]}
     />
   );

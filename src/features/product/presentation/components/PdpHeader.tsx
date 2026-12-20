@@ -79,7 +79,7 @@ export function PdpHeader({
     <View style={styles.header}>
       <View style={styles.logoRow}>
         <Pressable
-          accessibilityRole="link"
+          accessibilityRole="button"
           accessibilityLabel={t('a11y.home')}
           onPress={onLogoPress}
         >
@@ -89,6 +89,8 @@ export function PdpHeader({
             style={styles.logo}
             contentFit="contain"
             accessible={false}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
           />
         </Pressable>
         <View

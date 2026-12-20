@@ -63,7 +63,7 @@ function PreferenceRadios<T extends string>({
             key={option}
             accessibilityRole="radio"
             accessibilityLabel={label}
-            accessibilityState={{ selected: isSelected }}
+            accessibilityState={{ selected: isSelected, checked: isSelected }}
             onPress={() => onSelect(option)}
             style={styles.option}
           >
@@ -90,23 +90,27 @@ export function PreferencesSection() {
       <Text variant="label" color="textSecondary">
         {t('account.themeLabel')}
       </Text>
-      <PreferenceRadios
-        options={THEME_OPTIONS}
-        selected={preference}
-        labelFor={(option) => t(`account.theme.${option}`)}
-        onSelect={setPreference}
-      />
+      <View accessibilityRole="radiogroup" accessibilityLabel={t('account.themeLabel')}>
+        <PreferenceRadios
+          options={THEME_OPTIONS}
+          selected={preference}
+          labelFor={(option) => t(`account.theme.${option}`)}
+          onSelect={setPreference}
+        />
+      </View>
       <Text variant="label" color="textSecondary">
         {t('account.languageLabel')}
       </Text>
-      <PreferenceRadios
-        options={SUPPORTED_LANGUAGES}
-        selected={language}
-        labelFor={(option) => t(`account.language.${option}`)}
-        onSelect={(option) => {
-          void setAppLanguage(option);
-        }}
-      />
+      <View accessibilityRole="radiogroup" accessibilityLabel={t('account.languageLabel')}>
+        <PreferenceRadios
+          options={SUPPORTED_LANGUAGES}
+          selected={language}
+          labelFor={(option) => t(`account.language.${option}`)}
+          onSelect={(option) => {
+            void setAppLanguage(option);
+          }}
+        />
+      </View>
     </View>
   );
 }

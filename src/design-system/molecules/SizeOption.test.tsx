@@ -10,13 +10,14 @@ describe('SizeOption', () => {
       <SizeOption label="M" accessibilityLabel="Size M" selected onPress={onPress} />,
     );
 
-    expect(view.getByRole('button', { name: 'Size M' })).toHaveProp('accessibilityState', {
+    expect(view.getByRole('radio', { name: 'Size M' })).toHaveProp('accessibilityState', {
       selected: true,
+      checked: true,
       disabled: false,
     });
 
     const user = userEvent.setup();
-    await user.press(view.getByRole('button', { name: 'Size M' }));
+    await user.press(view.getByRole('radio', { name: 'Size M' }));
 
     expect(onPress).toHaveBeenCalledTimes(1);
   });
@@ -33,7 +34,7 @@ describe('SizeOption', () => {
     );
 
     const user = userEvent.setup();
-    await user.press(view.getByRole('button', { name: 'Size XL, out of stock' }));
+    await user.press(view.getByRole('radio', { name: 'Size XL, out of stock' }));
 
     expect(onPress).not.toHaveBeenCalled();
     expect(view.getByText('XL')).toHaveStyle({ textDecorationLine: 'line-through' });

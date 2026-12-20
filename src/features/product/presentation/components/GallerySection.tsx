@@ -46,7 +46,7 @@ function GallerySectionComponent({ image, onZoomPress }: GallerySectionProps) {
         onPress={onZoomPress}
         style={styles.zoom}
       >
-        <Icon name="expand-outline" color="icon" accessibilityLabel={t('a11y.openImage')} />
+        <Icon name="expand-outline" color="icon" />
       </Pressable>
     </View>
   );

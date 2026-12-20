@@ -46,12 +46,12 @@ describe('PDP integration', () => {
 
     expect(view.getByText('Tiger Medium Black')).toBeTruthy();
     expect(view.getAllByText('AED 250').length).toBeGreaterThan(0);
-    expect(view.queryByRole('button', { name: 'Size M' })).toBeNull();
+    expect(view.queryByRole('radio', { name: 'Size M' })).toBeNull();
 
     await flushTimers(100);
 
     await waitFor(() => {
-      expect(view.getByRole('button', { name: 'Size M' })).toBeTruthy();
+      expect(view.getByRole('radio', { name: 'Size M' })).toBeTruthy();
     });
   });
 
@@ -60,19 +60,20 @@ describe('PDP integration', () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
 
     await waitFor(() => {
-      expect(view.getByRole('button', { name: 'Size XL, out of stock' })).toBeTruthy();
+      expect(view.getByRole('radio', { name: 'Size XL, out of stock' })).toBeTruthy();
     });
 
-    await user.press(view.getByRole('button', { name: 'Size XL, out of stock' }));
+    await user.press(view.getByRole('radio', { name: 'Size XL, out of stock' }));
 
     expect(view.getByRole('button', { name: 'Add to bag now' })).toHaveProp('accessibilityState', {
       disabled: false,
     });
     expect(view.queryByText('Please select size')).toBeNull();
-    expect(view.getByRole('button', { name: 'Size XL, out of stock' })).toHaveProp(
+    expect(view.getByRole('radio', { name: 'Size XL, out of stock' })).toHaveProp(
       'accessibilityState',
       {
         selected: false,
+        checked: false,
         disabled: true,
       },
     );
@@ -83,7 +84,7 @@ describe('PDP integration', () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
 
     await waitFor(() => {
-      expect(view.getByRole('button', { name: 'Size M' })).toBeTruthy();
+      expect(view.getByRole('radio', { name: 'Size M' })).toBeTruthy();
     });
 
     expect(view.getByRole('button', { name: 'Add to bag now' })).toHaveProp('accessibilityState', {
@@ -94,7 +95,7 @@ describe('PDP integration', () => {
     await user.press(view.getByRole('button', { name: 'Add to bag now' }));
     expect(view.getByText('Please select size')).toBeTruthy();
 
-    await user.press(view.getByRole('button', { name: 'Size M' }));
+    await user.press(view.getByRole('radio', { name: 'Size M' }));
     await user.press(view.getByRole('button', { name: 'Add to bag now' }));
 
     expect(view.getByText('Added to bag')).toBeTruthy();
@@ -160,10 +161,10 @@ describe('PDP integration', () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
 
     await waitFor(() => {
-      expect(view.getByRole('button', { name: 'Colour Black' })).toBeTruthy();
+      expect(view.getByRole('radio', { name: 'Colour Black' })).toBeTruthy();
     });
 
-    await user.press(view.getByRole('button', { name: 'Colour Black' }));
+    await user.press(view.getByRole('radio', { name: 'Colour Black' }));
 
     await waitFor(() => {
       expect(view.getPathname()).toBe('/product/tiger-tee-black');

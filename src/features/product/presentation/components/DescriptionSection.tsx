@@ -46,6 +46,7 @@ function DescriptionSectionComponent({ description, collapsedLines }: Descriptio
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={expanded ? t('pdp.showLess') : t('pdp.showMore')}
+          accessibilityState={{ expanded }}
           onPress={() => setExpanded((value) => !value)}
           style={styles.toggle}
         >

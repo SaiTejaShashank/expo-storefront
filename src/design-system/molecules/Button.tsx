@@ -47,7 +47,11 @@ export function Button({
       style={[styles.button, isDisabled ? styles.disabled : null]}
     >
       {loading ? (
-        <ActivityIndicator color={theme.colors.buttonDisabledText} />
+        <ActivityIndicator
+          color={theme.colors.buttonDisabledText}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+        />
       ) : (
         <Text variant="label" color={isDisabled ? 'buttonDisabledText' : 'buttonPrimaryText'}>
           {label}

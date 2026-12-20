@@ -32,10 +32,10 @@ describe('PdpHeader', () => {
       />,
     );
 
-    expect(view.getByTestId('pdp-app-icon')).toBeTruthy();
+    expect(view.getByTestId('pdp-app-icon', { includeHiddenElements: true })).toBeTruthy();
 
     const user = userEvent.setup();
-    await user.press(view.getByRole('link', { name: 'Home' }));
+    await user.press(view.getByRole('button', { name: 'Home' }));
     await user.press(view.getByRole('tab', { name: 'WOMEN' }));
     await user.press(view.getByRole('search', { name: 'Search products' }));
 

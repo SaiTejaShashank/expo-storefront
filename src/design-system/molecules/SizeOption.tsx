@@ -38,9 +38,9 @@ export function SizeOption({
 
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole="radio"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ selected, disabled }}
+      accessibilityState={{ selected, checked: selected, disabled }}
       disabled={disabled}
       onPress={onPress}
       style={[styles.option, selected ? styles.selected : null]}

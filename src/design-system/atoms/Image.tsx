@@ -8,6 +8,7 @@ type ImageBaseProps = {
   image: ImageSource;
   width: number;
   alt: string;
+  accessible?: boolean;
   recyclingKey?: string;
   style?: ExpoImageProps['style'];
   contentFit?: ExpoImageProps['contentFit'];
@@ -34,6 +35,7 @@ export function Image({
   image,
   width,
   alt,
+  accessible = true,
   recyclingKey,
   inList = false,
   style,
@@ -52,9 +54,11 @@ export function Image({
 
   return (
     <ExpoImage
-      accessible
+      accessible={accessible}
       accessibilityLabel={alt}
-      accessibilityRole="image"
+      accessibilityRole={accessible ? 'image' : undefined}
+      accessibilityElementsHidden={!accessible}
+      importantForAccessibility={accessible ? 'yes' : 'no'}
       cachePolicy="memory-disk"
       contentFit={contentFit}
       recyclingKey={recyclingKey}
