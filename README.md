@@ -81,6 +81,23 @@ The catalog API is already deployed. No backend setup is required.
 
 The account screen calls the public [Rick and Morty character API](https://rickandmortyapi.com/documentation/#get-a-single-character).
 
+## Architecture
+
+The app uses Clean Architecture with MVVM. Routes stay in `app/`. Each feature splits into `data`, `domain`, and `presentation`. Screens talk to a ViewModel.
+
+- **Patterns.** Repository, adapter, use case, factory DI container, and Redux as the observer for screen and bag state. Mock and API sources share the same repository contract. Console and Firebase sinks share the same analytics and crash contracts.
+- **Offline.** MMKV keeps the last featured product, remote-config snapshot, and Account profile. Cold start paints that data, then refreshes. Categories, similar start pages, and the search index also sit in an in-memory TTL/LRU cache.
+- **Optimisations.** FlashList for similar products and search, a lazy Account route, memoised PDP sections, width-bucketed images with `memory-disk` cache, and stale-while-revalidate on product price.
+- **Design system.** Screens import UI from `@ds`. Tokens cover colour, spacing, type, radius, and motion. Themes support system, light, and dark. The design system does not import features, so a second store can reuse the same components.
+- **API client.** GET retries network, timeout, 5xx, and 429 up to two times with jittered backoff. `Retry-After` wins when the server sends it. 404 and aborted requests stop immediately.
+
+More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Known issues
+
+- Category tabs stay on the featured product screen. A product listing page was left out to keep the flow small.
+- `/v1/products/featured.json` returns the same featured product for every category. The intended flow is: open a category, show that category's featured product plus more products from it, and load the new featured product when the tab changes. The backend stayed as-is because of time.
+
 ## Branches
 
 Each assignment step is on its own branch. `main` has the final app.
@@ -122,7 +139,7 @@ Each assignment step is on its own branch. `main` has the final app.
 - **State.** Redux Toolkit holds screen and bag state. RTK Query is not used, so each resource keeps an explicit cache policy.
 - **Remote config.** Layout defaults ship in the app. Firebase can override them after native files are present. See [docs/FIREBASE.md](docs/FIREBASE.md).
 
-More rationale is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/adr](docs/adr).
+More rationale is in [docs/adr](docs/adr).
 
 ## Testing
 
@@ -149,7 +166,10 @@ There is no Apple Developer account on this side, so no IPA is shipped. A review
 npx eas-cli@latest build -p ios --profile preview-ios-simulator
 ```
 
-The next planned change is an OTA update.
+## Next
+
+- SSL pinning
+- App integrity (Play Integrity / App Attest)
 
 ## Docs
 
