@@ -3,7 +3,7 @@ import { AppError } from '@/core/errors/appError';
 import type { ApiClient } from '@/core/network/apiClient';
 
 import type { Category } from '../../domain/models';
-import type { CatalogRepository } from '../../domain/repository';
+import type { CatalogQuery, CatalogRepository } from '../../domain/repository';
 import type { CategoriesDto } from '../dto';
 
 const CATEGORIES_TTL_MS = 3_600_000;
@@ -30,14 +30,16 @@ export function createRemoteCatalogDataSource(
   });
 
   return {
-    async getCategories() {
+    async getCategories(query?: CatalogQuery) {
       const cached = cache.get(CATEGORIES_CACHE_KEY);
 
       if (cached) {
         return cached;
       }
 
-      const payload = await client.get<CategoriesDto>('/v1/categories.json');
+      const payload = await client.get<CategoriesDto>('/v1/categories.json', {
+        signal: query?.signal,
+      });
       const categories = mapCategories(payload);
       cache.set(CATEGORIES_CACHE_KEY, categories);
       return categories;

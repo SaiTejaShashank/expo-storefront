@@ -48,6 +48,18 @@ describe('catalog slice', () => {
     expect(selectCategories(store.getState())).toEqual([]);
   });
 
+  it('passes the thunk abort signal into getCategories', async () => {
+    const getCategories = jest.fn(async ({ signal }: { signal?: AbortSignal } = {}) => {
+      expect(signal).toBeInstanceOf(AbortSignal);
+      return [{ id: 'men', label: 'MEN' }];
+    });
+    const store = createAppStore(createContainer({ getCategories }));
+
+    await store.dispatch(fetchCategories());
+
+    expect(getCategories).toHaveBeenCalledTimes(1);
+  });
+
   it('returns to idle when the first categories request is aborted', async () => {
     const store = createAppStore(
       createContainer({

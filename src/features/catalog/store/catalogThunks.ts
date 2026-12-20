@@ -9,4 +9,4 @@ export const fetchCategories = createAsyncThunk<
   Category[],
   void,
   { extra: Container; state: RootState }
->('catalog/fetchCategories', async (_arg, { extra }) => extra.getCategories());
+>('catalog/fetchCategories', async (_arg, { extra, signal }) => extra.getCategories({ signal }));

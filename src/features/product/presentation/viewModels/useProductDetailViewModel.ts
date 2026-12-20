@@ -147,7 +147,11 @@ export function useProductDetailViewModel({ productId, preview }: ProductDetailV
   }, [loadDetail]);
 
   useEffect(() => {
-    void dispatch(fetchCategories());
+    const request = dispatch(fetchCategories());
+
+    return () => {
+      request.abort();
+    };
   }, [dispatch]);
 
   const categoryTabs = useMemo(() => {

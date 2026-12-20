@@ -12,8 +12,9 @@ function fakeClient(handler: ApiClient['get']): ApiClient {
 
 describe('remote catalog data source', () => {
   it('loads categories from the static JSON path', async () => {
-    const get = jest.fn(async (path: string) => {
+    const get = jest.fn(async (path: string, options?: { signal?: AbortSignal }) => {
       expect(path).toBe('/v1/categories.json');
+      expect(options).toEqual({ signal: undefined });
       return categoriesFixture;
     });
     const source = createRemoteCatalogDataSource(fakeClient(get as ApiClient['get']));
@@ -35,5 +36,16 @@ describe('remote catalog data source', () => {
     now = 1_000 + 3_600_000;
     await source.getCategories();
     expect(get).toHaveBeenCalledTimes(2);
+  });
+
+  it('forwards the abort signal to the API client', async () => {
+    const controller = new AbortController();
+    const get = jest.fn(async (_path: string, options?: { signal?: AbortSignal }) => {
+      expect(options?.signal).toBe(controller.signal);
+      return categoriesFixture;
+    });
+    const source = createRemoteCatalogDataSource(fakeClient(get as ApiClient['get']));
+
+    await source.getCategories({ signal: controller.signal });
   });
 });
