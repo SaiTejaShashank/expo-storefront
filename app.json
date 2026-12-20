@@ -2,7 +2,7 @@
   "expo": {
     "name": "expo-storefront",
     "slug": "expo-storefront",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "expostorefront",
@@ -11,6 +11,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.storefront.app.dev",
+      "buildNumber": "1",
       "infoPlist": {
         "CFBundleLocalizations": ["en", "hi"]
       }
@@ -25,6 +26,7 @@
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "package": "com.storefront.app.dev",
+      "versionCode": 1,
       "allowBackup": false
     },
     "web": {
@@ -86,7 +88,7 @@
     },
     "owner": "saitejashashank",
     "runtimeVersion": {
-      "policy": "fingerprint"
+      "policy": "nativeVersion"
     },
     "updates": {
       "url": "https://u.expo.dev/aa46897c-a689-4d55-9493-f9bd211edade"

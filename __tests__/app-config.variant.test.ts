@@ -10,6 +10,8 @@ function readExpoConfig(variant: string) {
   return JSON.parse(output) as {
     name: string;
     scheme: string;
+    version?: string;
+    runtimeVersion?: { policy?: string };
     ios?: { bundleIdentifier?: string; googleServicesFile?: string };
     android?: { package?: string; googleServicesFile?: string };
   };
@@ -31,6 +33,13 @@ describe('APP_VARIANT config', () => {
       expect(config.android?.package).toBe(identifier);
     },
   );
+
+  it('uses nativeVersion so a version bump isolates previously published updates', () => {
+    const config = readExpoConfig('preview');
+
+    expect(config.version).toBe('1.0.1');
+    expect(config.runtimeVersion?.policy).toBe('nativeVersion');
+  });
 
   it('attaches Firebase files only when they match the variant identifier', () => {
     const development = readExpoConfig('development');

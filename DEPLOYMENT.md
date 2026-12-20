@@ -2,7 +2,7 @@
 
 EAS Build and EAS Update for Expo Storefront. Use `npx eas-cli@latest` for every EAS command.
 
-The EAS project is `@saitejashashank/expo-storefront` (`aa46897c-a689-4d55-9493-f9bd211edade`). Runtime version policy is `fingerprint`, so an update only reaches a binary whose native layer matches.
+The EAS project is `@saitejashashank/expo-storefront` (`aa46897c-a689-4d55-9493-f9bd211edade`). Runtime version policy is `nativeVersion`, so an update only reaches a binary whose `version` and build number match. The current runtime is `1.0.1(1)`.
 
 Icon and splash changes are native. Verify them on a preview or production build, not Expo Go or a development client.
 
@@ -23,7 +23,7 @@ npx eas-cli@latest whoami
 | `preview`     | `preview`     | `api`                     | `https://illustrious-dusk-3ad267.netlify.app` | defaults / console / console |
 | `production`  | `production`  | `api`                     | `https://illustrious-dusk-3ad267.netlify.app` | defaults / console / console |
 
-Firebase Remote Config, Analytics, and Crashlytics stay off until native config files are added. Setup steps are in [docs/FIREBASE.md](docs/FIREBASE.md).
+Firebase Remote Config, Analytics, and Crashlytics stay off until native config files are added. Local files stay gitignored. EAS builds read secret file variables `GOOGLE_SERVICES_JSON` and `GOOGLE_SERVICE_INFO_PLIST`. Setup steps are in [docs/FIREBASE.md](docs/FIREBASE.md).
 
 Create or update a variable:
 
@@ -63,7 +63,7 @@ Install the APK, open Account › App info, and confirm the update source is **E
 
 ## OTA verification
 
-Publish the update only after the preview APK that contains the current icon, splash, and native config is installed. A fingerprint change requires a new binary.
+Publish the update only after the preview APK that contains the current icon, splash, and native config is installed. A `version`, `buildNumber`, or `versionCode` change requires a new binary.
 
 1. Build and install the preview APK. Account › App info shows **Embedded**.
 2. Change a visible string, for example `pdp.addToBag` in `src/core/i18n/locales/en.json`.

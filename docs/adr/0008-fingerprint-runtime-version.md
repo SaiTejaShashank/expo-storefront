@@ -1,6 +1,6 @@
 # ADR 0008: Fingerprint runtime version
 
-- Status: accepted
+- Status: superseded
 - Date: 2026-12-20
 
 ## Context
@@ -14,3 +14,5 @@ Set `runtimeVersion.policy` to `fingerprint`. Expo hashes the native runtime so 
 ## Consequences
 
 Changing native config, the app icon, or the splash screen requires a new store or preview build before the next OTA. JavaScript-only changes, such as copy, can still ship with `eas update`.
+
+Superseded by [ADR 0009](0009-native-version-runtime.md).
