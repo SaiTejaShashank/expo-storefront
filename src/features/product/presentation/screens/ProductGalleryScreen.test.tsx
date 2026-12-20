@@ -1,5 +1,7 @@
 import { userEvent, waitFor } from '@testing-library/react-native';
 
+import { createContainer } from '@/app-di/container';
+
 import { renderWithProviders } from '../test/renderWithProviders';
 import { ProductGalleryScreen } from './ProductGalleryScreen';
 
@@ -33,5 +35,27 @@ describe('ProductGalleryScreen', () => {
     await user.press(view.getByRole('button', { name: 'Close' }));
 
     expect(mockBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('aborts the product request when the gallery unmounts', async () => {
+    const getProductDetail = jest.fn(
+      (_id: string, query?: { signal?: AbortSignal }) =>
+        new Promise<never>(() => {
+          query?.signal?.addEventListener('abort', () => undefined);
+        }),
+    );
+    const view = await renderWithProviders(<ProductGalleryScreen productId="tiger-tee-red" />, {
+      container: createContainer({ getProductDetail }),
+    });
+
+    expect(getProductDetail).toHaveBeenCalledWith(
+      'tiger-tee-red',
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
+
+    const signal = getProductDetail.mock.calls[0]?.[1]?.signal;
+    await view.unmount();
+
+    expect(signal?.aborted).toBe(true);
   });
 });

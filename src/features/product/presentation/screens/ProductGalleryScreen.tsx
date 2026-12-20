@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { useRouter } from 'expo-router';
 
 import { useContainer } from '@/app-di/ContainerProvider';
+import { isAppError } from '@/core/errors/appError';
 import { Image, Pressable, Text, makeStyles, useTheme } from '@ds';
 
 import type { ProductImage } from '../../domain/models';
@@ -63,9 +64,22 @@ export function ProductGalleryScreen({ productId }: ProductGalleryScreenProps) {
   const savedY = useSharedValue(0);
 
   useEffect(() => {
-    void container.getProductDetail(productId).then((product) => {
-      setImage(product.image);
-    });
+    const controller = new AbortController();
+
+    void container
+      .getProductDetail(productId, { signal: controller.signal })
+      .then((product) => {
+        setImage(product.image);
+      })
+      .catch((error: unknown) => {
+        if (isAppError(error) && error.code === 'cancelled') {
+          return;
+        }
+      });
+
+    return () => {
+      controller.abort();
+    };
   }, [container, productId]);
 
   useEffect(() => {
