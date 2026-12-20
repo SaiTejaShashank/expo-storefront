@@ -1,24 +1,34 @@
 # Expo Storefront
 
-Expo / React Native shopping app for the interview assignment. The app is built in step branches, starting from this foundation.
+Expo / React Native shopping app for the interview assignment. Final code is on `bugfixes`.
 
-## Quick start
+Expo Go is not supported. The app uses native modules (`expo-dev-client`, MMKV, React Native Firebase).
 
-This project uses native modules (`expo-dev-client`, MMKV), so **Expo Go is not supported**.
+## Setup after clone
+
+Requirements: Node 20.19+, npm, and Xcode and/or Android Studio.
 
 ```bash
+git clone <repository-url>
+cd expo-storefront
+git checkout bugfixes
 npm install
 cp .env.example .env
-cp google-services.json.example google-services.json
-cp GoogleService-Info.plist.example GoogleService-Info.plist
 npx expo run:android
 # or
 npx expo run:ios
 ```
 
-Replace the copied Firebase files with the downloads from the Firebase console before enabling the Firebase env switches. Details are in [docs/FIREBASE.md](docs/FIREBASE.md).
+After the development build is installed, start Metro with `npx expo start`. Rebuild after native dependency, `app.json`, or `app.config.ts` changes.
 
-After the development build is installed, start Metro with `npx expo start`. Rebuild the native app after adding a library with native code or changing `app.json` / `app.config.ts`.
+Firebase is optional for the first run. Keep the `.env.example` defaults (`defaults` / `console`) until you add real Firebase files. Setup is in [docs/FIREBASE.md](docs/FIREBASE.md).
+
+```bash
+cp google-services.json.example google-services.json
+cp GoogleService-Info.plist.example GoogleService-Info.plist
+```
+
+Replace those copies with Firebase Console downloads before switching the Firebase env values.
 
 ## Scripts
 
@@ -30,23 +40,31 @@ After the development build is installed, start Metro with `npx expo start`. Reb
 | `npm run lint`          | ESLint                                          |
 | `npm run typecheck`     | `tsc --noEmit`                                  |
 | `npm test`              | Jest                                            |
-| `npm run test:coverage` | Jest with coverage thresholds and HTML report   |
+| `npm run test:coverage` | Jest with coverage thresholds                   |
 | `npm run verify`        | lint + typecheck + test                         |
 
-## Environment and variants
+## Environment
 
-Copy `.env.example` to `.env`.
+Copy `.env.example` to `.env`. Every supported variable is listed there.
 
-| Variable                           | Values                                     | Purpose                             |
-| ---------------------------------- | ------------------------------------------ | ----------------------------------- |
-| `EXPO_PUBLIC_API_BASE_URL`         | URL                                        | Static JSON API host                |
-| `EXPO_PUBLIC_DATA_SOURCE`          | `mock` \| `api`                            | Fixture data or the remote API      |
-| `EXPO_PUBLIC_REMOTE_CONFIG_SOURCE` | `defaults` \| `firebase`                   | Bundled layout defaults or Firebase |
-| `EXPO_PUBLIC_ANALYTICS_SINK`       | `console` \| `firebase`                    | Console logs or Firebase Analytics  |
-| `EXPO_PUBLIC_CRASH_SINK`           | `console` \| `firebase`                    | Console logs or Crashlytics         |
-| `APP_VARIANT`                      | `development` \| `preview` \| `production` | App name, bundle id, and URL scheme |
+| Variable                           | Values                                     | Purpose                                  |
+| ---------------------------------- | ------------------------------------------ | ---------------------------------------- |
+| `EXPO_PUBLIC_API_BASE_URL`         | URL                                        | Hosted catalog API                       |
+| `EXPO_PUBLIC_DATA_SOURCE`          | `mock` \| `api`                            | Fixtures or the remote API               |
+| `EXPO_PUBLIC_REMOTE_CONFIG_SOURCE` | `defaults` \| `firebase`                   | Bundled layout or Firebase Remote Config |
+| `EXPO_PUBLIC_ANALYTICS_SINK`       | `console` \| `firebase`                    | Console logs or Firebase Analytics       |
+| `EXPO_PUBLIC_CRASH_SINK`           | `console` \| `firebase`                    | Console logs or Crashlytics              |
+| `APP_VARIANT`                      | `development` \| `preview` \| `production` | App name, identifier, and scheme         |
 
-`APP_VARIANT` lets the three builds install side by side:
+To run against the hosted API, set `EXPO_PUBLIC_DATA_SOURCE=api`. Tests stay on `mock`.
+
+The app opens on Shop. Account is the second tab. Search opens above the tabs. Product detail is a hidden tab route, so the tab bar stays visible.
+
+Deep links on a development build:
+
+- `storefront-dev://product/<id>`
+- `storefront-dev://search`
+- `storefront-dev://account`
 
 | Variant     | Name                 | Identifier                   | Scheme               |
 | ----------- | -------------------- | ---------------------------- | -------------------- |
@@ -54,68 +72,92 @@ Copy `.env.example` to `.env`.
 | preview     | Storefront (Preview) | `com.storefront.app.preview` | `storefront-preview` |
 | production  | Storefront           | `com.storefront.app`         | `storefront`         |
 
-To run locally against the hosted API, set `EXPO_PUBLIC_DATA_SOURCE=api` and keep `EXPO_PUBLIC_API_BASE_URL=https://illustrious-dusk-3ad267.netlify.app`. Tests stay on `mock`. Firebase stays off until you follow [docs/FIREBASE.md](docs/FIREBASE.md).
+## Backend
 
-## EAS builds and updates
+The catalog API is already deployed. No backend setup is required.
 
-Build profiles live in [`eas.json`](eas.json). Preview and production use EAS environment variables, the hosted catalog API, and EAS Update channels. Full commands, env setup, and OTA proof steps are in [DEPLOYMENT.md](DEPLOYMENT.md).
+- Base URL: `https://illustrious-dusk-3ad267.netlify.app`
+- Example: `https://illustrious-dusk-3ad267.netlify.app/v1/products/featured.json`
+- Contract: [docs/API_CONTRACT.md](docs/API_CONTRACT.md)
 
-```bash
-npx eas-cli@latest build -p android --profile preview
-```
+The account screen calls the public [Rick and Morty character API](https://rickandmortyapi.com/documentation/#get-a-single-character).
 
-APK: _placeholder until the preview build exists._
+## Branches
 
-OTA proof: install the preview APK, confirm Account › App info shows **Embedded**, publish an update to the `preview` channel, then relaunch twice. Screenshots belong in [DEPLOYMENT.md](DEPLOYMENT.md).
+Each assignment step is on its own branch. `bugfixes` has the final app.
 
-The custom icon and splash screen are native assets. Check them on a preview or production build, not Expo Go or the development client.
+| Branch                    | Step       | What landed                                            |
+| ------------------------- | ---------- | ------------------------------------------------------ |
+| `step-0/foundation`       | Foundation | TypeScript, lint, tests, env, MMKV, i18n, API contract |
+| `step-1/pdp`              | Step 1     | Product detail from the shared layout                  |
+| `step-1/search`           | Step 1     | Search screen, category chips, header search           |
+| `step-2/state-management` | Step 2     | Redux Toolkit store, bag, catalog, search, config      |
+| `step-3/remote-data`      | Step 3     | Remote JSON API, cache policy, A/B add-to-bag          |
+| `step-4/account-screen`   | Step 4     | Account tab, Rick and Morty profile, lazy route        |
+| `step-5/testing`          | Step 5     | Test plan, coverage gates, CI                          |
+| `step-6/eas-build-update` | Step 6     | EAS Build profiles, EAS Update, release hardening      |
+| `bugfixes`                | Final      | PDP, Firebase, OTA, and iOS build fixes                |
 
-### iOS
+`step-1/ds` holds the design-system work used by Step 1.
 
-No iOS binary is shipped (no Apple developer account on our side). A reviewer can run:
+## Features
 
-```bash
-npx eas-cli@latest build -p ios --profile preview-ios-simulator
-```
+1. Category tabs and product sections are configurable from remote config.
+2. Similar products and search results use FlashList, with cursor pagination on similar items.
+3. Add to bag has A/B variants (`inline` and `sticky`) from remote config.
+4. EAS Update can ship JavaScript changes to a matching binary.
+5. Android and iOS builds run through Expo / EAS.
+6. The Account screen is lazy loaded.
+7. Data sources, repositories, and env switches keep the app ready for another store or API.
+8. Theme: system, light, and dark.
+9. Language: English and Hindi.
+10. Analytics and crash reporting, with console or Firebase sinks.
+11. Accessibility pass is still pending and will be added and verified next.
+12. Product images use width-based CDN URLs and on-device caching.
 
-or `npx expo run:ios` with Xcode.
+## Decisions
 
-## Docs
+- **Account cache.** The last profile is stored in MMKV so Account can paint immediately, then refresh from the network.
+- **Startup.** The featured product and remote-config snapshot are stored locally. Cold start paints that data first, then refreshes in the background.
+- **Product price.** Product detail always refetches. Price changes often, so a cached PDP is shown only while the new payload loads.
+- **State.** Redux Toolkit holds screen and bag state. RTK Query is not used, so each resource keeps an explicit cache policy.
+- **Remote config.** Layout defaults ship in the app. Firebase can override them after native files are present. See [docs/FIREBASE.md](docs/FIREBASE.md).
 
-- [DEPLOYMENT.md](DEPLOYMENT.md) — EAS Build, env vars, APK, OTA, iOS handoff
-- [docs/FIREBASE.md](docs/FIREBASE.md) — optional Remote Config, Analytics, and Crashlytics
-- [docs/SECURITY.md](docs/SECURITY.md) — release hardening done vs roadmap
-- [docs/ROADMAP.md](docs/ROADMAP.md) — remaining out-of-scope items
-
-## Architecture
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the ADRs in [docs/adr](docs/adr).
-
-The API contract is in [docs/API_CONTRACT.md](docs/API_CONTRACT.md). Step 0 ships DTO types and fixtures copied from the deployed backend so later screens can run without the network.
-
-## Navigation
-
-The app uses a Shop | Account tab bar. Shop is the featured product screen. Account is the logged-in profile. Search and product routes stay on the root stack so they can open above the tabs.
-
-The Account route is lazy: `React.lazy` + `Suspense` shows the account skeleton first, and Metro loads that screen's bundle when the Account tab is opened.
-
-Deep link: `storefront://account` (development builds use the variant scheme, for example `storefront-dev://account`).
+More rationale is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/adr](docs/adr).
 
 ## Testing
 
-Unit tests cover domain, data, store, and core. Functional tests are screen integration tests: real store, real ViewModel, mock data source, driven by user actions. Scenarios are listed in [docs/TEST_PLAN.md](docs/TEST_PLAN.md).
+Unit tests cover domain, data, store, and core. Functional tests boot a screen with the real store, ViewModel, and mock data source. Scenarios are in [docs/TEST_PLAN.md](docs/TEST_PLAN.md).
 
 ```bash
 npm run verify
 npm run test:coverage
 ```
 
-Coverage gates 80% lines on `src/core`, and on each feature's `domain`, `data`, and `store` folders. The last local run reported **89.97% lines** (853/948) on that set. Open `coverage/index.html` after `npm run test:coverage`. GitHub Actions runs lint, typecheck, and coverage on pull requests and `main`, then uploads the `coverage` artifact.
+Coverage gates 80% lines on `src/core` and on each feature `domain`, `data`, and `store` folder. GitHub Actions runs lint, typecheck, and coverage on pull requests and `main`.
 
-There is no E2E suite. Maestro on EAS Workflows is the next layer and is listed in the test plan roadmap.
+## EAS builds and updates
 
-## Current status
+Profiles are in [`eas.json`](eas.json). Commands and OTA proof steps are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
-Step 0 (`step-0/foundation`) is the project skeleton: strict TypeScript, lint, tests, env, MMKV, i18n, image URL helper, and the API contract.
+```bash
+npx eas-cli@latest build -p android --profile preview
+```
 
-This branch (`step-6/eas-build-update`) adds EAS Build profiles, native-version runtime updates, Android release hardening, Storefront icon and splash assets, and deployment docs. The preview APK and OTA proof still need a confirmed EAS build and a device install.
+There is no Apple Developer account on this side, so no IPA is shipped. A reviewer can run `npx expo run:ios` or:
+
+```bash
+npx eas-cli@latest build -p ios --profile preview-ios-simulator
+```
+
+The next planned change is the accessibility pass, then an OTA update.
+
+## Docs
+
+- [DEPLOYMENT.md](DEPLOYMENT.md) — EAS Build, env vars, APK, OTA
+- [docs/FIREBASE.md](docs/FIREBASE.md) — Remote Config, Analytics, Crashlytics
+- [docs/API_CONTRACT.md](docs/API_CONTRACT.md) — hosted catalog API
+- [docs/TEST_PLAN.md](docs/TEST_PLAN.md) — unit and functional scenarios
+- [docs/SECURITY.md](docs/SECURITY.md) — release hardening
+- [docs/ROADMAP.md](docs/ROADMAP.md) — out of scope items
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — layers and rules
