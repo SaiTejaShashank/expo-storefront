@@ -1,4 +1,5 @@
 import { remoteConfigDefaults } from './defaults';
+import { mergeCategoryOrder, mergeSections } from './merge';
 import { remoteConfigSchema, sectionSchema, type RemoteConfig, type SectionConfig } from './schema';
 
 const SUPPORTED_SCHEMA_VERSION = 1;
@@ -19,11 +20,28 @@ export function parseRemoteConfig(input: unknown): RemoteConfig {
 
   return {
     ...parsed.data,
+    navigation: {
+      categories: {
+        order: mergeCategoryOrder(
+          remoteConfigDefaults.navigation.categories.order,
+          parsed.data.navigation.categories.order,
+        ),
+        hidden: parsed.data.navigation.categories.hidden,
+      },
+    },
     screens: {
-      pdp: { sections: parseSections(parsed.data.screens.pdp.sections) },
+      pdp: {
+        sections: mergeSections(
+          remoteConfigDefaults.screens.pdp.sections,
+          parseSections(parsed.data.screens.pdp.sections),
+        ),
+      },
       account: {
         profileId: parsed.data.screens.account.profileId,
-        sections: parseSections(parsed.data.screens.account.sections),
+        sections: mergeSections(
+          remoteConfigDefaults.screens.account.sections,
+          parseSections(parsed.data.screens.account.sections),
+        ),
       },
     },
   };

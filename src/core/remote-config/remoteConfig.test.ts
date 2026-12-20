@@ -44,6 +44,69 @@ describe('remote config', () => {
     expect(config.screens.pdp.sections.map((section) => section.id)).toEqual([
       'gallery',
       'summary',
+      'sizes',
+      'colors',
+      'addToBag',
+      'description',
+      'similar',
+    ]);
+  });
+
+  it('reorders sections by priority and keeps missing default keys', () => {
+    const config = parseRemoteConfig({
+      ...remoteConfigDefaults,
+      screens: {
+        ...remoteConfigDefaults.screens,
+        account: {
+          profileId: 1,
+          sections: [
+            { id: 'appInfo', type: 'account.appInfo', priority: 2 },
+            { id: 'profile', type: 'account.profile', priority: 1 },
+          ],
+        },
+        pdp: {
+          sections: [
+            { id: 'similar', type: 'pdp.similar', priority: 1 },
+            { id: 'gallery', type: 'pdp.gallery', priority: 2 },
+          ],
+        },
+      },
+    });
+
+    expect(config.screens.account.sections.map((section) => section.id)).toEqual([
+      'profile',
+      'appInfo',
+      'details',
+      'preferences',
+    ]);
+    expect(config.screens.pdp.sections.map((section) => section.id)).toEqual([
+      'similar',
+      'gallery',
+      'summary',
+      'sizes',
+      'colors',
+      'addToBag',
+      'description',
+    ]);
+  });
+
+  it('keeps remote category order and appends missing default ids', () => {
+    const config = parseRemoteConfig({
+      ...remoteConfigDefaults,
+      navigation: {
+        categories: {
+          order: ['women', 'men'],
+          hidden: [],
+        },
+      },
+    });
+
+    expect(config.navigation.categories.order).toEqual([
+      'women',
+      'men',
+      'kids',
+      'ftw',
+      'accessories',
     ]);
   });
 

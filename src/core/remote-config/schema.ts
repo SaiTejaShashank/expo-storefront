@@ -4,6 +4,7 @@ export const sectionSchema = z.object({
   id: z.string().min(1),
   type: z.string().min(1),
   enabled: z.boolean().optional(),
+  priority: z.number().optional(),
   props: z.record(z.string(), z.unknown()).optional(),
   experimentKey: z.string().optional(),
 });
