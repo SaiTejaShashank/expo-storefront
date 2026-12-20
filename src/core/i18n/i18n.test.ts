@@ -8,4 +8,10 @@ describe('i18n', () => {
   it('interpolates accessibility labels', () => {
     expect(i18n.t('a11y.sizeOutOfStock', { size: 'M' })).toBe('Size M, out of stock');
   });
+
+  it('returns Hindi copy after switching language', async () => {
+    await i18n.changeLanguage('hi');
+
+    expect(i18n.t('account.title')).toBe('मेरा खाता');
+  });
 });

@@ -1,0 +1,109 @@
+{
+  "common": {
+    "appName": "Storefront",
+    "retry": "फिर कोशिश करें",
+    "loading": "लोड हो रहा है",
+    "search": "खोजें"
+  },
+  "pdp": {
+    "logo": "LOGO",
+    "addToBag": "बैग में डालें",
+    "removeFromBag": "कार्ट से हटाएँ",
+    "selectSize": "साइज़ चुनें",
+    "addedToBag": "बैग में जोड़ दिया गया",
+    "removedFromBag": "कार्ट से हटा दिया गया",
+    "errorTitle": "यह प्रोडक्ट लोड नहीं हो सका",
+    "errorMessage": "अपना कनेक्शन जाँचें और फिर कोशिश करें.",
+    "notFoundTitle": "प्रोडक्ट अब उपलब्ध नहीं है",
+    "notFoundMessage": "यह प्रोडक्ट अब कैटलॉग में नहीं है.",
+    "description": "विवरण",
+    "seeMore": "और प्रोडक्ट देखें",
+    "showMore": "और दिखाएँ",
+    "showLess": "कम दिखाएँ",
+    "similarPageError": "और प्रोडक्ट लोड नहीं हो सके",
+    "availableSizes": "उपलब्ध साइज़",
+    "colors": "रंग",
+    "priceRefreshing": "कीमत अपडेट हो रही है"
+  },
+  "search": {
+    "placeholder": "खोजें",
+    "idleHint": "नाम या ब्रांड से प्रोडक्ट खोजें.",
+    "empty": "कोई प्रोडक्ट नहीं मिला",
+    "emptyQuery": "“{{q}}” के लिए कोई परिणाम नहीं",
+    "emptyMessage": "कोई दूसरा शब्द आज़माएँ.",
+    "results_one": "{{count}} परिणाम",
+    "results_other": "{{count}} परिणाम",
+    "errorTitle": "खोज परिणाम लोड नहीं हो सके",
+    "errorMessage": "अपना कनेक्शन जाँचें और फिर कोशिश करें.",
+    "pageError": "और प्रोडक्ट लोड नहीं हो सके"
+  },
+  "account": {
+    "title": "मेरा खाता",
+    "profilePhoto": "{{name}} की प्रोफ़ाइल फ़ोटो",
+    "status": {
+      "alive": "जीवित",
+      "dead": "मृत",
+      "unknown": "अज्ञात"
+    },
+    "statusLabel": "स्थिति {{status}}",
+    "species": "प्रजाति",
+    "detailsTitle": "विवरण",
+    "gender": "लिंग",
+    "origin": "मूल स्थान",
+    "location": "वर्तमान स्थान",
+    "episodes_one": "{{count}} एपिसोड",
+    "episodes_other": "{{count}} एपिसोड",
+    "episodesLabel": "एपिसोड",
+    "genderValue": {
+      "female": "महिला",
+      "male": "पुरुष",
+      "genderless": "लिंगहीन",
+      "unknown": "अज्ञात"
+    },
+    "unknownValue": "अज्ञात",
+    "preferencesTitle": "प्राथमिकताएँ",
+    "themeLabel": "थीम",
+    "theme": {
+      "system": "सिस्टम",
+      "light": "लाइट",
+      "dark": "डार्क"
+    },
+    "languageLabel": "भाषा",
+    "language": {
+      "en": "English",
+      "hi": "हिन्दी"
+    },
+    "appInfoTitle": "ऐप जानकारी",
+    "appVersion": "ऐप वर्शन",
+    "buildVariant": "बिल्ड वेरिएंट",
+    "configVersion": "कॉन्फ़िग वर्शन",
+    "updateId": "EAS अपडेट id",
+    "channel": "चैनल",
+    "embedded": "एम्बेडेड",
+    "errorTitle": "यह प्रोफ़ाइल लोड नहीं हो सकी",
+    "errorMessage": "अपना कनेक्शन जाँचें और फिर कोशिश करें.",
+    "notFoundTitle": "प्रोफ़ाइल नहीं मिली",
+    "notFoundMessage": "वह कैरेक्टर डायरेक्टरी में नहीं है."
+  },
+  "nav": {
+    "notFoundTitle": "पेज नहीं मिला",
+    "notFoundMessage": "वह स्क्रीन मौजूद नहीं है.",
+    "shop": "शॉप",
+    "account": "खाता"
+  },
+  "a11y": {
+    "logo": "स्टोर लोगो",
+    "home": "होम",
+    "search": "प्रोडक्ट खोजें",
+    "back": "वापस",
+    "size": "साइज़ {{size}}",
+    "sizeOutOfStock": "साइज़ {{size}}, स्टॉक में नहीं",
+    "colour": "रंग {{name}}",
+    "openImage": "इमेज पूरी स्क्रीन पर खोलें",
+    "close": "बंद करें",
+    "shop": "शॉप",
+    "account": "खाता",
+    "cart": "कार्ट, {{count}} आइटम",
+    "detailPair": "{{label}}, {{value}}"
+  }
+}

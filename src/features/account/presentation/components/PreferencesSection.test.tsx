@@ -29,4 +29,14 @@ describe('PreferencesSection', () => {
     expect(view.getByRole('radio', { name: 'Dark' })).toBeSelected();
     expect(view.getByTestId('theme-id')).toHaveTextContent('dark');
   });
+
+  it('switches account copy to Hindi', async () => {
+    const view = await renderWithProviders(<PreferencesSection />);
+    const user = userEvent.setup();
+
+    await user.press(view.getByRole('radio', { name: 'हिन्दी' }));
+
+    expect(view.getByText('प्राथमिकताएँ')).toBeTruthy();
+    expect(view.getByRole('radio', { name: 'हिन्दी' })).toBeSelected();
+  });
 });

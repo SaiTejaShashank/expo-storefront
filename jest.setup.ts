@@ -1,5 +1,6 @@
 import '@testing-library/react-native';
 
+import i18n from '@/core/i18n';
 import { clearAll } from '@/core/storage/kv';
 import { store } from '@/core/store/store';
 import { clearAccountCaches } from '@/features/account/data/repository';
@@ -20,4 +21,5 @@ afterEach(() => {
   clearProductCaches();
   clearAccountCaches();
   store.dispatch(resetAccount());
+  void i18n.changeLanguage('en');
 });

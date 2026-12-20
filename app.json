@@ -12,7 +12,7 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.storefront.app.dev",
       "infoPlist": {
-        "CFBundleLocalizations": ["en"]
+        "CFBundleLocalizations": ["en", "hi"]
       }
     },
     "android": {
@@ -36,7 +36,7 @@
       [
         "expo-localization",
         {
-          "supportedLocales": ["en"]
+          "supportedLocales": ["en", "hi"]
         }
       ],
       [

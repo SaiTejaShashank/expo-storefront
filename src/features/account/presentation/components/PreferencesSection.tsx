@@ -1,7 +1,8 @@
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import type { ThemePreference } from '@/core/preferences/appearance';
+import { setAppLanguage, SUPPORTED_LANGUAGES } from '@/core/i18n';
+import type { AppLanguage, ThemePreference } from '@/core/preferences/appearance';
 import { Pressable, SectionTitle, Text, makeStyles, useThemePreference } from '@ds';
 
 const THEME_OPTIONS: ThemePreference[] = ['system', 'light', 'dark'];
@@ -38,10 +39,50 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
+function PreferenceRadios<T extends string>({
+  options,
+  selected,
+  labelFor,
+  onSelect,
+}: {
+  options: readonly T[];
+  selected: T;
+  labelFor: (option: T) => string;
+  onSelect: (option: T) => void;
+}) {
+  const styles = useStyles();
+
+  return (
+    <>
+      {options.map((option) => {
+        const isSelected = selected === option;
+        const label = labelFor(option);
+
+        return (
+          <Pressable
+            key={option}
+            accessibilityRole="radio"
+            accessibilityLabel={label}
+            accessibilityState={{ selected: isSelected }}
+            onPress={() => onSelect(option)}
+            style={styles.option}
+          >
+            <View style={[styles.radio, isSelected ? styles.radioSelected : null]}>
+              {isSelected ? <View style={styles.radioDot} /> : null}
+            </View>
+            <Text variant="body">{label}</Text>
+          </Pressable>
+        );
+      })}
+    </>
+  );
+}
+
 export function PreferencesSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const styles = useStyles();
   const { preference, setPreference } = useThemePreference();
+  const language: AppLanguage = i18n.language === 'hi' ? 'hi' : 'en';
 
   return (
     <View style={styles.wrap}>
@@ -49,26 +90,23 @@ export function PreferencesSection() {
       <Text variant="label" color="textSecondary">
         {t('account.themeLabel')}
       </Text>
-      {THEME_OPTIONS.map((option) => {
-        const selected = preference === option;
-        const label = t(`account.theme.${option}`);
-
-        return (
-          <Pressable
-            key={option}
-            accessibilityRole="radio"
-            accessibilityLabel={label}
-            accessibilityState={{ selected }}
-            onPress={() => setPreference(option)}
-            style={styles.option}
-          >
-            <View style={[styles.radio, selected ? styles.radioSelected : null]}>
-              {selected ? <View style={styles.radioDot} /> : null}
-            </View>
-            <Text variant="body">{label}</Text>
-          </Pressable>
-        );
-      })}
+      <PreferenceRadios
+        options={THEME_OPTIONS}
+        selected={preference}
+        labelFor={(option) => t(`account.theme.${option}`)}
+        onSelect={setPreference}
+      />
+      <Text variant="label" color="textSecondary">
+        {t('account.languageLabel')}
+      </Text>
+      <PreferenceRadios
+        options={SUPPORTED_LANGUAGES}
+        selected={language}
+        labelFor={(option) => t(`account.language.${option}`)}
+        onSelect={(option) => {
+          void setAppLanguage(option);
+        }}
+      />
     </View>
   );
 }

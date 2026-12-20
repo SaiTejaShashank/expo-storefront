@@ -1,6 +1,11 @@
 import { clearAll } from '@/core/storage/kv';
 
-import { readThemePreference, writeThemePreference } from './appearance';
+import {
+  readAppLanguage,
+  readThemePreference,
+  writeAppLanguage,
+  writeThemePreference,
+} from './appearance';
 
 describe('theme preference storage', () => {
   afterEach(() => {
@@ -15,5 +20,11 @@ describe('theme preference storage', () => {
     writeThemePreference('dark');
 
     expect(readThemePreference()).toBe('dark');
+  });
+
+  it('round-trips a stored language', () => {
+    writeAppLanguage('hi');
+
+    expect(readAppLanguage()).toBe('hi');
   });
 });
