@@ -57,7 +57,9 @@ Preview and production builds load the hosted catalog. Account uses the Rick and
 npx eas-cli@latest build -p android --profile preview
 ```
 
-APK link / QR: _placeholder until the preview build exists._
+APK: https://expo.dev/artifacts/eas/1QNR89rGfsr_WHg5jQgO1ahiPrqrAgvGHS5Wwh-wGU8.apk
+
+Build: https://expo.dev/accounts/saitejashashank/projects/expo-storefront/builds/be2cb2a4-f72a-4ea2-b12d-4f95d78064a6
 
 Install the APK, open Account › App info, and confirm the update source is **Embedded**.
 
@@ -76,9 +78,11 @@ npx eas-cli@latest update --channel preview --message "Update add-to-bag copy" -
 4. Force-close and relaunch the app twice. The new copy should appear, and Account › App info should show the new update id.
 5. Revert the copy change after screenshots unless the owner wants to keep it.
 
-Before screenshot: _placeholder — Embedded launch, original add-to-bag copy._
+Current preview OTA: https://expo.dev/accounts/saitejashashank/projects/expo-storefront/updates/41ec5033-520e-4863-8548-b4e92ee69294
 
-After screenshot: _placeholder — relaunch after OTA, new copy and update id._
+Android update id: `01a2932a-aced-73c5-a3aa-3129b0c85840`
+
+Embedded copy: **Add to bag**. After relaunch: **Add to bag (updated via OTA)**.
 
 ## iOS
 
