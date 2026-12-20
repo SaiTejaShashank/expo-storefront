@@ -35,7 +35,7 @@ yarn-error.*
 .env.*
 !.env.example
 
-# Firebase native config (added locally after creating a Firebase project)
+# Firebase client config (contains project API keys — use *.example templates)
 google-services.json
 GoogleService-Info.plist
 

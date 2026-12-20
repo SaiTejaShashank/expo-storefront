@@ -1,6 +1,6 @@
 # Firebase setup
 
-The app boots from the last stored remote-config snapshot, or bundled defaults when storage is empty, and from console analytics/crash logging. Firebase is optional and stays off until you add native config files and flip the env switches. The same boot path is used for local runs, development builds, preview builds, and production builds.
+The app boots from the last stored remote-config snapshot, or bundled defaults when storage is empty, and from console analytics/crash logging. Firebase is optional and stays off until native config files are present and the env switches are flipped. The same boot path is used for local runs, development builds, preview builds, and production builds.
 
 React Native Firebase is used, not the Firebase JS SDK. Analytics and Crashlytics need a development build. Expo Go is not supported.
 
@@ -18,15 +18,24 @@ EXPO_PUBLIC_CRASH_SINK=console
 
 Start Metro with `npx expo start`. The store reads local defaults immediately. No Firebase fetch runs.
 
-## 2. Create a Firebase project
+## 2. Local development files
+
+Firebase client files contain project API keys and stay out of git.
 
 1. Open the [Firebase console](https://console.firebase.google.com/) and create a project.
 2. Add an Android app whose package name matches the variant you run, for example `com.storefront.app.dev`.
 3. Add an iOS app whose bundle id matches the same variant.
 4. Download `google-services.json` and `GoogleService-Info.plist`.
-5. Place both files in the project root. They are gitignored.
+5. Copy the example templates, then replace them with the Console downloads:
 
-Package names and bundle ids for each variant are listed in the README.
+```bash
+cp google-services.json.example google-services.json
+cp GoogleService-Info.plist.example GoogleService-Info.plist
+```
+
+Place both files in the project root. They are gitignored. Package names and bundle ids for each variant are listed in the README.
+
+`app.config.ts` adds the React Native Firebase plugins only when a config file is present **and** its package name or bundle id matches the current `APP_VARIANT`. A development file for `com.storefront.app.dev` does not attach to a preview or production build.
 
 ## 3. Enable Remote Config
 
@@ -40,7 +49,7 @@ This project sets `minimumFetchIntervalMillis` to `0` on every build so a publis
 
 ## 4. Rebuild the native app
 
-`app.config.ts` adds the React Native Firebase plugins only when at least one of the native config files is present. After the files are in place:
+After the files are in place:
 
 ```bash
 npx expo prebuild --clean
@@ -49,11 +58,22 @@ npx expo run:android
 npx expo run:ios
 ```
 
-EAS Build also needs the files in the project that you upload, or an equivalent secret file workflow. Rebuild after adding the files. An older development client will not contain the Firebase native modules.
+Rebuild after adding the files. An older development client will not contain the Firebase native modules.
 
 iOS uses dynamic frameworks because React Native Firebase resolves the Apple SDK with Swift Package Manager.
 
-## 5. Switch the adapters
+## 5. EAS Build files
+
+Gitignored files are not uploaded to EAS. Store the same files as secret file variables on the `development`, `preview`, and `production` environments:
+
+```bash
+npx eas-cli@latest env:set --name GOOGLE_SERVICES_JSON --type file --value ./google-services.json --environment development --environment preview --environment production --visibility secret --scope project
+npx eas-cli@latest env:set --name GOOGLE_SERVICE_INFO_PLIST --type file --value ./GoogleService-Info.plist --environment development --environment preview --environment production --visibility secret --scope project
+```
+
+During a cloud build, `eas-build-pre-install` copies those files into the project root before prebuild. Preview and production still need Firebase apps registered for `com.storefront.app.preview` and `com.storefront.app`. After those Console apps exist, download the new files and run the `env:set` commands again.
+
+## 6. Switch the adapters
 
 After a successful native rebuild:
 
@@ -75,4 +95,4 @@ If a Firebase call fails, remote config stays on the stored snapshot, or bundled
 | `EXPO_PUBLIC_ANALYTICS_SINK`       | `console` \| `firebase`  | `console`  |
 | `EXPO_PUBLIC_CRASH_SINK`           | `console` \| `firebase`  | `console`  |
 
-EAS profiles currently keep the defaults. Set the Firebase values on a profile only after that profile's native build includes the config files.
+EAS profiles currently keep the defaults. Set the Firebase values on a profile only after that profile's native build includes matching config files.

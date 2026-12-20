@@ -9,10 +9,14 @@ This project uses native modules (`expo-dev-client`, MMKV), so **Expo Go is not 
 ```bash
 npm install
 cp .env.example .env
+cp google-services.json.example google-services.json
+cp GoogleService-Info.plist.example GoogleService-Info.plist
 npx expo run:android
 # or
 npx expo run:ios
 ```
+
+Replace the copied Firebase files with the downloads from the Firebase console before enabling the Firebase env switches. Details are in [docs/FIREBASE.md](docs/FIREBASE.md).
 
 After the development build is installed, start Metro with `npx expo start`. Rebuild the native app after adding a library with native code or changing `app.json` / `app.config.ts`.
 
@@ -114,4 +118,4 @@ There is no E2E suite. Maestro on EAS Workflows is the next layer and is listed 
 
 Step 0 (`step-0/foundation`) is the project skeleton: strict TypeScript, lint, tests, env, MMKV, i18n, image URL helper, and the API contract.
 
-This branch (`step-6/eas-build-update`) adds EAS Build profiles, fingerprint runtime updates, Android release hardening, Storefront icon and splash assets, and deployment docs. The preview APK and OTA proof still need a confirmed EAS build and a device install.
+This branch (`step-6/eas-build-update`) adds EAS Build profiles, native-version runtime updates, Android release hardening, Storefront icon and splash assets, and deployment docs. The preview APK and OTA proof still need a confirmed EAS build and a device install.

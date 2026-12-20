@@ -6,6 +6,7 @@
 - **Resource shrinking.** `enableShrinkResourcesInReleaseBuilds` removes unused Android resources from release builds.
 - **Hermes bytecode.** Hermes is the default engine. Release JS ships as bytecode.
 - **No secrets in the bundle.** The app uses public `EXPO_PUBLIC_*` values only. There are no API keys or tokens in source.
+- **Firebase files stay out of git.** `google-services.json` and `GoogleService-Info.plist` are gitignored. Local copies come from the `*.example` templates. EAS builds read the same files from secret environment variables.
 - **HTTPS only.** `usesCleartextTraffic` is `false`. Catalog and account calls use HTTPS hosts.
 - **Backup off.** `android.allowBackup` is `false`, so app data is not written to Google Drive backups.
 - **Console stripped.** Production Babel transforms remove `console.*` calls. Development keeps them.
