@@ -3,6 +3,14 @@ import { userEvent } from '@testing-library/react-native';
 import { renderWithProviders } from '../test/renderWithProviders';
 import { PdpHeader } from './PdpHeader';
 
+jest.mock('expo-image', () => {
+  const React = jest.requireActual('react') as typeof import('react');
+
+  return {
+    Image: (props: Record<string, unknown>) => React.createElement('ExpoImage', props),
+  };
+});
+
 const categories = [
   { id: 'men', label: 'MEN' },
   { id: 'women', label: 'WOMEN' },
@@ -23,6 +31,8 @@ describe('PdpHeader', () => {
         onSearchPress={onSearchPress}
       />,
     );
+
+    expect(view.getByTestId('pdp-app-icon')).toBeTruthy();
 
     const user = userEvent.setup();
     await user.press(view.getByRole('link', { name: 'Home' }));

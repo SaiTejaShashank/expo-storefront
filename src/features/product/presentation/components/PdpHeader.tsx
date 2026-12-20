@@ -1,7 +1,10 @@
 import { View } from 'react-native';
+import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
 
 import { CategoryTabs, Icon, Pressable, SearchBarButton, Text, makeStyles } from '@ds';
+
+const appIcon = require('../../../../../assets/images/icon.png');
 
 export type PdpHeaderCategory = {
   id: string;
@@ -80,7 +83,13 @@ export function PdpHeader({
           accessibilityLabel={t('a11y.home')}
           onPress={onLogoPress}
         >
-          <Text variant="title">{t('pdp.logo')}</Text>
+          <Image
+            testID="pdp-app-icon"
+            source={appIcon}
+            style={styles.logo}
+            contentFit="contain"
+            accessible={false}
+          />
         </Pressable>
         <View
           accessible
