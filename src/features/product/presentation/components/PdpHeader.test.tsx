@@ -17,6 +17,7 @@ describe('PdpHeader', () => {
       <PdpHeader
         categories={categories}
         selectedCategoryId="men"
+        bagCount={0}
         onLogoPress={onLogoPress}
         onCategoryPress={onCategoryPress}
         onSearchPress={onSearchPress}
