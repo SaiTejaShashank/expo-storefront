@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { ConfigContext, ExpoConfig } from 'expo/config';
@@ -31,13 +31,67 @@ function resolveVariant(value: string | undefined): AppVariant {
   return 'development';
 }
 
+function resolveGoogleServicesFile(localName: string, envName: string): string | null {
+  const localPath = join(process.cwd(), localName);
+  if (existsSync(localPath)) {
+    return `./${localName}`;
+  }
+
+  const envValue = process.env[envName]?.trim();
+  if (envValue && existsSync(envValue)) {
+    return envValue;
+  }
+
+  return null;
+}
+
+function androidConfigMatchesPackage(filePath: string, packageName: string): boolean {
+  try {
+    const parsed = JSON.parse(readFileSync(filePath, 'utf8')) as {
+      client?: { client_info?: { android_client_info?: { package_name?: string } } }[];
+    };
+
+    return (
+      parsed.client?.some(
+        (client) => client.client_info?.android_client_info?.package_name === packageName,
+      ) ?? false
+    );
+  } catch {
+    return false;
+  }
+}
+
+function iosConfigMatchesBundleId(filePath: string, bundleIdentifier: string): boolean {
+  try {
+    const plist = readFileSync(filePath, 'utf8');
+    const match = plist.match(/<key>BUNDLE_ID<\/key>\s*<string>([^<]+)<\/string>/);
+    return match?.[1] === bundleIdentifier;
+  } catch {
+    return false;
+  }
+}
+
 function firebaseNativeConfig(
   config: Partial<ExpoConfig>,
+  identifier: string,
 ): Pick<ExpoConfig, 'ios' | 'android' | 'plugins'> {
-  const androidServices = './google-services.json';
-  const iosServices = './GoogleService-Info.plist';
-  const hasAndroid = existsSync(join(process.cwd(), 'google-services.json'));
-  const hasIos = existsSync(join(process.cwd(), 'GoogleService-Info.plist'));
+  const androidServices = resolveGoogleServicesFile('google-services.json', 'GOOGLE_SERVICES_JSON');
+  const iosServices = resolveGoogleServicesFile(
+    'GoogleService-Info.plist',
+    'GOOGLE_SERVICE_INFO_PLIST',
+  );
+  const androidPath = androidServices
+    ? androidServices.startsWith('./')
+      ? join(process.cwd(), androidServices)
+      : androidServices
+    : null;
+  const iosPath = iosServices
+    ? iosServices.startsWith('./')
+      ? join(process.cwd(), iosServices)
+      : iosServices
+    : null;
+  const hasAndroid = Boolean(androidPath && androidConfigMatchesPackage(androidPath, identifier));
+  const hasIos = Boolean(iosPath && iosConfigMatchesBundleId(iosPath, identifier));
 
   if (!hasAndroid && !hasIos) {
     return {
@@ -77,11 +131,11 @@ function firebaseNativeConfig(
   return {
     ios: {
       ...config.ios,
-      ...(hasIos ? { googleServicesFile: iosServices } : {}),
+      ...(hasIos && iosServices ? { googleServicesFile: iosServices } : {}),
     },
     android: {
       ...config.android,
-      ...(hasAndroid ? { googleServicesFile: androidServices } : {}),
+      ...(hasAndroid && androidServices ? { googleServicesFile: androidServices } : {}),
     },
     plugins,
   };
@@ -90,7 +144,7 @@ function firebaseNativeConfig(
 export default ({ config }: ConfigContext): ExpoConfig => {
   const appVariant = resolveVariant(process.env.APP_VARIANT);
   const variant = VARIANTS[appVariant];
-  const firebase = firebaseNativeConfig(config);
+  const firebase = firebaseNativeConfig(config, variant.bundleIdentifier);
 
   return {
     ...config,

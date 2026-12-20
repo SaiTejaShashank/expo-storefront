@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 
 function readExpoConfig(variant: string) {
   const output = execFileSync('npx', ['expo', 'config', '--json'], {
@@ -9,8 +10,8 @@ function readExpoConfig(variant: string) {
   return JSON.parse(output) as {
     name: string;
     scheme: string;
-    ios?: { bundleIdentifier?: string };
-    android?: { package?: string };
+    ios?: { bundleIdentifier?: string; googleServicesFile?: string };
+    android?: { package?: string; googleServicesFile?: string };
   };
 }
 
@@ -30,4 +31,22 @@ describe('APP_VARIANT config', () => {
       expect(config.android?.package).toBe(identifier);
     },
   );
+
+  it('attaches Firebase files only when they match the variant identifier', () => {
+    const development = readExpoConfig('development');
+    const preview = readExpoConfig('preview');
+    const hasLocalFiles =
+      existsSync('google-services.json') && existsSync('GoogleService-Info.plist');
+
+    if (!hasLocalFiles) {
+      expect(development.android?.googleServicesFile).toBeUndefined();
+      expect(development.ios?.googleServicesFile).toBeUndefined();
+      return;
+    }
+
+    expect(development.android?.googleServicesFile).toBe('./google-services.json');
+    expect(development.ios?.googleServicesFile).toBe('./GoogleService-Info.plist');
+    expect(preview.android?.googleServicesFile).toBeUndefined();
+    expect(preview.ios?.googleServicesFile).toBeUndefined();
+  });
 });
