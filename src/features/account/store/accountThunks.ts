@@ -5,6 +5,7 @@ import { isAppError, type AppErrorCode } from '@/core/errors/appError';
 import type { RootState } from '@/core/store/rootReducer';
 
 import type { UserProfile } from '../domain/models';
+import { profileFromCache } from './accountSlice';
 
 export type AccountThunkConfig = {
   extra: Container;
@@ -28,10 +29,19 @@ export const fetchAccountProfile = createAsyncThunk<
   UserProfile,
   FetchAccountProfileArg,
   AccountThunkConfig
->('account/fetchProfile', async ({ profileId }, { extra, signal, rejectWithValue }) => {
-  try {
-    return await extra.getCurrentUserProfile(profileId, { signal });
-  } catch (error) {
-    return rejectWithValue(toRejectValue(error));
-  }
-});
+>(
+  'account/fetchProfile',
+  async ({ profileId }, { extra, signal, rejectWithValue, dispatch, requestId }) => {
+    const cached = extra.peekAccountProfile(profileId);
+
+    if (cached) {
+      dispatch(profileFromCache({ requestId, profile: cached }));
+    }
+
+    try {
+      return await extra.getCurrentUserProfile(profileId, { signal });
+    } catch (error) {
+      return rejectWithValue(toRejectValue(error));
+    }
+  },
+);

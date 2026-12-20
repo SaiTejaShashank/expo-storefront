@@ -74,6 +74,7 @@ export function createContainer(overrides: Partial<Container> = {}, runtime: Env
     getCategories: createGetCategories(sources.catalog),
     searchProducts: createSearchProducts(searchRepository),
     getCurrentUserProfile: createGetCurrentUserProfile(accountRepository),
+    peekAccountProfile: (profileId) => accountRepository.peekProfile(profileId),
     remoteConfig: new LocalDefaultsProvider(),
     analytics,
     ...overrides,

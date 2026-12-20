@@ -51,6 +51,29 @@ describe('account slice', () => {
     expect(selectAccountProfile(store.getState())).toBeNull();
   });
 
+  it('paints a cached profile before the network refresh finishes', async () => {
+    let resolveRefresh: ((value: UserProfile) => void) | undefined;
+    const store = createAppStore(
+      createContainer({
+        peekAccountProfile: () => profile,
+        getCurrentUserProfile: () =>
+          new Promise<UserProfile>((resolve) => {
+            resolveRefresh = resolve;
+          }),
+      }),
+    );
+
+    const pending = store.dispatch(fetchAccountProfile({ profileId: 1 }));
+
+    expect(selectAccountStatus(store.getState())).toBe('content');
+    expect(selectAccountProfile(store.getState())?.name).toBe('Rick Sanchez');
+
+    resolveRefresh?.({ ...profile, name: 'Rick Sanchez Updated' });
+    await pending;
+
+    expect(selectAccountProfile(store.getState())?.name).toBe('Rick Sanchez Updated');
+  });
+
   it('ignores a stale profile fulfilment', async () => {
     let resolveFirst: ((value: UserProfile) => void) | undefined;
     let calls = 0;

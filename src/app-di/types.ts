@@ -1,5 +1,6 @@
 import type { Analytics } from '@/core/analytics/analytics';
 import type { RemoteConfigProvider } from '@/core/remote-config/provider';
+import type { UserProfile } from '@/features/account/domain/models';
 import type { GetCurrentUserProfile } from '@/features/account/domain/usecases';
 import type { GetCategories } from '@/features/catalog/domain/usecases';
 import type { Product } from '@/features/product/domain/models';
@@ -18,6 +19,7 @@ export type Container = {
   getCategories: GetCategories;
   searchProducts: SearchProducts;
   getCurrentUserProfile: GetCurrentUserProfile;
+  peekAccountProfile: (profileId: number) => UserProfile | undefined;
   remoteConfig: RemoteConfigProvider;
   analytics: Analytics;
 };

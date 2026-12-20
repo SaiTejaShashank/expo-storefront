@@ -97,6 +97,22 @@ describe('account integration', () => {
     expect(view.getByText('App info')).toBeTruthy();
   });
 
+  it('shows cached profile content while a refresh is in flight', async () => {
+    const first = await renderApp('/account');
+
+    await waitFor(() => {
+      expect(first.getByText('Rick Sanchez')).toBeTruthy();
+    });
+
+    setAccountMockKnob({ latencyMs: 40 });
+    const view = await renderApp('/account');
+
+    expect(view.getByRole('header', { name: 'My account' })).toBeTruthy();
+    expect(view.getByText('Rick Sanchez')).toBeTruthy();
+
+    await flushTimers(50);
+  });
+
   it('shows the skeleton first on the lazy account route', async () => {
     setAccountMockKnob({ latencyMs: 40 });
     const view = await renderApp('/account');

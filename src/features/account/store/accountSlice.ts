@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import type { UserProfile } from '../domain/models';
 import { fetchAccountProfile } from './accountThunks';
@@ -24,18 +24,35 @@ const initialState: AccountState = {
 const accountSlice = createSlice({
   name: 'account',
   initialState,
-  reducers: {},
+  reducers: {
+    resetAccount() {
+      return initialState;
+    },
+    profileFromCache(state, action: PayloadAction<{ requestId: string; profile: UserProfile }>) {
+      if (state.requestId !== action.payload.requestId) {
+        return;
+      }
+
+      state.profile = action.payload.profile;
+      state.status = 'content';
+      state.error = null;
+      state.profileId = action.payload.profile.id;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchAccountProfile.pending, (state, action) => {
-        state.status = 'loading';
         state.error = null;
         state.requestId = action.meta.requestId;
         state.profileId = action.meta.arg.profileId;
 
         if (state.profile?.id !== action.meta.arg.profileId) {
           state.profile = null;
+          state.status = 'loading';
+          return;
         }
+
+        state.status = state.profile ? 'content' : 'loading';
       })
       .addCase(fetchAccountProfile.fulfilled, (state, action) => {
         if (state.requestId !== action.meta.requestId) {
@@ -57,6 +74,12 @@ const accountSlice = createSlice({
           return;
         }
 
+        if (state.profile) {
+          state.status = 'content';
+          state.error = action.payload?.message ?? 'Something went wrong';
+          return;
+        }
+
         state.profile = null;
         state.status = action.payload?.code === 'notFound' ? 'notFound' : 'error';
         state.error = action.payload?.message ?? 'Something went wrong';
@@ -64,4 +87,5 @@ const accountSlice = createSlice({
   },
 });
 
+export const { profileFromCache, resetAccount } = accountSlice.actions;
 export const accountReducer = accountSlice.reducer;
