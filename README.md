@@ -1,6 +1,6 @@
 # Expo Storefront
 
-Expo / React Native shopping app for the interview assignment. Final code is on `bugfixes`.
+Expo / React Native shopping app for the interview assignment. Final code is on `main`.
 
 Expo Go is not supported. The app uses native modules (`expo-dev-client`, MMKV, React Native Firebase).
 
@@ -9,9 +9,8 @@ Expo Go is not supported. The app uses native modules (`expo-dev-client`, MMKV, 
 Requirements: Node 20.19+, npm, and Xcode and/or Android Studio.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/SaiTejaShashank/expo-storefront.git
 cd expo-storefront
-git checkout bugfixes
 npm install
 cp .env.example .env
 npx expo run:android
@@ -84,7 +83,7 @@ The account screen calls the public [Rick and Morty character API](https://ricka
 
 ## Branches
 
-Each assignment step is on its own branch. `bugfixes` has the final app.
+Each assignment step is on its own branch. `main` has the final app.
 
 | Branch                    | Step       | What landed                                            |
 | ------------------------- | ---------- | ------------------------------------------------------ |
@@ -96,7 +95,7 @@ Each assignment step is on its own branch. `bugfixes` has the final app.
 | `step-4/account-screen`   | Step 4     | Account tab, Rick and Morty profile, lazy route        |
 | `step-5/testing`          | Step 5     | Test plan, coverage gates, CI                          |
 | `step-6/eas-build-update` | Step 6     | EAS Build profiles, EAS Update, release hardening      |
-| `bugfixes`                | Final      | PDP, Firebase, OTA, and iOS build fixes                |
+| `main`                    | Final      | PDP, Firebase, OTA, and iOS build fixes                |
 
 `step-1/ds` holds the design-system work used by Step 1.
 
