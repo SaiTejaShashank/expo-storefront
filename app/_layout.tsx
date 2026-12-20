@@ -11,7 +11,6 @@ import { ContainerProvider } from '@/app-di/ContainerProvider';
 import { container } from '@/app-di/container';
 import { installCrashHandler } from '@/core/crash/installCrashHandler';
 import i18n from '@/core/i18n';
-import { hydrateRemoteConfig } from '@/core/remote-config/slice';
 import { store } from '@/core/store/store';
 import { ensureStorageReady } from '@/core/storage/kv';
 import { ThemeProvider, fontFamilies, makeStyles, useTheme } from '@ds';
@@ -64,11 +63,7 @@ export default function RootLayout() {
       return;
     }
 
-    void hydrate()
-      .then((config) => {
-        store.dispatch(hydrateRemoteConfig(config));
-      })
-      .catch(() => undefined);
+    void hydrate().catch(() => undefined);
   }, []);
 
   useEffect(() => {

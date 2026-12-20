@@ -1,6 +1,6 @@
 # Firebase setup
 
-The app boots from bundled remote-config defaults and console analytics/crash logging. Firebase is optional and stays off until you add native config files and flip the env switches.
+The app boots from the last stored remote-config snapshot, or bundled defaults when storage is empty, and from console analytics/crash logging. Firebase is optional and stays off until you add native config files and flip the env switches. The same boot path is used for local runs, development builds, preview builds, and production builds.
 
 React Native Firebase is used, not the Firebase JS SDK. Analytics and Crashlytics need a development build. Expo Go is not supported.
 
@@ -32,7 +32,11 @@ Package names and bundle ids for each variant are listed in the README.
 
 In Firebase Remote Config, create a string parameter named `storefront`. Paste the JSON from `src/core/remote-config/defaults.ts` as the value, then publish.
 
-The app reads that JSON, merges it with local defaults, and keeps any missing default keys.
+The app reads that JSON, merges it with local defaults, and keeps any missing default keys. Category tabs follow `navigation.categories.order`. Product sections follow `screens.pdp.sections`.
+
+On launch the store reads the local cache first. A Firebase fetch then runs in the background and writes the new snapshot for the next launch. The current session keeps the values it booted with.
+
+This project sets `minimumFetchIntervalMillis` to `0` on every build so a published change is easy to verify. A live production app would normally keep the Firebase default of 12 hours.
 
 ## 4. Rebuild the native app
 
@@ -59,9 +63,9 @@ EXPO_PUBLIC_ANALYTICS_SINK=firebase
 EXPO_PUBLIC_CRASH_SINK=firebase
 ```
 
-Restart Metro. The app still paints from defaults first, then hydrates Remote Config in the background. Analytics events and JS errors go to Firebase when those sinks are `firebase`.
+Restart Metro, or relaunch the preview or production build. The store paints the last cached remote-config snapshot immediately, or bundled defaults when the cache is empty. A Firebase Remote Config fetch then runs in the background and writes the new snapshot for the next launch. Analytics events and JS errors go to Firebase when those sinks are `firebase`.
 
-If a Firebase call fails, remote config stays on defaults and analytics/crash calls are dropped rather than crashing boot.
+If a Firebase call fails, remote config stays on the stored snapshot, or bundled defaults when storage is empty, and analytics/crash calls are dropped rather than crashing boot.
 
 ## Env switches
 

@@ -28,5 +28,7 @@ describe('remote config boot guard', () => {
     expect(storeSource).not.toMatch(/await\s+extra\.remoteConfig/);
     expect(layoutSource).not.toMatch(/await\s+.*remoteConfig/);
     expect(layoutSource).not.toMatch(/remoteConfig[\s\S]*await/);
+    expect(layoutSource).toContain('void hydrate().catch(() => undefined)');
+    expect(layoutSource).not.toContain('hydrateRemoteConfig');
   });
 });

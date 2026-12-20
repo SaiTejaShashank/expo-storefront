@@ -90,6 +90,49 @@ describe('remote config', () => {
     ]);
   });
 
+  it('keeps a fully specified remote category and section order', () => {
+    const config = parseRemoteConfig({
+      ...remoteConfigDefaults,
+      navigation: {
+        categories: {
+          order: ['accessories', 'men', 'women', 'kids', 'ftw'],
+          hidden: [],
+        },
+      },
+      screens: {
+        ...remoteConfigDefaults.screens,
+        pdp: {
+          sections: [
+            { id: 'gallery', type: 'pdp.gallery' },
+            { id: 'summary', type: 'pdp.summary' },
+            { id: 'similar', type: 'pdp.similar', props: { pageSize: 4 } },
+            { id: 'sizes', type: 'pdp.sizes' },
+            { id: 'colors', type: 'pdp.colors' },
+            { id: 'addToBag', type: 'pdp.addToBag', experimentKey: 'pdp_add_to_bag_cta' },
+            { id: 'description', type: 'pdp.description', props: { collapsedLines: 6 } },
+          ],
+        },
+      },
+    });
+
+    expect(config.navigation.categories.order).toEqual([
+      'accessories',
+      'men',
+      'women',
+      'kids',
+      'ftw',
+    ]);
+    expect(config.screens.pdp.sections.map((section) => section.id)).toEqual([
+      'gallery',
+      'summary',
+      'similar',
+      'sizes',
+      'colors',
+      'addToBag',
+      'description',
+    ]);
+  });
+
   it('keeps remote category order and appends missing default ids', () => {
     const config = parseRemoteConfig({
       ...remoteConfigDefaults,
