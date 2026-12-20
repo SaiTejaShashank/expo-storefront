@@ -5,6 +5,9 @@ describe('loadEnv', () => {
     expect(loadEnv({})).toEqual({
       dataSource: 'mock',
       apiBaseUrl: '',
+      remoteConfigSource: 'defaults',
+      analyticsSink: 'console',
+      crashSink: 'console',
     });
   });
 
@@ -17,7 +20,30 @@ describe('loadEnv', () => {
     ).toEqual({
       dataSource: 'api',
       apiBaseUrl: 'https://example.com',
+      remoteConfigSource: 'defaults',
+      analyticsSink: 'console',
+      crashSink: 'console',
     });
+  });
+
+  it('accepts firebase remote config, analytics, and crash sinks', () => {
+    expect(
+      loadEnv({
+        EXPO_PUBLIC_REMOTE_CONFIG_SOURCE: 'firebase',
+        EXPO_PUBLIC_ANALYTICS_SINK: 'firebase',
+        EXPO_PUBLIC_CRASH_SINK: 'firebase',
+      }),
+    ).toMatchObject({
+      remoteConfigSource: 'firebase',
+      analyticsSink: 'firebase',
+      crashSink: 'firebase',
+    });
+  });
+
+  it('rejects an unknown remote config source', () => {
+    expect(() => loadEnv({ EXPO_PUBLIC_REMOTE_CONFIG_SOURCE: 'amplitude' })).toThrow(
+      'EXPO_PUBLIC_REMOTE_CONFIG_SOURCE must be "defaults" or "firebase"',
+    );
   });
 
   it('rejects an unknown data source', () => {

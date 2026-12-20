@@ -1,4 +1,5 @@
 import type { Analytics } from '@/core/analytics/analytics';
+import type { CrashReporter } from '@/core/crash/crashReporter';
 import type { RemoteConfigProvider } from '@/core/remote-config/provider';
 import type { UserProfile } from '@/features/account/domain/models';
 import type { GetCurrentUserProfile } from '@/features/account/domain/usecases';
@@ -22,4 +23,5 @@ export type Container = {
   peekAccountProfile: (profileId: number) => UserProfile | undefined;
   remoteConfig: RemoteConfigProvider;
   analytics: Analytics;
+  crashReporter: CrashReporter;
 };

@@ -1,7 +1,11 @@
-import { analytics } from '@/core/analytics/analytics';
+import { createConsoleAnalytics, type Analytics } from '@/core/analytics/analytics';
+import { createFirebaseAnalytics } from '@/core/analytics/firebaseAnalytics';
 import { env, type Env } from '@/core/config/env';
+import { createConsoleCrashReporter, type CrashReporter } from '@/core/crash/crashReporter';
+import { createFirebaseCrashReporter } from '@/core/crash/firebaseCrashReporter';
 import { createApiClient } from '@/core/network/apiClient';
-import { LocalDefaultsProvider } from '@/core/remote-config/provider';
+import { FirebaseRemoteConfigProvider } from '@/core/remote-config/firebaseProvider';
+import { LocalDefaultsProvider, type RemoteConfigProvider } from '@/core/remote-config/provider';
 import { createMockAccountDataSource } from '@/features/account/data/mock/mockDataSource';
 import {
   createRemoteAccountDataSource,
@@ -57,6 +61,30 @@ function createSources(runtime: Env): {
   };
 }
 
+function createRemoteConfig(runtime: Env): RemoteConfigProvider {
+  if (runtime.remoteConfigSource === 'firebase') {
+    return new FirebaseRemoteConfigProvider();
+  }
+
+  return new LocalDefaultsProvider();
+}
+
+function createAnalytics(runtime: Env): Analytics {
+  if (runtime.analyticsSink === 'firebase') {
+    return createFirebaseAnalytics();
+  }
+
+  return createConsoleAnalytics();
+}
+
+function createCrashReporter(runtime: Env): CrashReporter {
+  if (runtime.crashSink === 'firebase') {
+    return createFirebaseCrashReporter();
+  }
+
+  return createConsoleCrashReporter();
+}
+
 export function createContainer(overrides: Partial<Container> = {}, runtime: Env = env): Container {
   const sources = createSources(runtime);
   const productRepository = createProductRepository(sources.product, {
@@ -75,8 +103,9 @@ export function createContainer(overrides: Partial<Container> = {}, runtime: Env
     searchProducts: createSearchProducts(searchRepository),
     getCurrentUserProfile: createGetCurrentUserProfile(accountRepository),
     peekAccountProfile: (profileId) => accountRepository.peekProfile(profileId),
-    remoteConfig: new LocalDefaultsProvider(),
-    analytics,
+    remoteConfig: createRemoteConfig(runtime),
+    analytics: createAnalytics(runtime),
+    crashReporter: createCrashReporter(runtime),
     ...overrides,
   };
 }

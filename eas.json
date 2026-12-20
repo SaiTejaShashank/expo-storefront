@@ -11,7 +11,10 @@
       "env": {
         "APP_VARIANT": "development",
         "EXPO_PUBLIC_DATA_SOURCE": "mock",
-        "EXPO_PUBLIC_API_BASE_URL": "https://illustrious-dusk-3ad267.netlify.app"
+        "EXPO_PUBLIC_API_BASE_URL": "https://illustrious-dusk-3ad267.netlify.app",
+        "EXPO_PUBLIC_REMOTE_CONFIG_SOURCE": "defaults",
+        "EXPO_PUBLIC_ANALYTICS_SINK": "console",
+        "EXPO_PUBLIC_CRASH_SINK": "console"
       }
     },
     "preview": {
@@ -24,7 +27,10 @@
       "env": {
         "APP_VARIANT": "preview",
         "EXPO_PUBLIC_DATA_SOURCE": "api",
-        "EXPO_PUBLIC_API_BASE_URL": "https://illustrious-dusk-3ad267.netlify.app"
+        "EXPO_PUBLIC_API_BASE_URL": "https://illustrious-dusk-3ad267.netlify.app",
+        "EXPO_PUBLIC_REMOTE_CONFIG_SOURCE": "defaults",
+        "EXPO_PUBLIC_ANALYTICS_SINK": "console",
+        "EXPO_PUBLIC_CRASH_SINK": "console"
       }
     },
     "preview-ios-simulator": {
@@ -42,7 +48,10 @@
       "env": {
         "APP_VARIANT": "production",
         "EXPO_PUBLIC_DATA_SOURCE": "api",
-        "EXPO_PUBLIC_API_BASE_URL": "https://illustrious-dusk-3ad267.netlify.app"
+        "EXPO_PUBLIC_API_BASE_URL": "https://illustrious-dusk-3ad267.netlify.app",
+        "EXPO_PUBLIC_REMOTE_CONFIG_SOURCE": "defaults",
+        "EXPO_PUBLIC_ANALYTICS_SINK": "console",
+        "EXPO_PUBLIC_CRASH_SINK": "console"
       }
     }
   }

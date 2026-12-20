@@ -13,14 +13,11 @@ Items below are out of scope for the current assignment. They stay in docs only.
 
 ## Config, analytics, and observability
 
-The app ships a `RemoteConfigProvider` with one implementation: `LocalDefaultsProvider` (bundled defaults). Analytics is an interface with a console adapter.
+The app ships `RemoteConfigProvider`, analytics, and crash adapters. Defaults are bundled. Console adapters are the boot path. Firebase adapters turn on with env switches after native config files are added. See [FIREBASE.md](FIREBASE.md).
 
-Live providers are not implemented:
+Still out of scope:
 
-- Amplitude or Firebase Remote Config adapters behind the same `RemoteConfigProvider` interface
-- Firebase Analytics adapter
-- Firebase Crashlytics adapter
-- Amplitude analytics adapter
+- Amplitude remote config and analytics adapters
 
 ## Platform and quality
 

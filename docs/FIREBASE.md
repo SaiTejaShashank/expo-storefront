@@ -1,0 +1,72 @@
+# Firebase setup
+
+The app boots from bundled remote-config defaults and console analytics/crash logging. Firebase is optional and stays off until you add native config files and flip the env switches.
+
+React Native Firebase is used, not the Firebase JS SDK. Analytics and Crashlytics need a development build. Expo Go is not supported.
+
+## 1. Keep the default boot path
+
+Copy `.env.example` to `.env` if needed. These values keep Firebase idle:
+
+```bash
+EXPO_PUBLIC_REMOTE_CONFIG_SOURCE=defaults
+EXPO_PUBLIC_ANALYTICS_SINK=console
+EXPO_PUBLIC_CRASH_SINK=console
+```
+
+Start Metro with `npx expo start`. The store reads local defaults immediately. No Firebase fetch runs.
+
+## 2. Create a Firebase project
+
+1. Open the [Firebase console](https://console.firebase.google.com/) and create a project.
+2. Add an Android app whose package name matches the variant you run, for example `com.storefront.app.dev`.
+3. Add an iOS app whose bundle id matches the same variant.
+4. Download `google-services.json` and `GoogleService-Info.plist`.
+5. Place both files in the project root. They are gitignored.
+
+Package names and bundle ids for each variant are listed in the README.
+
+## 3. Enable Remote Config
+
+In Firebase Remote Config, create a string parameter named `storefront`. Paste the JSON from `src/core/remote-config/defaults.ts` as the value, then publish.
+
+The app reads that JSON, merges it with local defaults, and keeps any missing default keys.
+
+## 4. Rebuild the native app
+
+`app.config.ts` adds the React Native Firebase plugins only when at least one of the native config files is present. After the files are in place:
+
+```bash
+npx expo prebuild --clean
+npx expo run:android
+# or
+npx expo run:ios
+```
+
+EAS Build also needs the files in the project that you upload, or an equivalent secret file workflow. Rebuild after adding the files. An older development client will not contain the Firebase native modules.
+
+iOS uses dynamic frameworks because React Native Firebase resolves the Apple SDK with Swift Package Manager.
+
+## 5. Switch the adapters
+
+After a successful native rebuild:
+
+```bash
+EXPO_PUBLIC_REMOTE_CONFIG_SOURCE=firebase
+EXPO_PUBLIC_ANALYTICS_SINK=firebase
+EXPO_PUBLIC_CRASH_SINK=firebase
+```
+
+Restart Metro. The app still paints from defaults first, then hydrates Remote Config in the background. Analytics events and JS errors go to Firebase when those sinks are `firebase`.
+
+If a Firebase call fails, remote config stays on defaults and analytics/crash calls are dropped rather than crashing boot.
+
+## Env switches
+
+| Variable                           | Values                   | Default    |
+| ---------------------------------- | ------------------------ | ---------- |
+| `EXPO_PUBLIC_REMOTE_CONFIG_SOURCE` | `defaults` \| `firebase` | `defaults` |
+| `EXPO_PUBLIC_ANALYTICS_SINK`       | `console` \| `firebase`  | `console`  |
+| `EXPO_PUBLIC_CRASH_SINK`           | `console` \| `firebase`  | `console`  |
+
+EAS profiles currently keep the defaults. Set the Firebase values on a profile only after that profile's native build includes the config files.

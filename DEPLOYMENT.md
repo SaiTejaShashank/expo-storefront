@@ -17,11 +17,13 @@ npx eas-cli@latest whoami
 
 `EXPO_PUBLIC_*` values are public. They are stored as plaintext EAS environment variables and also listed on each `eas.json` profile.
 
-| Environment   | `APP_VARIANT` | `EXPO_PUBLIC_DATA_SOURCE` | `EXPO_PUBLIC_API_BASE_URL`                    |
-| ------------- | ------------- | ------------------------- | --------------------------------------------- |
-| `development` | `development` | `mock`                    | `https://illustrious-dusk-3ad267.netlify.app` |
-| `preview`     | `preview`     | `api`                     | `https://illustrious-dusk-3ad267.netlify.app` |
-| `production`  | `production`  | `api`                     | `https://illustrious-dusk-3ad267.netlify.app` |
+| Environment   | `APP_VARIANT` | `EXPO_PUBLIC_DATA_SOURCE` | `EXPO_PUBLIC_API_BASE_URL`                    | Firebase switches            |
+| ------------- | ------------- | ------------------------- | --------------------------------------------- | ---------------------------- |
+| `development` | `development` | `mock`                    | `https://illustrious-dusk-3ad267.netlify.app` | defaults / console / console |
+| `preview`     | `preview`     | `api`                     | `https://illustrious-dusk-3ad267.netlify.app` | defaults / console / console |
+| `production`  | `production`  | `api`                     | `https://illustrious-dusk-3ad267.netlify.app` | defaults / console / console |
+
+Firebase Remote Config, Analytics, and Crashlytics stay off until native config files are added. Setup steps are in [docs/FIREBASE.md](docs/FIREBASE.md).
 
 Create or update a variable:
 

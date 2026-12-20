@@ -33,11 +33,14 @@ After the development build is installed, start Metro with `npx expo start`. Reb
 
 Copy `.env.example` to `.env`.
 
-| Variable                   | Values                                     | Purpose                             |
-| -------------------------- | ------------------------------------------ | ----------------------------------- |
-| `EXPO_PUBLIC_API_BASE_URL` | URL                                        | Static JSON API host                |
-| `EXPO_PUBLIC_DATA_SOURCE`  | `mock` \| `api`                            | Fixture data or the remote API      |
-| `APP_VARIANT`              | `development` \| `preview` \| `production` | App name, bundle id, and URL scheme |
+| Variable                           | Values                                     | Purpose                             |
+| ---------------------------------- | ------------------------------------------ | ----------------------------------- |
+| `EXPO_PUBLIC_API_BASE_URL`         | URL                                        | Static JSON API host                |
+| `EXPO_PUBLIC_DATA_SOURCE`          | `mock` \| `api`                            | Fixture data or the remote API      |
+| `EXPO_PUBLIC_REMOTE_CONFIG_SOURCE` | `defaults` \| `firebase`                   | Bundled layout defaults or Firebase |
+| `EXPO_PUBLIC_ANALYTICS_SINK`       | `console` \| `firebase`                    | Console logs or Firebase Analytics  |
+| `EXPO_PUBLIC_CRASH_SINK`           | `console` \| `firebase`                    | Console logs or Crashlytics         |
+| `APP_VARIANT`                      | `development` \| `preview` \| `production` | App name, bundle id, and URL scheme |
 
 `APP_VARIANT` lets the three builds install side by side:
 
@@ -47,7 +50,7 @@ Copy `.env.example` to `.env`.
 | preview     | Storefront (Preview) | `com.storefront.app.preview` | `storefront-preview` |
 | production  | Storefront           | `com.storefront.app`         | `storefront`         |
 
-To run locally against the hosted API, set `EXPO_PUBLIC_DATA_SOURCE=api` and keep `EXPO_PUBLIC_API_BASE_URL=https://illustrious-dusk-3ad267.netlify.app`. Tests stay on `mock`.
+To run locally against the hosted API, set `EXPO_PUBLIC_DATA_SOURCE=api` and keep `EXPO_PUBLIC_API_BASE_URL=https://illustrious-dusk-3ad267.netlify.app`. Tests stay on `mock`. Firebase stays off until you follow [docs/FIREBASE.md](docs/FIREBASE.md).
 
 ## EAS builds and updates
 
@@ -76,8 +79,9 @@ or `npx expo run:ios` with Xcode.
 ## Docs
 
 - [DEPLOYMENT.md](DEPLOYMENT.md) — EAS Build, env vars, APK, OTA, iOS handoff
+- [docs/FIREBASE.md](docs/FIREBASE.md) — optional Remote Config, Analytics, and Crashlytics
 - [docs/SECURITY.md](docs/SECURITY.md) — release hardening done vs roadmap
-- [docs/ROADMAP.md](docs/ROADMAP.md) — out-of-scope items, including live remote config and Firebase adapters
+- [docs/ROADMAP.md](docs/ROADMAP.md) — remaining out-of-scope items
 
 ## Architecture
 

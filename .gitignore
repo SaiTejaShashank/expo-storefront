@@ -35,6 +35,10 @@ yarn-error.*
 .env.*
 !.env.example
 
+# Firebase native config (added locally after creating a Firebase project)
+google-services.json
+GoogleService-Info.plist
+
 # tests
 coverage/
 

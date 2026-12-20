@@ -9,7 +9,9 @@ import { Provider } from 'react-redux';
 
 import { ContainerProvider } from '@/app-di/ContainerProvider';
 import { container } from '@/app-di/container';
+import { installCrashHandler } from '@/core/crash/installCrashHandler';
 import i18n from '@/core/i18n';
+import { hydrateRemoteConfig } from '@/core/remote-config/slice';
 import { store } from '@/core/store/store';
 import { ensureStorageReady } from '@/core/storage/kv';
 import { ThemeProvider, fontFamilies, makeStyles, useTheme } from '@ds';
@@ -51,7 +53,22 @@ export default function RootLayout() {
 
   useEffect(() => {
     ensureStorageReady();
+    installCrashHandler(container.crashReporter);
     setStorageReady(true);
+  }, []);
+
+  useEffect(() => {
+    const hydrate = container.remoteConfig.hydrate;
+
+    if (!hydrate) {
+      return;
+    }
+
+    void hydrate()
+      .then((config) => {
+        store.dispatch(hydrateRemoteConfig(config));
+      })
+      .catch(() => undefined);
   }, []);
 
   useEffect(() => {

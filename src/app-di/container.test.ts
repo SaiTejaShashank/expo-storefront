@@ -28,7 +28,13 @@ describe('createContainer', () => {
   it('keeps mock sources when the data source is mock', async () => {
     const container = createContainer(
       {},
-      { dataSource: 'mock', apiBaseUrl: 'https://api.example.test' },
+      {
+        dataSource: 'mock',
+        apiBaseUrl: 'https://api.example.test',
+        remoteConfigSource: 'defaults',
+        analyticsSink: 'console',
+        crashSink: 'console',
+      },
     );
 
     await expect(container.getFeaturedProduct()).resolves.toMatchObject({ id: 'tiger-tee-red' });
@@ -37,7 +43,16 @@ describe('createContainer', () => {
 
   it('selects remote sources when the data source is api', () => {
     expect(() =>
-      createContainer({}, { dataSource: 'api', apiBaseUrl: 'https://api.example.test' }),
+      createContainer(
+        {},
+        {
+          dataSource: 'api',
+          apiBaseUrl: 'https://api.example.test',
+          remoteConfigSource: 'defaults',
+          analyticsSink: 'console',
+          crashSink: 'console',
+        },
+      ),
     ).not.toThrow();
   });
 });
