@@ -2,6 +2,8 @@
 
 Expo / React Native shopping app for the interview assignment. Final code is on `main`.
 
+Preview APK: [Download 1.0.2](https://expo.dev/artifacts/eas/1QNR89rGfsr_WHg5jQgO1ahiPrqrAgvGHS5Wwh-wGU8.apk)
+
 Expo Go is not supported. The app uses native modules (`expo-dev-client`, MMKV, React Native Firebase).
 
 ## Setup after clone
@@ -169,7 +171,7 @@ npx eas-cli@latest build -p android --profile preview
 The preview APK is version `1.0.2`, runtime `1.0.2(1)`, channel `preview`. The embedded button copy is **Add to bag**.
 
 - EAS build: https://expo.dev/accounts/saitejashashank/projects/expo-storefront/builds/be2cb2a4-f72a-4ea2-b12d-4f95d78064a6
-- APK download: https://expo.dev/artifacts/eas/1QNR89rGfsr_WHg5jQgO1ahiPrqrAgvGHS5Wwh-wGU8.apk
+- APK download: [https://expo.dev/artifacts/eas/1QNR89rGfsr_WHg5jQgO1ahiPrqrAgvGHS5Wwh-wGU8.apk](https://expo.dev/artifacts/eas/1QNR89rGfsr_WHg5jQgO1ahiPrqrAgvGHS5Wwh-wGU8.apk)
 
 ### OTA release
 
