@@ -33,6 +33,12 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
+        name="product/[id]"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
         name="account"
         options={{
           title: t('nav.account'),

@@ -34,6 +34,9 @@ describe('app routes', () => {
     await waitFor(() => {
       expect(view.getByText('Tiger Medium Red')).toBeTruthy();
     });
+
+    expect(view.getByLabelText('Shop')).toBeTruthy();
+    expect(view.getByLabelText('Account')).toBeTruthy();
   });
 
   it('opens storefront://product/<id>', async () => {

@@ -32,7 +32,6 @@ function RootStack() {
       <StatusBar style={theme.id === 'dark' ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="product/[id]" />
         <Stack.Screen name="product/[id]/gallery" options={{ presentation: 'modal' }} />
         <Stack.Screen name="search" />
         <Stack.Screen name="+not-found" />
