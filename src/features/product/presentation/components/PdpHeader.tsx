@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Image } from 'expo-image';
+import { Image as ExpoImage } from 'expo-image';
 import { useTranslation } from 'react-i18next';
 
 import { CategoryTabs, Icon, Pressable, SearchBarButton, Text, makeStyles } from '@ds';
@@ -83,7 +83,7 @@ export function PdpHeader({
           accessibilityLabel={t('a11y.home')}
           onPress={onLogoPress}
         >
-          <Image
+          <ExpoImage
             testID="pdp-app-icon"
             source={appIcon}
             style={styles.logo}
